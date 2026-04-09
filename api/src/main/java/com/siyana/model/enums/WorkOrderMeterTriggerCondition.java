@@ -1,0 +1,6 @@
+package com.siyana.model.enums;
+
+public enum WorkOrderMeterTriggerCondition {
+    LESS_THAN,
+    MORE_THAN
+}
