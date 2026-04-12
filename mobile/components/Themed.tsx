@@ -46,7 +46,7 @@ export function View(props: ViewProps) {
 
   return (
     <DefaultView
-      style={[{ backgroundColor: 'white' }, style]}
+      style={[{ backgroundColor }, style]}
       {...otherProps}
     />
   );

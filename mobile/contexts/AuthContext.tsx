@@ -8,7 +8,7 @@ import {
   useState
 } from 'react';
 import { OwnUser, UserResponseDTO } from '../models/user';
-import api, { authHeader } from '../utils/api';
+import api, { authHeader, getErrorMessage } from '../utils/api';
 import { verify } from '../utils/jwt';
 import { Alert, AppState, Linking, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -35,7 +35,6 @@ import WorkOrder from '../models/workOrder';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { useTranslation } from 'react-i18next';
-import analytics from '@react-native-firebase/analytics';
 import { useDispatch } from '../store';
 import { revertAll } from '../utils/redux';
 import { getApiUrl } from '../config';
@@ -48,7 +47,6 @@ import Location from '../models/location';
 import { UiConfiguration } from '../models/uiConfiguration';
 import Constants from 'expo-constants';
 import moment from 'moment-timezone';
-
 interface AuthState {
   isInitialized: boolean;
   isAuthenticated: boolean;
@@ -57,9 +55,7 @@ interface AuthState {
   userSettings: UserSettings | null;
   companySettings: CompanySettings | null;
 }
-
 export type FieldConfigurationsType = 'workOrder' | 'request';
-
 interface AuthContextValue extends AuthState {
   method: 'JWT';
   login: (email: string, password: string) => Promise<void>;
@@ -107,11 +103,9 @@ interface AuthContextValue extends AuthState {
   getFilteredFields: (fields: Array<IField>) => Array<IField>;
   patchUiConfiguration: (values: Omit<UiConfiguration, 'id'>) => Promise<void>;
 }
-
 interface AuthProviderProps {
   children: ReactNode;
 }
-
 type InitializeAction = {
   type: 'INITIALIZE';
   payload: {
@@ -121,7 +115,6 @@ type InitializeAction = {
     company: Company | null;
   };
 };
-
 type LoginAction = {
   type: 'LOGIN';
   payload: {
@@ -130,11 +123,9 @@ type LoginAction = {
     company: Company;
   };
 };
-
 type LogoutAction = {
   type: 'LOGOUT';
 };
-
 type RegisterAction = {
   type: 'REGISTER';
   payload: {
@@ -220,7 +211,6 @@ type PatchUiConfigurationAction = {
     uiConfiguration: UiConfiguration;
   };
 };
-
 type Action =
   | InitializeAction
   | LoginAction
@@ -240,7 +230,6 @@ type Action =
   | UpgradeAction
   | DowngradeAction
   | PatchUiConfigurationAction;
-
 const initialAuthState: AuthState = {
   isAuthenticated: false,
   isInitialized: false,
@@ -249,7 +238,6 @@ const initialAuthState: AuthState = {
   userSettings: null,
   companySettings: null
 };
-
 const setSession = (accessToken: string | null): void => {
   if (accessToken) {
     AsyncStorage.setItem('accessToken', accessToken);
@@ -258,18 +246,15 @@ const setSession = (accessToken: string | null): void => {
     AsyncStorage.removeItem('companyId');
   }
 };
-
 const setCompanyId = (companyId: number) => {
   AsyncStorage.setItem('companyId', companyId.toString());
 };
-
 const handlers: Record<
   string,
   (state: AuthState, action: Action) => AuthState
 > = {
   INITIALIZE: (state: AuthState, action: InitializeAction): AuthState => {
     const { isAuthenticated, user, companySettings, company } = action.payload;
-
     return {
       ...state,
       isAuthenticated,
@@ -281,7 +266,6 @@ const handlers: Record<
   },
   LOGIN: (state: AuthState, action: LoginAction): AuthState => {
     const { user, companySettings, company } = action.payload;
-
     return {
       ...state,
       isAuthenticated: true,
@@ -297,7 +281,6 @@ const handlers: Record<
   }),
   REGISTER: (state: AuthState, action: RegisterAction): AuthState => {
     const { user, companySettings, company } = action.payload;
-
     return {
       ...state,
       isAuthenticated: true,
@@ -461,10 +444,8 @@ const handlers: Record<
     return stateClone;
   }
 };
-
 const reducer = (state: AuthState, action: Action): AuthState =>
   handlers[action.type] ? handlers[action.type](state, action) : state;
-
 const AuthContext = createContext<AuthContextValue>({
   ...initialAuthState,
   method: 'JWT',
@@ -498,7 +479,6 @@ const AuthContext = createContext<AuthContextValue>({
   switchAccount: () => Promise.resolve(),
   patchUiConfiguration: () => Promise.resolve()
 });
-
 export const AuthProvider: FC<AuthProviderProps> = (props) => {
   const { children } = props;
   const { t } = useTranslation();
@@ -520,10 +500,8 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
           setOpenedSettings(false);
         }
       }
-
       appState.current = nextAppState;
     });
-
     return () => {
       subscription.remove();
     };
@@ -538,7 +516,6 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
     const registerStompClient = async () => {
       if (state?.user) {
         if (!stompClient) {
-          // Get the current API URL
           const currentApiUrl = await getApiUrl();
           const socket = new SockJS(`${currentApiUrl}ws`);
           const client = Stomp.over(socket);
@@ -582,7 +559,6 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
     setCompanyId(user.companyId);
     return user;
   };
-
   async function registerForPushNotificationsAsync() {
     let token: string;
     if (Device.isDevice) {
@@ -600,12 +576,10 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
       const projectId =
         Constants?.expoConfig?.extra?.eas?.projectId ??
         Constants?.easConfig?.projectId;
-
       token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
     } else {
       Alert.alert('Must use physical device for Push Notifications');
     }
-
     if (Platform.OS === 'android') {
       Notifications.setNotificationChannelAsync('default', {
         name: 'default',
@@ -614,24 +588,18 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
         lightColor: '#5569ff'
       });
     }
-
     return token;
   }
-
   const checkPushNotificationState = async () => {
-    // Get the current permission status using expo-notifications
     const { status: existingStatus } =
       await Notifications.getPermissionsAsync();
-
     if (existingStatus !== 'granted') {
       const { status } = await Notifications.requestPermissionsAsync();
-
       if (status === 'granted') {
         registerForPushNotificationsAsync().then((token) =>
           savePushToken(token)
         );
       } else {
-        // Permission denied
         Alert.alert(
           t('no_notification_permission'),
           t('no_notification_permission_description'),
@@ -650,7 +618,6 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
         return;
       }
     } else {
-      // Permission was already granted
       registerForPushNotificationsAsync().then((token) => savePushToken(token));
     }
   };
@@ -665,11 +632,8 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
     checkPushNotificationState();
   };
   const getInfos = async (): Promise<void> => {
-    // AsyncStorage.clear();
-
     try {
       const accessToken = await AsyncStorage.getItem('accessToken');
-
       if (accessToken && (await verify(accessToken))) {
         setSession(accessToken);
         const user = await updateUserInfos();
@@ -697,6 +661,10 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
       }
     } catch (err) {
       console.error(err);
+      Alert.alert(
+        t('error_label'),
+        t('failed_initialize_auth') + '\n' + getErrorMessage(err)
+      );
       dispatch({
         type: 'INITIALIZE',
         payload: {
@@ -743,20 +711,16 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
     const { accessToken } = response;
     return loginInternal(accessToken);
   };
-
   const logout = async (): Promise<void> => {
     setSession(null);
     dispatch({ type: 'LOGOUT' });
   };
-
   const deleteAccount = async (): Promise<void> => {
     if (!state.user) {
       return;
     }
-
     await api.deletes<{ success: boolean }>(`auth`);
   };
-
   const register = async (values): Promise<void> => {
     const response = await api.post<{ message: string; success: boolean }>(
       'auth/signup',
@@ -775,12 +739,6 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
       const user = await updateUserInfos();
       const company = await api.get<Company>(`companies/${user.companyId}`);
       await setupUser(company.companySettings);
-      await analytics().logEvent('sign_up', {
-        email: values.email,
-        firstName: values.firstName,
-        lastName: values.lastName,
-        employeesCount: values.employeesCount
-      });
       dispatch({
         type: 'REGISTER',
         payload: {
@@ -791,7 +749,6 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
       });
     }
   };
-
   const patchUserSettings = async (
     values: Partial<UserSettings>
   ): Promise<UserSettings> => {
@@ -887,7 +844,6 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
       }
     });
   };
-
   const fetchCompanySettings = async (): Promise<void> => {
     const companySettings = await getCompanySettings(
       state.user.companySettingsId
@@ -900,7 +856,7 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
     });
   };
   const fetchCompany = async (): Promise<void> => {
-    const company = await api.get<Company>(state.user.companyId);
+    const company = await api.get<Company>(`companies/${state.user.companyId}`);
     dispatch({
       type: 'GET_COMPANY',
       payload: {
@@ -922,7 +878,6 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
       }
     });
   };
-
   const patchFieldConfiguration = async (
     fieldName: string,
     fieldType: FieldType,
@@ -1126,7 +1081,6 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
   useEffect(() => {
     getInfos();
   }, []);
-
   return (
     <AuthContext.Provider
       value={{
@@ -1167,5 +1121,4 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
     </AuthContext.Provider>
   );
 };
-
 export default AuthContext;

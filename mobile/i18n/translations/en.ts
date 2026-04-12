@@ -1472,6 +1472,8 @@ const locale = {
   no_results_found: 'No results found',
   no_sub_assets: 'No sub-assets',
   no_assets_available: 'No assets available',
-  you_need_a_license: 'You need a license to access this feature'
+  you_need_a_license: 'You need a license to access this feature',
+  failed_initialize_auth: 'Failed to initialize application',
+  error_label: 'Error'
 };
 export default locale;

@@ -24,11 +24,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   updates: {
     fallbackToCacheTimeout: 0,
-    url: 'https://u.expo.dev/803b5007-0c60-4030-ac3a-c7630b223b92',
+    url: 'https://u.expo.dev/d5f15917-2647-40f7-ac58-a5e94ccec060',
     assetPatternsToBeBundled: ['**/*']
   },
   ios: {
-    bundleIdentifier: 'com.cmms.siyana',
+    bundleIdentifier: 'com.siyana.cmms',
     buildNumber: '3',
     jsEngine: 'hermes',
     supportsTablet: false,
@@ -45,8 +45,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     versionCode: 31,
     package: 'com.siyana.cmms',
     jsEngine: 'hermes',
-    googleServicesFile:
-      googleServicesJson ?? './android/app/google-services.json',
+    ...(googleServicesJson ? { googleServicesFile: googleServicesJson } : {}),
     runtimeVersion: '1.0.38' // Changed from policy object to fixed string
   },
   web: {
@@ -55,7 +54,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   extra: {
     API_URL: apiUrl,
     eas: {
-      projectId: '803b5007-0c60-4030-ac3a-c7630b223b92'
+      projectId: 'd5f15917-2647-40f7-ac58-a5e94ccec060'
     }
   },
   plugins: [

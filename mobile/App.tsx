@@ -30,7 +30,7 @@ import { NotificationType } from './models/notification';
 import { navigate } from './navigation/RootNavigation';
 import subscriptionPlan from './slices/subscriptionPlan';
 import { isNumeric } from './utils/validators';
-import { customTheme } from './custom-theme';
+import { customLightTheme, customDarkTheme } from './custom-theme';
 import { RootLayout } from './components/RootLayout';
 import { Subscription } from 'expo-notifications';
 
@@ -75,10 +75,8 @@ export default function App() {
       });
 
     return () => {
-      Notifications.removeNotificationSubscription(
-        notificationListener.current
-      );
-      Notifications.removeNotificationSubscription(responseListener.current);
+      notificationListener.current?.remove();
+      responseListener.current?.remove();
     };
   }, []);
 
@@ -131,7 +129,9 @@ export default function App() {
           <PersistGate loading={null} persistor={persistor}>
             <AuthProvider>
               <CompanySettingsProvider>
-                <PaperProvider theme={customTheme}>
+                <PaperProvider
+                  theme={colorScheme === 'dark' ? customDarkTheme : customLightTheme}
+                >
                   <CustomSnackbarProvider>
                     <SheetProvider>
                       <RootLayout>

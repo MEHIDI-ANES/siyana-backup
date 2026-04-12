@@ -68,6 +68,8 @@ react {
  */
 def enableProguardInReleaseBuilds = (findProperty('android.enableProguardInReleaseBuilds') ?: false).toBoolean()
 
+def hermesEnabled = (findProperty('expo.jsEngine') ?: "hermes") == "hermes"
+
 /**
  * The preferred build flavor of JavaScriptCore (JSC)
  *

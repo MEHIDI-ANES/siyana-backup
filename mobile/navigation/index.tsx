@@ -4,7 +4,11 @@
  *
  */
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import {
+  DefaultTheme,
+  DarkTheme,
+  NavigationContainer
+} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import * as React from 'react';
 import {
@@ -111,11 +115,39 @@ export default function Navigation({
   colorScheme: ColorSchemeName;
 }) {
   const { isAuthenticated, isInitialized, user } = useAuth();
+
+  const navigationTheme =
+    colorScheme === 'dark'
+      ? {
+          ...DarkTheme,
+          colors: {
+            ...DarkTheme.colors,
+            primary: '#F22D1B',
+            background: '#0D1B2A',
+            card: '#1B263B',
+            text: '#FFFFFF',
+            border: '#9DA1A1',
+            notification: '#FF1943'
+          }
+        }
+      : {
+          ...DefaultTheme,
+          colors: {
+            ...DefaultTheme.colors,
+            primary: '#F22D1B',
+            background: '#F2F2F2',
+            card: '#FFFFFF',
+            text: '#0D1B2A',
+            border: '#9DA1A1',
+            notification: '#FF1943'
+          }
+        };
+
   return (
     <NavigationContainer
       ref={navigationRef}
       linking={LinkingConfiguration}
-      theme={DefaultTheme}
+      theme={navigationTheme}
     >
       {isInitialized ? (
         isAuthenticated ? (
@@ -489,10 +521,6 @@ function SuperUserNavigator() {
   );
 }
 
-/**
- * A bottom tab navigator displays tab buttons on the bottom of the display to switch screens.
- * https://reactnavigation.org/docs/bottom-tab-navigator
- */
 const BottomTab = createBottomTabNavigator<RootTabParamList>();
 
 function CreateTabBarButton(props: {
@@ -543,7 +571,6 @@ function BottomTabNavigator({ navigation }: RootTabScreenProps<'Home'>) {
     rightButtonsCount++;
   }
 
-  // Determine whether to show the create button big in the center
   const showBigCreateButton = leftButtonsCount === rightButtonsCount;
 
   return (

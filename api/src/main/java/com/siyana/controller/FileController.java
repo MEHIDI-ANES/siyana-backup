@@ -25,8 +25,12 @@ import com.siyana.utils.Helper;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -34,6 +38,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import java.net.URLConnection;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -180,16 +185,51 @@ public class FileController {
         } else throw new CustomException("File not found", HttpStatus.NOT_FOUND);
     }
 
-//    @GetMapping("/download/tos")
-//    public byte[] downloadTOS() {
-//        return storageServiceFactory.getStorageService().download("terms and privacy/Siyana CMMS Terms of service
-//        .pdf");
-//    }
-//
-//    @GetMapping("/download/privacy-policy")
-//    public byte[] downloadPrivacyPolicy() {
-//        return storageServiceFactory.getStorageService().download("terms and privacy/Siyana CMMS privacy policy.pdf");
-//    }
+    @GetMapping("/download/{id}")
+    @PreAuthorize("permitAll()")
+    public ResponseEntity<Resource> download(@PathVariable("id") Long id, HttpServletRequest req) {
+        OwnUser user = userService.whoami(req);
+        File savedFile = fileService.findById(id).orElseThrow(() -> new CustomException("File not found", HttpStatus.NOT_FOUND));
+
+        if (user.getRole().getViewPermissions().contains(PermissionEntity.FILES) &&
+                (user.getRole().getViewOtherPermissions().contains(PermissionEntity.FILES) || savedFile.getCreatedBy().equals(user.getId()))) {
+
+            byte[] data = storageServiceFactory.getStorageService().download(savedFile.getPath());
+            ByteArrayResource resource = new ByteArrayResource(data);
+
+            String contentType = URLConnection.guessContentTypeFromName(savedFile.getName());
+            if (contentType == null) {
+                contentType = MediaType.APPLICATION_OCTET_STREAM_VALUE;
+            }
+
+            return ResponseEntity.ok()
+                    .contentType(MediaType.parseMediaType(contentType))
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + savedFile.getName() + "\"")
+                    .body(resource);
+        } else throw new CustomException("Access denied", HttpStatus.FORBIDDEN);
+    }
+
+    @GetMapping("/download/tos")
+    public ResponseEntity<Resource> downloadTOS() {
+        byte[] data = storageServiceFactory.getStorageService().download("terms and privacy/Siyana CMMS Terms of service.pdf");
+        ByteArrayResource resource = new ByteArrayResource(data);
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"Siyana CMMS Terms of service.pdf\"")
+                .body(resource);
+    }
+
+    @GetMapping("/download/privacy-policy")
+    public ResponseEntity<Resource> downloadPrivacyPolicy() {
+        byte[] data = storageServiceFactory.getStorageService().download("terms and privacy/Siyana CMMS privacy policy.pdf");
+        ByteArrayResource resource = new ByteArrayResource(data);
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"Siyana CMMS privacy policy.pdf\"")
+                .body(resource);
+    }
 }
 
 

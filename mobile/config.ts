@@ -5,8 +5,14 @@ export const googleMapsConfig = {
   apiKey: process.env.GOOGLE_KEY
 };
 
+// Autodetect local host machine IP from Expo debugger
+let devHost = 'localhost';
+if (Constants.expoConfig?.hostUri) {
+  devHost = Constants.expoConfig.hostUri.split(':')[0];
+}
+
 // Default API URL from Expo config
-const defaultApiUrl = Constants.expoConfig.extra.API_URL;
+const defaultApiUrl = Constants.expoConfig?.extra?.API_URL || `http://${devHost}:8080/`;
 export const IS_LOCALHOST = false;
 
 // Function to get the API URL (either custom or default)

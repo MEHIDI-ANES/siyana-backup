@@ -1624,6 +1624,8 @@ const frJSON = {
   back_to: 'Retour à',
   top_level: 'Niveau supérieur',
   no_results_found: 'Aucun résultat trouvé',
-  no_sub_assets: 'Aucun sous-équipement'
+  no_sub_assets: 'Aucun sous-équipement',
+  failed_initialize_auth: "Échec de l'initialisation de l'application",
+  error_label: 'Erreur'
 };
 export default frJSON;

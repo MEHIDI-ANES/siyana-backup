@@ -52,8 +52,11 @@ export default function LoginScreen({
           ): Promise<void> => {
             setSubmitting(true);
             return login(values.email, values.password)
-              .catch((err) => {
-                showSnackBar(t('wrong_credentials'), 'error');
+              .catch(async (err) => {
+                const { getApiUrl } = require('../../config');
+                const apiUrlAttempted = await getApiUrl();
+                const errorMsg = err.message ? err.message : t('wrong_credentials');
+                showSnackBar(`Failed to connect to ${apiUrlAttempted}\n${errorMsg}`, 'error');
                 setStatus({ success: false });
               })
               .finally(() => {
