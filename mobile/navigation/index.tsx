@@ -109,6 +109,8 @@ import SwitchAccountScreen from '../screens/superUser/SwitchAccountScreen';
 import { FontAwesome, Ionicons, Feather } from '@expo/vector-icons';
 import { Fragment, ReactElement, ReactNode } from 'react';
 
+import { customDarkTheme, customLightTheme } from '../custom-theme';
+
 export default function Navigation({
   colorScheme
 }: {
@@ -122,24 +124,24 @@ export default function Navigation({
           ...DarkTheme,
           colors: {
             ...DarkTheme.colors,
-            primary: '#F22D1B',
-            background: '#0D1B2A',
-            card: '#1B263B',
-            text: '#FFFFFF',
-            border: '#9DA1A1',
-            notification: '#FF1943'
+            primary: customDarkTheme.colors.primary,
+            background: customDarkTheme.colors.background,
+            card: customDarkTheme.colors.surface,
+            text: customDarkTheme.colors.text,
+            border: customDarkTheme.colors.outline,
+            notification: customDarkTheme.colors.error
           }
         }
       : {
           ...DefaultTheme,
           colors: {
             ...DefaultTheme.colors,
-            primary: '#F22D1B',
-            background: '#F2F2F2',
-            card: '#FFFFFF',
-            text: '#0D1B2A',
-            border: '#9DA1A1',
-            notification: '#FF1943'
+            primary: customLightTheme.colors.primary,
+            background: customLightTheme.colors.background,
+            card: customLightTheme.colors.surface,
+            text: customLightTheme.colors.black,
+            border: customLightTheme.colors.outline,
+            notification: customLightTheme.colors.error
           }
         };
 

@@ -29,7 +29,7 @@ export const CustomSnackbarProvider: FC<{ children: ReactNode }> = ({
     showMessage({
       message: t(type),
       description: text,
-      color: getColor(type),
+      backgroundColor: getColor(type),
       textStyle: { color: 'white' },
       titleStyle: { color: 'white' },
       type: type === 'error' ? 'danger' : type,

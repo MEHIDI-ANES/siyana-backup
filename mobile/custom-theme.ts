@@ -1,8 +1,8 @@
 import { MD3LightTheme, MD3DarkTheme, useTheme } from 'react-native-paper';
 
 const brandColors = {
-  primary: '#F22D1B',
-  secondary: '#C61E14',
+  primary: '#FF6B00',
+  secondary: '#E55A00',
   tertiary: '#9DA1A1',
   success: '#57CA22',
   warning: '#FFA319',
@@ -19,8 +19,8 @@ export const customLightTheme = {
     ...brandColors,
     background: '#F2F2F2',
     surface: '#FFFFFF',
-    secondaryContainer: '#C61E14',
-    primaryContainer: '#F22D1B',
+    secondaryContainer: '#E55A00',
+    primaryContainer: '#FF6B00',
     onPrimaryContainer: '#FFFFFF',
     onSecondaryContainer: '#FFFFFF',
     tertiaryContainer: '#0D1B2A',
@@ -36,8 +36,8 @@ export const customDarkTheme = {
     ...brandColors,
     background: '#0D1B2A',
     surface: '#1B263B',
-    secondaryContainer: '#C61E14',
-    primaryContainer: '#F22D1B',
+    secondaryContainer: '#E55A00',
+    primaryContainer: '#FF6B00',
     onPrimaryContainer: '#FFFFFF',
     onSecondaryContainer: '#FFFFFF',
     tertiaryContainer: '#FFFFFF',

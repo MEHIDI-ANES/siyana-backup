@@ -21,7 +21,7 @@ public class BrandingService {
     private String brandRawConfig;
 
     public String getMailBackgroundColor() {
-        String backgroundColor = "#5569ff";
+        String backgroundColor = "#FF6B00";
         if (customColors != null && !customColors.isEmpty()) {
             ObjectMapper mapper = new ObjectMapper();
             try {

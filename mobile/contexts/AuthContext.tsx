@@ -561,6 +561,10 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
   };
   async function registerForPushNotificationsAsync() {
     let token: string;
+    if (Constants.appOwnership === 'expo') {
+      console.warn('Push notifications are not supported fully in Expo Go for SDK 53+. Skipping token generation to avoid crashes.');
+      return;
+    }
     if (Device.isDevice) {
       const { status: existingStatus } =
         await Notifications.getPermissionsAsync();
@@ -585,7 +589,7 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
         name: 'default',
         importance: Notifications.AndroidImportance.MAX,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#5569ff'
+        lightColor: '#FF6B00'
       });
     }
     return token;

@@ -144,7 +144,7 @@ const ruJSON = {
   required_password: 'Поле Пароль обязательно',
   required_terms: 'Вы должны согласиться с условиями',
   verify_email: 'Проверьте почту для активации аккаунта',
-  registration_error: 'Регистрация не удалась',
+  registration_error: 'Error',
 
   first_name: 'Имя',
   last_name: 'Фамилия',
@@ -206,7 +206,7 @@ const ruJSON = {
 
   close_wo: 'Закрыть наряд',
   close: 'Закрыть',
-  task_update_success: 'Задача успешно обновлена',
+  task_update_success: 'Success',
   task_update_failure: 'Не удалось обновить задачу',
   notes_save_success: 'Заметки сохранены',
   images_add_task_success: 'Изображения добавлены к задаче',

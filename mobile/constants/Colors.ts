@@ -1,23 +1,22 @@
-const tintColorLight = '#F22D1B';
-const tintColorDark = '#F22D1B';
+import { customDarkTheme, customLightTheme } from '../custom-theme';
 
 export default {
   light: {
-    text: '#0D1B2A',
-    background: '#FFFFFF',
-    tint: tintColorLight,
-    tabIconDefault: '#9DA1A1',
-    tabIconSelected: tintColorLight,
-    secondary: '#C61E14',
-    surface: '#F2F2F2'
+    text: customLightTheme.colors.black,
+    background: customLightTheme.colors.surface,
+    tint: customLightTheme.colors.primary,
+    tabIconDefault: customLightTheme.colors.tertiary,
+    tabIconSelected: customLightTheme.colors.primary,
+    secondary: customLightTheme.colors.secondary,
+    surface: customLightTheme.colors.background
   },
   dark: {
-    text: '#FFFFFF',
-    background: '#0D1B2A',
-    tint: tintColorDark,
-    tabIconDefault: '#9DA1A1',
-    tabIconSelected: tintColorDark,
-    secondary: '#C61E14',
-    surface: '#1B263B'
+    text: customDarkTheme.colors.text,
+    background: customDarkTheme.colors.background,
+    tint: customDarkTheme.colors.primary,
+    tabIconDefault: customDarkTheme.colors.tertiary,
+    tabIconSelected: customDarkTheme.colors.primary,
+    secondary: customDarkTheme.colors.secondary,
+    surface: customDarkTheme.colors.surface
   }
 };

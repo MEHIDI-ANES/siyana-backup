@@ -13,7 +13,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   icon: './assets/images/icon.png',
   scheme: 'siyanacmms',
   userInterfaceStyle: 'automatic',
-  newArchEnabled: false,
   notification: {
     icon: './assets/images/notification.png'
   },
@@ -53,9 +52,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     API_URL: apiUrl,
-    eas: {
-      projectId: 'd5f15917-2647-40f7-ac58-a5e94ccec060'
-    }
   },
   plugins: [
     'react-native-nfc-manager',

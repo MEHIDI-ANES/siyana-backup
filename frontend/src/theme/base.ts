@@ -2,7 +2,6 @@ import React from 'react';
 
 import { Theme } from '@mui/material';
 import { PureLightTheme } from './schemes/PureLightTheme';
-import { PurpleFlowTheme } from './schemes/PurpleFlowTheme';
 
 export function themeCreator(theme: string): Theme {
   return themeMap[theme] || themeMap['PureLightTheme'];
@@ -250,6 +249,5 @@ declare module '@mui/material/styles' {
 }
 
 const themeMap: { [key: string]: Theme } = {
-  PureLightTheme,
-  PurpleFlowTheme
+  PureLightTheme
 };

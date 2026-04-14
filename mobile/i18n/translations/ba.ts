@@ -227,7 +227,7 @@ const locale = {
   required_signature: 'Potpis je obavezan',
   close_wo: 'Zatvori radni nalog',
   close: 'Zatvori',
-  task_update_success: 'Zadatak je uspješno ažuriran',
+  task_update_success: 'Success',
   task_update_failure: "Ažuriranje zadatka nije uspjelo",
   notes_save_success: 'Bilješke su uspješno sačuvane',
   images_add_task_success: 'Slike su dodane u zadatak',
@@ -1024,7 +1024,7 @@ const locale = {
   delete_account_confirmation:
     'Jeste li sigurni da želite obrisati svoj račun? Ova akcija se ne može poništiti.',
   account_deleted: 'Račun je uspješno obrisan',
-  account_delete_error: 'Greška pri brisanju računa',
+  account_delete_error: 'Error',
   confirm_delete_account: 'Potvrdi brisanje računa',
   notification_settings: 'Postavke obavještenja',
   notification_settings_description:
@@ -1421,7 +1421,7 @@ const locale = {
   failed_push_notification: 'Neuspješno dobijanje tokena za push obavještenja!',
   no_internet_connection: 'Nema internet konekcije',
   success: '#57CA22',
-  info: '#33C2FF',
+  info: 'Info',
   switch_account: 'Promijeni račun',
   switch_to_super_user: 'Prebaci na super admina',
   switch_account_description: 'Molimo odaberite račun za nastavak',

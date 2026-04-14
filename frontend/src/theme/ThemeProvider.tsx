@@ -30,10 +30,8 @@ export const ThemeContext = React.createContext(
 );
 
 const ThemeProviderWrapper: React.FC = (props) => {
-  const storedTheme = localStorage.getItem('appTheme');
-  const curThemeName = storedTheme === 'GreyGooseTheme' || !storedTheme ? 'PureLightTheme' : storedTheme;
-  if (storedTheme === 'GreyGooseTheme') localStorage.setItem('appTheme', 'PureLightTheme');
-  const [themeName, _setThemeName] = useState(curThemeName);
+  localStorage.setItem('appTheme', 'PureLightTheme');
+  const [themeName, _setThemeName] = useState('PureLightTheme');
   const theme = themeCreator(themeName);
   const { i18n } = useTranslation();
   const rtl = i18n.dir() === 'rtl';

@@ -12,7 +12,11 @@ if (Constants.expoConfig?.hostUri) {
 }
 
 // Default API URL from Expo config
-const defaultApiUrl = Constants.expoConfig?.extra?.API_URL || `http://${devHost}:8080/`;
+const isTunnel = devHost.includes('exp.direct');
+// If using an Expo tunnel, it only proxies port 8081. We cannot use it for the API (port 8080).
+// Default to the Android emulator localhost address. If on a physical device, the user will need to configure a custom server URL via the UI.
+const fallbackUrl = isTunnel ? `http://172.20.10.2:8080/` : `http://${devHost}:8080/`;
+const defaultApiUrl = Constants.expoConfig?.extra?.API_URL || fallbackUrl;
 export const IS_LOCALHOST = false;
 
 // Function to get the API URL (either custom or default)

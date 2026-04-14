@@ -5,7 +5,7 @@ import i18n from 'src/i18n/i18n';
 
 const themeColors = {
   primary: '#F22D1B',
-  secondary: '#C61E14',
+  secondary: '#C4220F',
   success: '#57CA22',
   warning: '#FFA319',
   error: '#FF1943',
