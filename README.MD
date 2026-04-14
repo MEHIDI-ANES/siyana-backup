@@ -28,7 +28,9 @@ Think of it like **Jira for technicians**.
 
 ![work_orders_screenshot.png](images/work_orders_screenshot_2.png)
 
-<img src="images/work_orders_screenshot_3.jpg" width="250" />
+<div align="center">
+  <img src="images/work_orders_screenshot_3.jpg" width="250" />
+</div>
 ## ⚡ **Features**
 
 ### Work Orders & Maintenance
