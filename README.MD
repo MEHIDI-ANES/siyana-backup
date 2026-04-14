@@ -28,8 +28,7 @@ Think of it like **Jira for technicians**.
 
 ![work_orders_screenshot.png](images/work_orders_screenshot_2.png)
 
-<img src="https://i.ibb.co/B39dVjC/Screenshot-20230320-110652.jpg" width="300"/>
-</div>
+![work_orders_screenshot.png](images/work_orders_screenshot_3.png)
 
 ## ⚡ **Features**
 
