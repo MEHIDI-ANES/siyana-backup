@@ -22,15 +22,17 @@ Think of it like **Jira for technicians**.
 - https://siyana-cmms.com
 
 **Screenshots**:
+
 <div align="center">
 
 ![work_orders_screenshot.png](images/work_orders_screenshot.png)
 
 ![work_orders_screenshot.png](images/work_orders_screenshot_2.png)
-
+</div>
 <div align="center">
   <img src="images/work_orders_screenshot_3.jpg" width="250" />
 </div>
+
 ## ⚡ **Features**
 
 ### Work Orders & Maintenance
