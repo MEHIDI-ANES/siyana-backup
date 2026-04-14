@@ -28,7 +28,7 @@ Think of it like **Jira for technicians**.
 
 ![work_orders_screenshot.png](images/work_orders_screenshot_2.png)
 
-![work_orders_screenshot.png](images/work_orders_screenshot_3.png)
+![work_orders_screenshot.png](images/work_orders_screenshot_3.jpg)
 
 ## ⚡ **Features**
 
