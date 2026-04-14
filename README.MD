@@ -154,20 +154,8 @@ email at [contact@siyana-cmms.com](mailto:contact@siyana-cmms.com).
 ## Supported languages
 
 - English
-- Spanish
 - French
-- German
-- Turkish
-- Polish
-- Portuguese (Brazil)
 - Arabic
-- Swedish
-- Italian
-- Russian
-- Dutch
-- Chinese
-- Hungarian
-- Bosnian
 
 ## 🏗️ **Tech Stack**
 
@@ -175,33 +163,3 @@ email at [contact@siyana-cmms.com](mailto:contact@siyana-cmms.com).
 - [Website](frontend) with React/Typescript
 - [Mobile](mobile) with React Native.
 
-## Need Professional Help?
-
-Don't want to handle the maintenance and management yourself? We offer a complete done-for-you
-service. [Please reach out to us](mailto:contact@siyana-cmms.com)
-
-## 🤝 Looking to contribute?
-
-We welcome contributions! You can help by:
-
-- ✅ Reporting bugs
-- ✅ Suggesting new features
-- ✅ Improving documentation
-- ✅ Submitting pull requests
-
-Check CONTRIBUTING.md inside each subproject for details.
-
-You can also join our [Discord server]()
-
-## Open source licensing info
-
-Siyana CMMS is dual-licensed:
-
-- [AGPLv3 License](./LICENSE) — Free and open source.
-- [Commercial License](./COMMERCIAL_LICENSE.MD) — Required for white labeling, custom branding, and advanced features.
-
-To enable commercial features, you must set a valid `LICENSE_KEY`.  
-For commercial licenses, visit [siyana-cmms.com/pricing?type=selfhosted](https://siyana-cmms.com/pricing?type=selfhosted)
-or email us at [contact@siyana-cmms.com](mailto:contact@siyana-cmms.com).
-
-<img src="https://api.star-history.com/svg?repos=siyanajs/cmms&type=Date"/>
