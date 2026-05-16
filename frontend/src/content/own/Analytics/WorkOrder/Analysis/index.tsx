@@ -9,7 +9,6 @@ import Costs from './Costs';
 import { Filter } from '../WOModal';
 import WOByPriority from './WOByPriority';
 import WOByCompletedBy from './WOByCompletedBy';
-import WOByCategory from './WOByCategory';
 import TimeByWeek from './TimeByWeek';
 import WOByWeek from './WOByWeek';
 import CustomDateRangePicker from '../../CustomDateRangePicker';
@@ -61,9 +60,6 @@ function WOStatusStats({ handleOpenWOModal }: WOStatusStatsProps) {
         </Grid>
         <Grid item xs={12} md={6}>
           <WOByPriority handleOpenModal={handleOpenWOModal} start={start} end={end} />
-        </Grid>
-        <Grid item xs={12} md={6}>
-          <WOByCategory handleOpenModal={handleOpenWOModal} start={start} end={end} />
         </Grid>
         <Grid item xs={12} md={6}>
           <WOByWeek handleOpenModal={handleOpenWOModal} />

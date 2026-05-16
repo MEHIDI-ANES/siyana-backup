@@ -48,7 +48,6 @@ import {
 import { getVendorsMini } from '../../../../slices/vendor';
 import { getUsersMini } from '../../../../slices/user';
 import { getLocationsMini } from '../../../../slices/location';
-import { getCategories } from '../../../../slices/category';
 import { getAssetsMini } from '../../../../slices/asset';
 import { getTeamsMini } from '../../../../slices/team';
 import { AssetMiniDTO } from '../../../../models/owns/asset';
@@ -58,7 +57,6 @@ import { getPartsMini } from '../../../../slices/part';
 import { UserMiniDTO } from '../../../../models/user';
 import { VendorMiniDTO } from '../../../../models/owns/vendor';
 import { TeamMiniDTO } from '../../../../models/owns/team';
-import Category from '../../../../models/owns/category';
 import DateTimePicker from '@mui/lab/DateTimePicker';
 import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 import { useBrand } from '../../../../hooks/useBrand';
@@ -164,7 +162,6 @@ function Workflows() {
   const { workflows } = useSelector((state) => state.workflows);
   const { vendorsMini } = useSelector((state) => state.vendors);
   const { locationsMini } = useSelector((state) => state.locations);
-  const { categories } = useSelector((state) => state.categories);
   const { usersMini } = useSelector((state) => state.users);
   const { assetsMini } = useSelector((state) => state.assets);
   const { teamsMini } = useSelector((state) => state.teams);
@@ -182,9 +179,6 @@ function Workflows() {
   const fetchLocations = async () => {
     if (!locationsMini.length) dispatch(getLocationsMini());
   };
-  const fetchCategories = async (category: string) => {
-    if (!categories[category]) dispatch(getCategories(category));
-  };
   const fetchAssets = async () => {
     if (!assetsMini.length) dispatch(getAssetsMini());
   };
@@ -201,8 +195,7 @@ function Workflows() {
       | string
       | UserMiniDTO
       | VendorMiniDTO
-      | TeamMiniDTO
-      | Category,
+      | TeamMiniDTO,
       WorkflowCondition
     >
   > = {
@@ -214,29 +207,6 @@ function Workflows() {
       formatter: (asset: AssetMiniDTO) => ({
         label: asset.name,
         value: asset.id
-      }),
-      apiFormatter: objectFormatter
-    },
-    CATEGORY_IS: {
-      type: 'select',
-      accessor: currentMainCondition.startsWith('WORK_ORDER')
-        ? 'workOrderCategory'
-        : 'purchaseOrderCategory',
-      items:
-        categories[
-          currentMainCondition.startsWith('WORK_ORDER')
-            ? 'work-order-categories'
-            : 'purchase-order-categories'
-        ] ?? [],
-      onOpen: () =>
-        fetchCategories(
-          currentMainCondition.startsWith('WORK_ORDER')
-            ? 'work-order-categories'
-            : 'purchase-order-categories'
-        ),
-      formatter: (category: Category) => ({
-        label: category.name,
-        value: category.id
       }),
       apiFormatter: objectFormatter
     },
@@ -327,8 +297,7 @@ function Workflows() {
       | string
       | UserMiniDTO
       | VendorMiniDTO
-      | TeamMiniDTO
-      | Category,
+      | TeamMiniDTO,
       WorkflowAction
     >
   > = {
@@ -343,33 +312,6 @@ function Workflows() {
       formatter: (asset: AssetMiniDTO) => ({
         label: asset.name,
         value: asset.id
-      }),
-      apiFormatter: objectFormatter
-    },
-    ASSIGN_CATEGORY: {
-      type: 'select',
-      accessor:
-        currentMainCondition.startsWith('WORK_ORDER') ||
-        currentMainCondition.startsWith('REQUEST')
-          ? 'workOrderCategory'
-          : 'purchaseOrderCategory',
-      items:
-        categories[
-          currentMainCondition.startsWith('WORK_ORDER') ||
-          currentMainCondition.startsWith('REQUEST')
-            ? 'work-order-categories'
-            : 'purchase-order-categories'
-        ] ?? [],
-      onOpen: () =>
-        fetchCategories(
-          currentMainCondition.startsWith('WORK_ORDER') ||
-            currentMainCondition.startsWith('REQUEST')
-            ? 'work-order-categories'
-            : 'purchase-order-categories'
-        ),
-      formatter: (category: Category) => ({
-        label: category.name,
-        value: category.id
       }),
       apiFormatter: objectFormatter
     },
@@ -511,8 +453,6 @@ function Workflows() {
     //TODO reset state
   };
   const onEdit = (workflow: Workflow) => {
-    fetchCategories('work-order-categories');
-    fetchCategories('purchase-order-categories');
     fetchVendors();
     fetchLocations();
     fetchParts();
@@ -551,8 +491,6 @@ function Workflows() {
         'location',
         'user',
         'team',
-        'workOrderCategory',
-        'purchaseOrderCategory',
         'checklist',
         'vendor',
         'part'
@@ -597,8 +535,6 @@ function Workflows() {
         'location',
         'user',
         'team',
-        'workOrderCategory',
-        'purchaseOrderCategory',
         'checklist',
         'vendor'
       ];

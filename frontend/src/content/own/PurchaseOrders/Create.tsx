@@ -56,15 +56,6 @@ function CreatePurchaseOrder() {
       midWidth: true
     },
     {
-      name: 'category',
-      type: 'select',
-      label: t('category'),
-      type2: 'category',
-      category: 'purchase-order-categories',
-      placeholder: t('category'),
-      midWidth: true
-    },
-    {
       name: 'shippingDueDate',
       type: 'date',
       label: t('due_date'),
@@ -257,7 +248,6 @@ function CreatePurchaseOrder() {
                       showSnackBar(t('each_item_superior_zero'), 'error');
                       return;
                     }
-                    values.category = formatSelect(values.category);
                     values.vendor = formatSelect(values.vendor);
                     values.approveOnSubmit = formatSwitch(
                       values,

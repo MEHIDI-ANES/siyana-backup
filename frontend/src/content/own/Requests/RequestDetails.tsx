@@ -138,10 +138,6 @@ export default function RequestDetails({
         : null
     },
     {
-      label: t('category'),
-      value: request.category?.name
-    },
-    {
       label: t('feedback'),
       value: request.cancellationReason
     },

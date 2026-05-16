@@ -131,10 +131,6 @@ export default function PMDetails({
       label: t('estimated_duration'),
       value: preventiveMaintenance.estimatedDuration
     },
-    {
-      label: t('category'),
-      value: preventiveMaintenance?.category?.name
-    }
   ];
   return (
     <Grid

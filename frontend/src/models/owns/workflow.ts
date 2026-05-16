@@ -3,7 +3,6 @@ import { AssetMiniDTO, AssetStatus } from './asset';
 import { LocationMiniDTO } from './location';
 import { UserMiniDTO } from '../user';
 import { TeamMiniDTO } from './team';
-import Category from './category';
 import { Checklist } from './checklists';
 import { VendorMiniDTO } from './vendor';
 import { PartMiniDTO } from './part';
@@ -15,14 +14,12 @@ type PartAction = typeof partActions[number];
 type PartCondition = typeof partConditions[number];
 export const purchaseOrderActions = [
   'ASSIGN_VENDOR',
-  'ASSIGN_CATEGORY',
   'APPROVE',
   'REJECT',
   'SEND_REMINDER_EMAIL'
 ] as const;
 export const purchaseOrderConditions = [
   'VENDOR_IS',
-  'CATEGORY_IS',
   'STATUS_IS',
   'DUE_DATE_BETWEEN',
   'DUE_DATE_AFTER'
@@ -33,7 +30,6 @@ export const requestActions = [
   'ASSIGN_LOCATION',
   'ASSIGN_USER',
   'ASSIGN_TEAM',
-  'ASSIGN_CATEGORY',
   'ADD_CHECKLIST',
   'APPROVE',
   'SEND_REMINDER_EMAIL'
@@ -44,7 +40,6 @@ export const requestConditions = [
   'LOCATION_IS',
   'USER_IS',
   'TEAM_IS',
-  'CATEGORY_IS',
   'CREATED_AT_BETWEEN',
   'DUE_DATE_BETWEEN',
   'DUE_DATE_AFTER',
@@ -81,7 +76,6 @@ export const workOrderActions = [
   'ASSIGN_LOCATION',
   'ASSIGN_USER',
   'ASSIGN_TEAM',
-  'ASSIGN_CATEGORY',
   'ADD_CHECKLIST',
   'SEND_REMINDER_EMAIL'
 ] as const;
@@ -91,7 +85,6 @@ export const workOrderConditions = [
   'LOCATION_IS',
   'USER_IS',
   'TEAM_IS',
-  'CATEGORY_IS',
   'CREATED_AT_BETWEEN',
   'DUE_DATE_BETWEEN',
   'DUE_DATE_AFTER',
@@ -131,10 +124,8 @@ export interface WorkflowAction {
   location: LocationMiniDTO;
   user: UserMiniDTO;
   team: TeamMiniDTO;
-  workOrderCategory: Category;
   checklist: Checklist;
   vendor: VendorMiniDTO;
-  purchaseOrderCategory: Category;
   value: string;
   assetStatus: AssetStatus;
   numberValue: number;
@@ -150,13 +141,11 @@ export interface WorkflowCondition {
   location: LocationMiniDTO;
   user: UserMiniDTO;
   team: TeamMiniDTO;
-  workOrderCategory: Category;
   checklist: Checklist;
   createdTimeStart: number;
   createdTimeEnd: number;
   vendor: VendorMiniDTO;
   part: PartMiniDTO;
-  purchaseOrderCategory: Category;
   workOrderStatus: string;
   purchaseOrderStatus: PurchaseOrderStatus;
   startDate: string;

@@ -18,7 +18,6 @@ function WorkOrderSettings() {
     },
     { label: t('primary_worker'), name: 'primaryUser' },
     { label: t('due_date'), name: 'dueDate' },
-    { label: t('category'), name: 'category' },
     { label: t('team'), name: 'team' }
   ];
 

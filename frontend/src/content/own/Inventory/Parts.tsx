@@ -67,7 +67,6 @@ import SearchInput from '../components/SearchInput';
 import { PlanFeature } from '../../../models/owns/subscriptionPlan';
 import { createColumnHelper } from '@tanstack/react-table';
 import useTableState from '../../../hooks/useTableState';
-import { CategoryMiniDTO } from '../../../models/owns/category';
 import { getErrorMessage } from '../../../utils/api';
 
 interface PropsType {
@@ -87,7 +86,6 @@ const fieldMapping: Record<string, string> = {
   quantity: 'quantity',
   barcode: 'barcode',
   area: 'area',
-  category: 'category.name',
   description: 'description',
   createdAt: 'createdAt',
   openWorkOrders: 'openWorkOrders'
@@ -263,7 +261,6 @@ const Parts = ({ setAction }: PropsType) => {
     newValues.teams = formatSelectMultiple(newValues.teams);
     newValues.customers = formatSelectMultiple(newValues.customers);
     newValues.vendors = formatSelectMultiple(newValues.vendors);
-    newValues.category = formatSelect(newValues.category);
     return newValues;
   };
 
@@ -314,12 +311,6 @@ const Parts = ({ setAction }: PropsType) => {
       cell: (info) => info.getValue() || '',
       size: 150
     }),
-    columnHelper.accessor((row) => row.category?.name, {
-      id: 'category',
-      header: () => t('category'),
-      cell: (info) => info.getValue() || '',
-      size: 150
-    }),
     columnHelper.accessor('description', {
       id: 'description',
       header: () => t('description'),
@@ -359,14 +350,6 @@ const Parts = ({ setAction }: PropsType) => {
       label: t('description'),
       placeholder: t('description'),
       multiple: true
-    },
-    {
-      name: 'category',
-      type: 'select',
-      type2: 'category',
-      category: 'part-categories',
-      label: t('category'),
-      placeholder: t('enter_part_category')
     },
     {
       name: 'cost',
@@ -545,10 +528,6 @@ const Parts = ({ setAction }: PropsType) => {
       value: part.id
     },
     {
-      label: t('category'),
-      value: part.category?.name
-    },
-    {
       label: t('quantity'),
       value: getFormattedQuantityWithUnit(part.quantity, part.unit)
     },
@@ -597,12 +576,6 @@ const Parts = ({ setAction }: PropsType) => {
             submitText={t('save')}
             values={{
               ...currentPart,
-              category: currentPart?.category
-                ? {
-                    label: currentPart?.category?.name,
-                    value: currentPart?.category?.id
-                  }
-                : null,
               assignedTo: currentPart?.assignedTo.map((user) => {
                 return {
                   label: `${user.firstName} ${user.lastName}`,

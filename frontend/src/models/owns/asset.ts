@@ -6,7 +6,6 @@ import { VendorMiniDTO } from './vendor';
 import Location from './location';
 import { CustomerMiniDTO } from './customer';
 import File, { FileMiniDTO } from './file';
-import Category from './category';
 
 export default interface Asset extends Audit {
   id: number;
@@ -39,7 +38,6 @@ export interface AssetDTO extends Audit {
   serialNumber: string;
   status: AssetStatus;
   barCode: string;
-  category: Category;
   description: string;
   primaryUser: UserMiniDTO;
   assignedTo: UserMiniDTO[];

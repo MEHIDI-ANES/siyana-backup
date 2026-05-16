@@ -23,7 +23,6 @@ function Filters({ filterFields, onFilterChange, onSave }: OwnProps) {
   const { t }: { t: any } = useTranslation();
   const { customersMini } = useSelector((state) => state.customers);
   const { locationsMini } = useSelector((state) => state.locations);
-  const { categories } = useSelector((state) => state.categories);
   const { usersMini } = useSelector((state) => state.users);
   const { teamsMini } = useSelector((state) => state.teams);
 
@@ -33,7 +32,6 @@ function Filters({ filterFields, onFilterChange, onSave }: OwnProps) {
     operator?: SearchOperator;
     type: FilterFieldType;
   }[] = [
-    { accessor: 'categories', fieldName: 'category', type: 'array' },
     { accessor: 'locations', fieldName: 'location', type: 'array' },
     {
       accessor: 'area',
@@ -77,13 +75,6 @@ function Filters({ filterFields, onFilterChange, onSave }: OwnProps) {
     { accessor: 'updatedAt', fieldName: 'updatedAt', type: 'date' }
   ];
   const fields: Array<IField> = [
-    {
-      name: 'categories',
-      type: 'select',
-      label: t('category'),
-      type2: 'category',
-      category: 'asset-categories'
-    },
     {
       name: 'locations',
       type: 'select',
@@ -179,12 +170,6 @@ function Filters({ filterFields, onFilterChange, onSave }: OwnProps) {
       | [string, string];
   } => {
     return {
-      categories: getLabelAndValue(
-        filterFields,
-        categories['asset-categories'],
-        'category',
-        'name'
-      ),
       locations: getLabelAndValue(
         filterFields,
         locationsMini,

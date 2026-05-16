@@ -23,7 +23,6 @@ function MoreFilters({ filterFields, onFilterChange, onClose }: OwnProps) {
   const { t }: { t: any } = useTranslation();
   const { customersMini } = useSelector((state) => state.customers);
   const { locationsMini } = useSelector((state) => state.locations);
-  const { categories } = useSelector((state) => state.categories);
   const { usersMini } = useSelector((state) => state.users);
   const { assetsMini } = useSelector((state) => state.assets);
   const { teamsMini } = useSelector((state) => state.teams);
@@ -35,7 +34,6 @@ function MoreFilters({ filterFields, onFilterChange, onClose }: OwnProps) {
     type: FilterFieldType;
   }[] = [
     { accessor: 'assets', fieldName: 'asset', type: 'array' },
-    { accessor: 'categories', fieldName: 'category', type: 'array' },
     { accessor: 'teams', fieldName: 'team', type: 'array' },
     { accessor: 'primaryUsers', fieldName: 'primaryUser', type: 'array' },
     { accessor: 'locations', fieldName: 'location', type: 'array' },
@@ -78,14 +76,6 @@ function MoreFilters({ filterFields, onFilterChange, onClose }: OwnProps) {
       type: 'select',
       label: t('asset'),
       type2: 'asset',
-      multiple: true
-    },
-    {
-      name: 'categories',
-      type: 'select',
-      label: t('category'),
-      type2: 'category',
-      category: 'work-order-categories',
       multiple: true
     },
     {
@@ -203,12 +193,6 @@ function MoreFilters({ filterFields, onFilterChange, onClose }: OwnProps) {
       ).value,
       assets: getLabelAndValue(filterFields, assetsMini, 'asset', 'name'),
       teams: getLabelAndValue(filterFields, teamsMini, 'team', 'name'),
-      categories: getLabelAndValue(
-        filterFields,
-        categories['work-order-categories'],
-        'category',
-        'name'
-      ),
       primaryUsers: getLabelAndValue(
         filterFields,
         usersMini,

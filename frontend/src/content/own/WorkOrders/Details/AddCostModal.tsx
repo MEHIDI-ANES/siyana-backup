@@ -43,14 +43,6 @@ export default function AddCostModal({
       midWidth: true
     },
     {
-      name: 'category',
-      type: 'select',
-      label: t('category'),
-      type2: 'category',
-      category: 'cost-categories',
-      midWidth: true
-    },
-    {
       name: 'date',
       type: 'date',
       label: t('date'),
@@ -103,7 +95,6 @@ export default function AddCostModal({
               formattedValues.assignedTo = formatSelect(
                 formattedValues.assignedTo
               );
-              formattedValues.category = formatSelect(formattedValues.category);
               return dispatch(
                 createAdditionalCost(workOrderId, formattedValues)
               )

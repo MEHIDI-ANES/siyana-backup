@@ -31,7 +31,6 @@ function WorkOrderSettings() {
     { label: t('team'), name: 'team' },
     { label: t('location'), name: 'location' },
     { label: t('due_date'), name: 'dueDate' },
-    { label: t('category'), name: 'category' },
     { label: t('purchase_order'), name: 'purchaseOrder' },
     { label: t('files'), name: 'files' },
     { label: t('signature'), name: 'signature' }

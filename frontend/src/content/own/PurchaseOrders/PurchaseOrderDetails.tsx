@@ -133,10 +133,6 @@ export default function PurchaseOrderDetails(props: PurchaseOrderDetailsProps) {
       value: getFormattedDate(purchaseOrder1.shippingDueDate)
     },
     {
-      label: t('category'),
-      value: purchaseOrder1.category?.name
-    },
-    {
       label: t('created_at'),
       value: getFormattedDate(purchaseOrder1.createdAt)
     },

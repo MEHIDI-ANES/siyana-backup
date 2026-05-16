@@ -21,7 +21,6 @@ import { UserMiniDTO } from '../../../../models/user';
 import UserAvatars from '../../components/UserAvatars';
 import { LocationMiniDTO } from '../../../../models/owns/location';
 import WorkOrder from '../../../../models/owns/workOrder';
-import Category from '../../../../models/owns/category';
 import { AssetMiniDTO } from '../../../../models/owns/asset';
 import { dayDiff } from '../../../../utils/dates';
 import File from '../../../../models/owns/file';
@@ -141,14 +140,6 @@ export default function WOModal({
       valueGetter: (params: GridValueGetterParams<null, WorkOrder>) =>
         params.row.location?.address,
       uiConfigKey: 'locations'
-    },
-    {
-      field: 'category',
-      headerName: t('category'),
-      description: t('category'),
-      width: 150,
-      valueGetter: (params: GridValueGetterParams<Category>) =>
-        params.value?.name
     },
     {
       field: 'asset',

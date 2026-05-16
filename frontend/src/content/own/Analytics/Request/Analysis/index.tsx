@@ -8,7 +8,6 @@ import { Filter } from '../WOModal';
 import RequestStatsByPriority from './RequestStatsByPriority';
 import RequestsByDate from './RequestsByDate';
 import CustomDateRangePicker from '../../CustomDateRangePicker';
-import RequestsByCategory from './RequestsByCategory';
 import RequestsResolution from './RequestsResolution';
 
 interface WOStatusStatsProps {
@@ -52,9 +51,6 @@ function RequestAnalysis({ handleOpenWOModal }: WOStatusStatsProps) {
         </Grid>
         <Grid item xs={12} md={6}>
           <RequestStatsByPriority handleOpenModal={handleOpenWOModal} start={start} end={end} />
-        </Grid>
-        <Grid item xs={12} md={6}>
-          <RequestsByCategory handleOpenModal={handleOpenWOModal} start={start} end={end} />
         </Grid>
         <Grid item xs={12}>
           <RequestsResolution handleOpenModal={handleOpenWOModal} start={start} end={end} />

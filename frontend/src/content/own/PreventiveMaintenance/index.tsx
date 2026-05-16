@@ -66,7 +66,6 @@ import {
 import { UserMiniDTO } from '../../../models/user';
 import UserAvatars from '../components/UserAvatars';
 import PreventiveMaintenance from '../../../models/owns/preventiveMaintenance';
-import Category from '../../../models/owns/category';
 import { LocationMiniDTO } from '../../../models/owns/location';
 import { AssetMiniDTO } from '../../../models/owns/asset';
 import { patchTasksOfPreventiveMaintenance } from '../../../slices/task';
@@ -145,7 +144,6 @@ function PMs() {
     primaryUser: 'primaryUser.firstName',
     assignedTo: 'assignedTo',
     location: 'location.name',
-    category: 'category.name',
     asset: 'asset.name'
   };
 
@@ -312,7 +310,6 @@ function PMs() {
     newValues.asset = formatSelect(newValues.asset);
     newValues.assignedTo = formatSelectMultiple(newValues.assignedTo);
     newValues.priority = newValues.priority?.value;
-    newValues.category = formatSelect(newValues.category);
     newValues.daysOfWeek = newValues.daysOfWeek?.map((day) => day.value) ?? [];
     newValues.recurrenceBasedOn = newValues.recurrenceBasedOn?.value;
     newValues.recurrenceType = newValues.recurrenceType?.value;
@@ -379,12 +376,6 @@ function PMs() {
       meta: {
         uiConfigKey: 'locations'
       }
-    }),
-    columnHelper.accessor((row) => row.category?.name, {
-      id: 'category',
-      header: () => t('category'),
-      cell: (info) => info.getValue() || '',
-      size: 150
     }),
     columnHelper.accessor((row) => row.asset?.name, {
       id: 'asset',
