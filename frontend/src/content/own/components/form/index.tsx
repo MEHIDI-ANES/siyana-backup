@@ -24,6 +24,7 @@ import useAuth from '../../../../hooks/useAuth';
 import { CustomSelect } from './CustomSelect2';
 import SignaturePad from './SignaturePad';
 import DateRangePicker from './DateRangePicker';
+import WorkerShiftTable from './WorkerShiftTable';
 
 interface PropsType {
   fields: Array<IField>;
@@ -250,6 +251,14 @@ export default (props: PropsType) => {
                       value={formik.values[field.name]}
                       onChange={(signature) => {
                         formik.setFieldValue(field.name, signature);
+                      }}
+                    />
+                  ) : field.type === 'workerShiftTable' ? (
+                    <WorkerShiftTable
+                      label={field.label}
+                      value={formik.values[field.name] ?? []}
+                      onChange={(entries) => {
+                        handleChange(formik, field.name, entries);
                       }}
                     />
                   ) : (

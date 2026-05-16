@@ -630,32 +630,9 @@ function Assets() {
       label: t('image')
     },
     {
-      name: 'assignedTo',
-      type: 'titleGroupField',
+      name: 'workerShifts',
+      type: 'workerShiftTable',
       label: t('assigned_to')
-    },
-    {
-      name: 'primaryUser',
-      type: 'select',
-      type2: 'user',
-      label: t('worker'),
-      placeholder: t('primary_user_description')
-    },
-    {
-      name: 'assignedTo',
-      type: 'select',
-      type2: 'user',
-      multiple: true,
-      label: t('additional_workers'),
-      placeholder: 'additional_workers_description'
-    },
-    {
-      name: 'teams',
-      type: 'select',
-      type2: 'team',
-      multiple: true,
-      label: t('teams'),
-      placeholder: 'Select teams'
     },
     {
       name: 'moreInfos',
