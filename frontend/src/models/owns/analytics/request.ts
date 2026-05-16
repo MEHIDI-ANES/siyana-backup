@@ -1,5 +1,3 @@
-import { CategoryMiniDTO } from '../category';
-
 export interface RequestsByDate {
   cycleTime: number;
   date: string;
@@ -25,6 +23,3 @@ export interface RequestsResolvedByDate {
   date: string;
 }
 
-export interface CountByCategory extends CategoryMiniDTO {
-  count: number;
-}

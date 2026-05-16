@@ -459,10 +459,6 @@ export default function WorkOrderDetails(props: WorkOrderDetailsProps) {
         : null
     },
     {
-      label: t('category'),
-      value: workOrder.category?.name
-    },
-    {
       label: t('location'),
       value: workOrder.location?.name,
       type: 'location',

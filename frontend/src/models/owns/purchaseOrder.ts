@@ -1,14 +1,12 @@
 import { Audit } from './audit';
 import { Vendor } from './vendor';
 import { PartQuantityMiniDTO } from './partQuantity';
-import Category from './category';
 
 export type PurchaseOrderStatus = 'APPROVED' | 'PENDING' | 'REJECTED';
 export default interface PurchaseOrder extends Audit {
   status: PurchaseOrderStatus;
   name: string;
   id: number;
-  category: Category;
   additionalDetails: string;
   vendor?: Vendor;
   shippingDueDate: string;

@@ -37,18 +37,9 @@ export interface IField {
     | 'asset'
     | 'priority'
     | 'task'
-    | 'category'
     | 'parentLocation'
     | 'role'
     | 'currency';
-  category?:
-    | 'purchase-order-categories'
-    | 'cost-categories'
-    | 'time-categories'
-    | 'work-order-categories'
-    | 'meter-categories'
-    | 'part-categories'
-    | 'asset-categories';
   name: string;
   placeholder?: string;
   fileType?: 'file' | 'image';

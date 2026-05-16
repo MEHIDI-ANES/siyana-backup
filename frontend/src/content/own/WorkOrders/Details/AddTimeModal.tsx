@@ -54,13 +54,6 @@ export default function AddTimeModal({
       label: t('work_started_at')
     },
     {
-      name: 'timeCategory',
-      type: 'select',
-      label: t('category'),
-      type2: 'category',
-      category: 'time-categories'
-    },
-    {
       name: 'duration',
       type: 'titleGroupField',
       label: t('duration')
@@ -114,9 +107,6 @@ export default function AddTimeModal({
               const formattedValues = { ...values };
               formattedValues.assignedTo = formatSelect(
                 formattedValues.assignedTo
-              );
-              formattedValues.timeCategory = formatSelect(
-                formattedValues.timeCategory
               );
               formattedValues.duration =
                 values.hours * 3600 + values.minutes * 60;

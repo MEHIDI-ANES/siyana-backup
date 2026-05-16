@@ -164,15 +164,6 @@ const ShowAsset = ({}: PropsType) => {
       midWidth: true
     },
     {
-      name: 'category',
-      midWidth: true,
-      label: t('category'),
-      placeholder: t('category'),
-      type: 'select',
-      type2: 'category',
-      category: 'asset-categories'
-    },
-    {
       name: 'area',
       type: 'text',
       midWidth: true,
@@ -321,12 +312,6 @@ const ShowAsset = ({}: PropsType) => {
                 ? {
                     label: asset?.location.name,
                     value: asset?.location.id
-                  }
-                : null,
-              category: asset?.category
-                ? {
-                    label: asset.category.name,
-                    value: asset.category.id
                   }
                 : null,
               primaryUser: asset?.primaryUser

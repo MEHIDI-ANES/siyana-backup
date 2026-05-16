@@ -240,7 +240,6 @@ function Requests() {
     newValues.asset = formatSelect(newValues.asset);
     newValues.assignedTo = formatSelectMultiple(newValues.assignedTo);
     newValues.priority = newValues.priority?.value;
-    newValues.category = formatSelect(newValues.category);
     return newValues;
   };
 
@@ -320,7 +319,6 @@ function Requests() {
       'asset',
       'location',
       'primaryUser',
-      'category',
       'dueDate',
       'team'
     ];

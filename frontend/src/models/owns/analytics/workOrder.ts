@@ -1,5 +1,4 @@
 import { UserMiniDTO } from '../../user';
-import { CategoryMiniDTO } from '../category';
 import { AssetMiniDTO } from '../asset';
 
 export interface WoOverviewStats {
@@ -40,10 +39,6 @@ export interface WOHours {
 }
 
 export interface WOCountsByUser extends UserMiniDTO {
-  count: number;
-}
-
-export interface WOCountsByCategory extends CategoryMiniDTO {
   count: number;
 }
 

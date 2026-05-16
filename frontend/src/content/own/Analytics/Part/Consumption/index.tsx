@@ -9,8 +9,6 @@ import PartConsumptionsByDate from './PartConsumptionsByDate';
 import CustomDateRangePicker from '../../CustomDateRangePicker';
 import PartConsumptionsPareto from './PartConsumptionsPareto';
 import PartConsumptionsByAsset from './PartConsumptionsByAsset';
-import PartConsumptionByCategory from './PartConsumptionByCategory';
-import PartConsumptionByWOCategory from './PartConsumptionByWOCategory';
 
 interface WOStatusStatsProps {
   handleOpenWOModal: (
@@ -56,12 +54,6 @@ function PartsConsumption({ handleOpenWOModal }: WOStatusStatsProps) {
         </Grid>
         <Grid item xs={12} md={6}>
           <PartConsumptionsByAsset handleOpenModal={handleOpenWOModal} start={start} end={end} />
-        </Grid>
-        <Grid item xs={12} md={6}>
-          <PartConsumptionByCategory handleOpenModal={handleOpenWOModal} start={start} end={end} />
-        </Grid>
-        <Grid item xs={12} md={6}>
-          <PartConsumptionByWOCategory handleOpenModal={handleOpenWOModal} start={start} end={end} />
         </Grid>
         <Grid item xs={12}>
           <PartConsumptionsByDate handleOpenModal={handleOpenWOModal} start={start} end={end} />

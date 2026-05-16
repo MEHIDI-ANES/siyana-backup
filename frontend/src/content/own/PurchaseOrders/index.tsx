@@ -49,7 +49,6 @@ import {
   editPOPartQuantities,
   getPartQuantitiesByPurchaseOrder
 } from '../../../slices/partQuantity';
-import Category from '../../../models/owns/category';
 import { SearchCriteria } from '../../../models/owns/page';
 import { onSearchQueryChange } from '../../../utils/overall';
 import SearchInput from '../components/SearchInput';
@@ -238,14 +237,6 @@ function PurchaseOrders() {
         }, 0)
     },
     {
-      field: 'category',
-      headerName: t('category'),
-      description: t('category'),
-      width: 150,
-      valueGetter: (params: GridRenderCellParams<Category>) =>
-        params.value?.name
-    },
-    {
       field: 'status',
       headerName: t('status'),
       description: t('status'),
@@ -297,15 +288,6 @@ function PurchaseOrders() {
       label: t('name'),
       placeholder: t('enter_po_name'),
       required: true,
-      midWidth: true
-    },
-    {
-      name: 'category',
-      type: 'select',
-      label: t('category'),
-      type2: 'category',
-      category: 'purchase-order-categories',
-      placeholder: t('category'),
       midWidth: true
     },
     {
@@ -476,18 +458,11 @@ function PurchaseOrders() {
                     value: currentPurchaseOrder.vendor.id.toString()
                   }
                 : null,
-              category: currentPurchaseOrder?.category
-                ? {
-                    label: currentPurchaseOrder.category.name,
-                    values: currentPurchaseOrder?.category.id
-                  }
-                : null,
               partQuantities
             }}
             onChange={({ field, e }) => {}}
             onSubmit={async (values) => {
               values.vendor = formatSelect(values.vendor);
-              values.category = formatSelect(values.category);
               return new Promise<void>((resolve, rej) => {
                 dispatch(editPurchaseOrder(currentPurchaseOrder.id, values))
                   .then(() => {

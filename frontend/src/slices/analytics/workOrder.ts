@@ -8,7 +8,6 @@ import {
   IncompleteWoStats,
   WOCostByDate,
   WOCostsAndTime,
-  WOCountsByCategory,
   WOCountsByUser,
   WOCountsByWeek,
   WOHours,
@@ -30,7 +29,6 @@ interface WOStatstate {
   incompleteByUser: IncompleteWOByUser[];
   completeByPrimaryUser: WOCountsByUser[];
   completeByCompletedBy: WOCountsByUser[];
-  completeByCategory: WOCountsByCategory[];
   completeByPriority: { [key: string]: number };
   completeByWeek: WOCountsByWeek[];
   completeTimesByWeek: WOTimeByWeek[];
@@ -93,7 +91,6 @@ const initialState: WOStatstate = {
   },
   completeByPrimaryUser: [],
   completeByCompletedBy: [],
-  completeByCategory: [],
   completeByPriority: {},
   completeByWeek: [],
   completeTimesByWeek: [],
@@ -107,7 +104,6 @@ const initialState: WOStatstate = {
     incompleteByStatus: false,
     completeByPrimaryUser: false,
     completeByCompletedBy: false,
-    completeByCategory: false,
     completeByPriority: false,
     completeCosts: false,
     completeByWeek: false,
@@ -220,13 +216,6 @@ const slice = createSlice({
     ) {
       const { stats } = action.payload;
       state.completeTimesByWeek = stats;
-    },
-    getCountsByCategory(
-      state: WOStatstate,
-      action: PayloadAction<{ stats: WOCountsByCategory[] }>
-    ) {
-      const { stats } = action.payload;
-      state.completeByCategory = stats;
     },
     getStatusesByDate(
       state: WOStatstate,
@@ -366,24 +355,6 @@ export const getCompleteByPriority = (start: Date, end: Date): AppThunk => async
   dispatch(
     slice.actions.setLoading({
       operation: 'completeByPriority',
-      loading: false
-    })
-  );
-};
-export const getCompleteByCategory = (start: Date, end: Date): AppThunk => async (dispatch) => {
-  dispatch(
-    slice.actions.setLoading({
-      operation: 'completeByCategory',
-      loading: true
-    })
-  );
-  const stats = await api.post<WOCountsByCategory[]>(
-    `${basePath}/complete/counts/category`, { start, end }
-  );
-  dispatch(slice.actions.getCountsByCategory({ stats }));
-  dispatch(
-    slice.actions.setLoading({
-      operation: 'completeByCategory',
       loading: false
     })
   );

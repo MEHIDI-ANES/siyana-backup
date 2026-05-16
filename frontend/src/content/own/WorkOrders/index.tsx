@@ -73,7 +73,6 @@ import {
 } from '../../../utils/overall';
 import { getSingleLocation } from '../../../slices/location';
 import { getSingleAsset } from '../../../slices/asset';
-import Category from '../../../models/owns/category';
 import { dayDiff } from '../../../utils/dates';
 import {
   FilterField,
@@ -107,7 +106,6 @@ const fieldMapping: Record<string, string> = {
   primaryUser: 'primaryUser.firstName',
   assignedTo: 'assignedTo',
   location: 'location.name',
-  category: 'category.name',
   asset: 'asset.name',
   daysSinceCreated: 'createdAt',
   files: 'files',
@@ -375,7 +373,6 @@ function WorkOrders() {
     newValues.requiredSignature = Array.isArray(newValues.requiredSignature)
       ? newValues?.requiredSignature.includes('on')
       : newValues.requiredSignature;
-    newValues.category = formatSelect(newValues.category);
     return newValues;
   };
   const onCreationSuccess = () => {
@@ -486,12 +483,6 @@ function WorkOrders() {
       meta: {
         uiConfigKey: 'locations'
       },
-      size: 150
-    }),
-    columnHelper.accessor((row) => row.category?.name, {
-      id: 'category',
-      header: () => t('category'),
-      cell: (info) => info.getValue() || '',
       size: 150
     }),
     columnHelper.accessor((row) => row.asset?.name, {
@@ -617,13 +608,6 @@ function WorkOrders() {
       type: 'select',
       label: t('priority'),
       type2: 'priority'
-    },
-    {
-      name: 'category',
-      type: 'select',
-      label: t('category'),
-      type2: 'category',
-      category: 'work-order-categories'
     },
     {
       name: 'primaryUser',

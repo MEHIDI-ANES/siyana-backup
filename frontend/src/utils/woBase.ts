@@ -61,13 +61,6 @@ export const getWOBaseFields = (
       placeholder: t('hours')
     },
     {
-      name: 'category',
-      type: 'select',
-      label: t('category'),
-      type2: 'category',
-      category: 'work-order-categories'
-    },
-    {
       name: 'primaryUser',
       type: 'select',
       label: t('primary_worker'),
@@ -112,12 +105,6 @@ export const getWOBaseValues = <T extends WorkOrderBase>(t: any, entity: T) => {
       ? {
           label: getPriorityLabel(entity?.priority, t),
           value: entity?.priority
-        }
-      : null,
-    category: entity?.category
-      ? {
-          label: entity?.category?.name,
-          value: entity?.category?.id
         }
       : null,
     primaryUser: entity?.primaryUser

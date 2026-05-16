@@ -42,24 +42,6 @@ const UserProfile = Loader(lazy(() => import('../content/own/UserProfile')));
 const CompanyProfile = Loader(
   lazy(() => import('../content/own/CompanyProfile'))
 );
-const WorkOrderCategories = Loader(
-  lazy(() => import('../content/own/Categories/WorkOrder'))
-);
-const PartCategories = Loader(
-  lazy(() => import('../content/own/Categories/Part'))
-);
-const AssetCategories = Loader(
-  lazy(() => import('../content/own/Categories/Asset'))
-);
-const PurchaseOrderCategories = Loader(
-  lazy(() => import('../content/own/Categories/PurchaseOrder'))
-);
-const TimeCategories = Loader(
-  lazy(() => import('../content/own/Categories/Timer'))
-);
-const CostCategories = Loader(
-  lazy(() => import('../content/own/Categories/Cost'))
-);
 const SubscriptionPlans = Loader(
   lazy(() => import('../content/own/Subscription/Plans'))
 );
@@ -259,35 +241,6 @@ const appRoutes = [
   {
     path: 'analytics',
     children: analyticsRoutes
-  },
-  {
-    path: 'categories',
-    children: [
-      {
-        path: '',
-        element: <WorkOrderCategories />
-      },
-      {
-        path: 'asset',
-        element: <AssetCategories />
-      },
-      {
-        path: 'purchase-order',
-        element: <PurchaseOrderCategories />
-      },
-      {
-        path: 'time',
-        element: <TimeCategories />
-      },
-      {
-        path: 'cost',
-        element: <CostCategories />
-      },
-      {
-        path: 'part',
-        element: <PartCategories />
-      }
-    ]
   },
   {
     path: 'vendors-customers',

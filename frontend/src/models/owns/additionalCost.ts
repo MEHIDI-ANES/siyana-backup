@@ -1,6 +1,5 @@
 import { Audit } from './audit';
 import User, { users } from './user';
-import Category, { categories } from './category';
 
 export default interface AdditionalCost extends Audit {
   assignedTo: User;
@@ -9,7 +8,6 @@ export default interface AdditionalCost extends Audit {
   cost: number;
   date: string;
   includeToTotalCost: boolean;
-  category: Category;
 }
 
 export const additionalCosts: AdditionalCost[] = [
@@ -19,7 +17,6 @@ export const additionalCosts: AdditionalCost[] = [
     description: 'Description',
     includeToTotalCost: false,
     date: 'fchtjg',
-    category: categories[1],
     cost: 75,
     createdAt: 'fghb',
     createdBy: 1,

@@ -329,7 +329,6 @@ function Assets() {
     area: 'area',
     model: 'model',
     barCode: 'barCode',
-    category: 'category.name',
     description: 'description',
     primaryUser: 'primaryUser.firstName',
     assignedTo: 'assignedTo.firstName',
@@ -488,12 +487,6 @@ function Assets() {
       cell: (info) => info.getValue() || '',
       size: 120
     }),
-    columnHelper.accessor((row) => row.category?.name, {
-      id: 'category',
-      header: () => t('category'),
-      cell: (info) => info.getValue() || '',
-      size: 120
-    }),
     columnHelper.accessor('description', {
       id: 'description',
       header: () => t('description'),
@@ -622,15 +615,6 @@ function Assets() {
       label: t('serial_number'),
       placeholder: t('serial_number'),
       midWidth: true
-    },
-    {
-      name: 'category',
-      midWidth: true,
-      label: t('category'),
-      placeholder: t('category'),
-      type: 'select',
-      type2: 'category',
-      category: 'asset-categories'
     },
     {
       name: 'area',

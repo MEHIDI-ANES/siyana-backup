@@ -14,7 +14,6 @@ import ReceiptTwoToneIcon from '@mui/icons-material/ReceiptTwoTone';
 import BackupTableTwoToneIcon from '@mui/icons-material/BackupTableTwoTone';
 import SmartToyTwoToneIcon from '@mui/icons-material/SmartToyTwoTone';
 import SettingsTwoToneIcon from '@mui/icons-material/SettingsTwoTone';
-import CategoryTwoToneIcon from '@mui/icons-material/CategoryTwoTone';
 import AttachFileTwoToneIcon from '@mui/icons-material/AttachFileTwoTone';
 import { GroupsTwoTone, People } from '@mui/icons-material';
 import LocationOnTwoToneIcon from '@mui/icons-material/LocationOnTwoTone';
@@ -206,12 +205,6 @@ const ownMenuItems: MenuItems[] = [
             link: '/app/vendors-customers/customers'
           }
         ]
-      },
-      {
-        name: 'categories',
-        link: '/app/categories',
-        icon: CategoryTwoToneIcon,
-        permission: PermissionEntity.CATEGORIES_WEB
       },
       {
         name: 'files',

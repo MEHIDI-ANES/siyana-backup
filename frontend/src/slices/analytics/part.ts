@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { AppThunk } from 'src/store';
 import api from '../../utils/api';
 import {
-  PartConsumptionByCategory, PartConsumptionByWOCategory, PartConsumptionsByAsset,
+  PartConsumptionsByAsset,
   PartConsumptionsByDate, PartConsumptionsByPart,
   PartStats
 } from '../../models/owns/analytics/part';
@@ -14,10 +14,8 @@ const basePath = 'analytics/parts';
 interface PartStatstate {
   consumptionsOverview: PartStats;
   partConsumptionsByDate: PartConsumptionsByDate[];
-  partConsumptionsByCategory: PartConsumptionByCategory[];
   partConsumptionsByAsset: PartConsumptionsByAsset[];
   partConsumptionsByPart: PartConsumptionsByPart[];
-  partConsumptionByWOCategory: PartConsumptionByWOCategory[];
   loading: Omit<Record<keyof PartStatstate, boolean>, 'loading'>;
 }
 
@@ -31,15 +29,11 @@ const initialState: PartStatstate = {
   partConsumptionsByDate: [],
   partConsumptionsByAsset: [],
   partConsumptionsByPart: [],
-  partConsumptionsByCategory: [],
-  partConsumptionByWOCategory: [],
   loading: {
     consumptionsOverview: false,
     partConsumptionsByDate: false,
     partConsumptionsByAsset: false,
-    partConsumptionsByPart: false,
-    partConsumptionsByCategory: false,
-    partConsumptionByWOCategory: false
+    partConsumptionsByPart: false
   }
 };
 
@@ -75,20 +69,6 @@ const slice = createSlice({
     ) {
       const { stats } = action.payload;
       state.partConsumptionsByPart = stats;
-    },
-    getPartConsumptionsByCategory(
-      state: PartStatstate,
-      action: PayloadAction<{ stats: PartConsumptionByCategory[] }>
-    ) {
-      const { stats } = action.payload;
-      state.partConsumptionsByCategory = stats;
-    },
-    getPartConsumptionsByWOCategory(
-      state: PartStatstate,
-      action: PayloadAction<{ stats: PartConsumptionByWOCategory[] }>
-    ) {
-      const { stats } = action.payload;
-      state.partConsumptionByWOCategory = stats;
     },
     setLoading(
       state: PartStatstate,
@@ -170,42 +150,5 @@ export const getPartConsumptionsByPart = (start: Date, end: Date): AppThunk => a
     })
   );
 };
-
-export const getPartConsumptionsByPartCategory = (start: Date, end: Date): AppThunk => async (dispatch) => {
-  dispatch(
-    slice.actions.setLoading({
-      operation: 'partConsumptionsByCategory',
-      loading: true
-    })
-  );
-  const stats = await api.post<PartConsumptionByCategory[]>(`${basePath}/consumptions/parts-category`, { start, end });
-  dispatch(slice.actions.getPartConsumptionsByCategory({ stats }));
-  dispatch(
-    slice.actions.setLoading({
-      operation: 'partConsumptionsByCategory',
-      loading: false
-    })
-  );
-};
-export const getPartConsumptionsByWOCategory = (start: Date, end: Date): AppThunk => async (dispatch) => {
-  dispatch(
-    slice.actions.setLoading({
-      operation: 'partConsumptionByWOCategory',
-      loading: true
-    })
-  );
-  const stats = await api.post<PartConsumptionByWOCategory[]>(`${basePath}/consumptions/work-order-category`, {
-    start,
-    end
-  });
-  dispatch(slice.actions.getPartConsumptionsByWOCategory({ stats }));
-  dispatch(
-    slice.actions.setLoading({
-      operation: 'partConsumptionByWOCategory',
-      loading: false
-    })
-  );
-};
-
 
 export default slice;

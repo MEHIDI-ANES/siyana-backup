@@ -22,7 +22,6 @@ export const getOwnHeadersConfig = (
     { label: t('status'), keyName: 'status' },
     { label: t('estimated_hours'), keyName: 'estimatedDuration' },
     { label: t('priority'), keyName: 'priority' },
-    { label: t('category'), keyName: 'category' },
     { label: t('completed_by'), keyName: 'completedByEmail' },
     {
       label: t('assigned_to'),
@@ -92,7 +91,6 @@ export const getOwnHeadersConfig = (
       { label: t('model'), keyName: 'model' },
       { label: t('power'), keyName: 'power' },
       { label: t('manufacturer'), keyName: 'manufacturer' },
-      { label: t('category'), keyName: 'category' },
       { label: t('primary_worker'), keyName: 'primaryUserEmail' },
       {
         label: t('customers'),
@@ -136,7 +134,6 @@ export const getOwnHeadersConfig = (
       },
       { label: t('name'), keyName: 'name', required: true },
       { label: t('cost'), keyName: 'cost' },
-      { label: t('category'), keyName: 'category' },
       { label: t('non_stock'), keyName: 'nonStock' },
       { label: t('barcode'), keyName: 'barcode' },
       { label: t('description'), keyName: 'description' },

@@ -131,7 +131,6 @@ export const CompanySettingsProvider: FC = ({ children }) => {
       'team',
       'location',
       'dueDate',
-      'category',
       'purchaseOrder',
       'files',
       'signature'

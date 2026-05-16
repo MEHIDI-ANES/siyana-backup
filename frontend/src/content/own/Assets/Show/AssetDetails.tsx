@@ -60,7 +60,6 @@ const AssetDetails = ({ asset, loading }: PropsType) => {
   const informationFields = [
     { label: t('name'), value: asset?.name },
     { label: t('description'), value: asset?.description },
-    { label: t('category'), value: asset?.category?.name },
     { label: t('model'), value: asset?.model },
     { label: t('serial_number'), value: asset?.serialNumber },
     { label: t('power'), value: asset?.power },

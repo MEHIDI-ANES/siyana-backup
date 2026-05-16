@@ -3,7 +3,6 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { AppThunk } from 'src/store';
 import api from '../../utils/api';
 import {
-  CountByCategory,
   RequestsByDate, RequestsResolvedByDate,
   RequestStats,
   RequestStatsByPriority
@@ -16,7 +15,6 @@ interface RequestStatstate {
   overview: RequestStats;
   requestsByDate: RequestsByDate[];
   requestsResolvedByDate: RequestsResolvedByDate[];
-  requestsByCategory: CountByCategory[];
   requestStatsByPriority: RequestStatsByPriority;
   loading: Omit<Record<keyof RequestStatstate, boolean>, 'loading'>;
 }
@@ -38,13 +36,11 @@ const initialState: RequestStatstate = {
   },
   requestsByDate: [],
   requestsResolvedByDate: [],
-  requestsByCategory: [],
   loading: {
     overview: false,
     requestsByDate: false,
     requestStatsByPriority: false,
-    requestsResolvedByDate: false,
-    requestsByCategory: false
+    requestsResolvedByDate: false
   }
 };
 
@@ -80,13 +76,6 @@ const slice = createSlice({
     ) {
       const { stats } = action.payload;
       state.requestsResolvedByDate = stats;
-    },
-    getRequestsByCategory(
-      state: RequestStatstate,
-      action: PayloadAction<{ stats: CountByCategory[] }>
-    ) {
-      const { stats } = action.payload;
-      state.requestsByCategory = stats;
     },
     setLoading(
       state: RequestStatstate,
@@ -168,20 +157,4 @@ export const getRequestsResolvedByDate = (start: Date, end: Date): AppThunk => a
   );
 };
 
-export const getRequestsByCategory = (start: Date, end: Date): AppThunk => async (dispatch) => {
-  dispatch(
-    slice.actions.setLoading({
-      operation: 'requestsByCategory',
-      loading: true
-    })
-  );
-  const stats = await api.post<CountByCategory[]>(`${basePath}/counts/category`, { start, end });
-  dispatch(slice.actions.getRequestsByCategory({ stats }));
-  dispatch(
-    slice.actions.setLoading({
-      operation: 'requestsByCategory',
-      loading: false
-    })
-  );
-};
 export default slice;
