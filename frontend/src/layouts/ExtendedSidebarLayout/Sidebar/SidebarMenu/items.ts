@@ -175,14 +175,6 @@ const ownMenuItems: MenuItems[] = [
         planFeature: PlanFeature.PURCHASE_ORDER
       },
       {
-        name: 'meters',
-        link: '/app/meters',
-        icon: SpeedTwoToneIcon,
-        permission: PermissionEntity.METERS,
-        planFeature: PlanFeature.METER,
-        uiConfigKey: 'meters'
-      },
-      {
         name: 'people_teams',
         link: '/app/people-teams',
         icon: People,

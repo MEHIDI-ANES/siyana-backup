@@ -54,9 +54,6 @@ const AssetCategories = Loader(
 const PurchaseOrderCategories = Loader(
   lazy(() => import('../content/own/Categories/PurchaseOrder'))
 );
-const MeterCategories = Loader(
-  lazy(() => import('../content/own/Categories/Meter'))
-);
 const TimeCategories = Loader(
   lazy(() => import('../content/own/Categories/Timer'))
 );
@@ -67,7 +64,6 @@ const SubscriptionPlans = Loader(
   lazy(() => import('../content/own/Subscription/Plans'))
 );
 const Files = Loader(lazy(() => import('../content/own/Files')));
-const Meters = Loader(lazy(() => import('../content/own/Meters')));
 const PurchaseOrders = Loader(
   lazy(() => import('../content/own/PurchaseOrders'))
 );
@@ -165,19 +161,6 @@ const appRoutes = [
   {
     path: 'files',
     element: <Files />
-  },
-  {
-    path: 'meters',
-    children: [
-      {
-        path: '',
-        element: <Meters />
-      },
-      {
-        path: ':meterId',
-        element: <Meters />
-      }
-    ]
   },
   {
     path: 'requests',
@@ -293,10 +276,6 @@ const appRoutes = [
         element: <PurchaseOrderCategories />
       },
       {
-        path: 'meter',
-        element: <MeterCategories />
-      },
-      {
         path: 'time',
         element: <TimeCategories />
       },
@@ -356,7 +335,6 @@ const appRoutes = [
       { path: 'assets', element: <Imports /> },
       { path: 'locations', element: <Imports /> },
       { path: 'parts', element: <Imports /> },
-      { path: 'meters', element: <Imports /> },
       { path: 'preventive-maintenances', element: <Imports /> }
     ]
   },

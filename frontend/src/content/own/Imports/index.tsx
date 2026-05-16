@@ -61,7 +61,6 @@ export type EntityType =
   | 'locations'
   | 'assets'
   | 'parts'
-  | 'meters'
   | 'preventive-maintenances';
 
 const Import = ({}: OwnProps) => {
@@ -93,7 +92,6 @@ const Import = ({}: OwnProps) => {
     { label: t('assets'), value: 'assets' },
     { label: t('locations'), value: 'locations' },
     { label: t('parts'), value: 'parts' },
-    { label: t('meters'), value: 'meters' },
     { label: t('preventive_maintenance'), value: 'preventive-maintenances' }
   ];
   useEffect(() => {
@@ -189,8 +187,6 @@ const Import = ({}: OwnProps) => {
         return 'import_location_success';
       case 'parts':
         return 'import_part_success';
-      case 'meters':
-        return 'import_meter_success';
       case 'preventive-maintenances':
         return 'import_pm_success';
     }

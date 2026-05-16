@@ -1,5 +1,4 @@
 import { FileType } from '../models/owns/file';
-import Meter from '../models/owns/meter';
 import check from 'check-types';
 import { CellBase, Matrix } from 'react-spreadsheet';
 import {
@@ -12,15 +11,6 @@ import { sameDay } from './dates';
 import { googleTrackingId, IS_LOCALHOST } from '../config';
 import ReactGA from 'react-ga4';
 import { UaEventOptions } from 'react-ga4/types/ga4';
-
-export const canAddReading = (meter: Meter): boolean => {
-  if (!meter) {
-    return false;
-  }
-  if (!meter.nextReading) return true;
-
-  return new Date() >= new Date(meter.nextReading);
-};
 
 export const getImageAndFiles = (
   files: { id: number; type: FileType }[],

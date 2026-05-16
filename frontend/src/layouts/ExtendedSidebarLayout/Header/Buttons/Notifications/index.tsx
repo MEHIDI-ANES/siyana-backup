@@ -44,7 +44,6 @@ import Notification, {
 import {
   getAssetUrl,
   getLocationUrl,
-  getMeterUrl,
   getPartUrl,
   getPurchaseOrderUrl,
   getRequestUrl,
@@ -200,9 +199,6 @@ function HeaderNotifications() {
       case 'PART':
         url = getPartUrl(id);
         break;
-      case 'METER':
-        url = getMeterUrl(id);
-        break;
       case 'LOCATION':
         url = getLocationUrl(id);
         break;
@@ -232,7 +228,6 @@ function HeaderNotifications() {
   const notificationIcons: Record<NotificationType, ReactElement> = {
     ASSET: <Inventory2TwoToneIcon />,
     LOCATION: <LocationOnTwoToneIcon />,
-    METER: <SpeedTwoToneIcon />,
     PART: <HandymanTwoToneIcon />,
     REQUEST: <MoveToInboxTwoToneIcon />,
     TEAM: <People />,

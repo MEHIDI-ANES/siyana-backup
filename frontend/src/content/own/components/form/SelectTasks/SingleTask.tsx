@@ -151,11 +151,7 @@ export default function SingleTask({
                   (task.taskBase.user && task.taskBase.user.id !== user.id) ||
                   disabled
                 }
-                type={
-                  task.taskBase.taskType === 'METER'
-                    ? 'number'
-                    : (task.taskBase.taskType as 'number' | 'text')
-                }
+                type={task.taskBase.taskType as 'number' | 'text'}
               />
             </Box>
           )}
@@ -166,15 +162,6 @@ export default function SingleTask({
               <ArrowDropDownCircleTwoToneIcon />
             </IconButton>
           </Tooltip>
-          {task.taskBase.taskType === 'METER' && (
-            <IconButton
-              onClick={() =>
-                !preview && navigate(`/app/meters/${task.taskBase.meter.id}`)
-              }
-            >
-              <SpeedTwoToneIcon color="primary" />
-            </IconButton>
-          )}
           <Tooltip arrow placement="top" title={t('add_notes')}>
             <IconButton onClick={() => !preview && toggleNotes(task.id)}>
               <NoteTwoToneIcon color="primary" />

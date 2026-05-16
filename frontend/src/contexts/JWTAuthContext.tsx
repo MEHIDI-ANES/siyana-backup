@@ -25,7 +25,6 @@ import { IField } from '../content/own/type';
 import WorkOrder from '../models/owns/workOrder';
 import { useDispatch } from 'react-redux';
 import { revertAll } from 'src/utils/redux';
-import Meter from '../models/owns/meter';
 import Asset, { AssetDTO } from '../models/owns/asset';
 import Location from '../models/owns/location';
 import { useZendesk } from 'react-use-zendesk';
@@ -876,15 +875,6 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
         state.user.id === entity.createdBy ||
         state.user.role.editOtherPermissions.includes(permissionEntity) ||
         isAssignedTo(entity as unknown as WorkOrder, state.user)
-      );
-    } else if (permissionEntity === PermissionEntity.METERS) {
-      const isAssignedTo = (meter: Meter, user: OwnUser): boolean => {
-        return meter.users.some((user1) => user1.id === user.id);
-      };
-      return (
-        state.user.id === entity.createdBy ||
-        state.user.role.editOtherPermissions.includes(permissionEntity) ||
-        isAssignedTo(entity as unknown as Meter, state.user)
       );
     } else if (permissionEntity === PermissionEntity.ASSETS) {
       const isAssignedTo = (asset: AssetDTO, user: OwnUser): boolean => {

@@ -6,7 +6,6 @@ export enum NotificationType {
   REQUEST = 'REQUEST',
   WORK_ORDER = 'WORK_ORDER',
   PART = 'PART',
-  METER = 'METER',
   LOCATION = 'LOCATION',
   TEAM = 'TEAM',
   PURCHASE_ORDER = 'PURCHASE_ORDER'

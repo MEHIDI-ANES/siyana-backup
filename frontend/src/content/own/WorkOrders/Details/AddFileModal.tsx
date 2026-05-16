@@ -10,7 +10,6 @@ import useAuth from '../../../../hooks/useAuth';
 import FeatureErrorMessage from '../../components/FeatureErrorMessage';
 import { PlanFeature } from '../../../../models/owns/subscriptionPlan';
 import { getImageAndFiles } from '../../../../utils/overall';
-import { createWorkOrderMeterTrigger } from '../../../../slices/workOrderMeterTrigger';
 import { useContext } from 'react';
 import { CompanySettingsContext } from '../../../../contexts/CompanySettingsContext';
 import { addFilesToWorkOrder } from '../../../../slices/workOrder';

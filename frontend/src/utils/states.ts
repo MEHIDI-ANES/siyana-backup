@@ -166,29 +166,6 @@ export const getOwnHeadersConfig = (
         formatter: arrayFormatter
       }
     ],
-    meters: [
-      {
-        label: t('id'),
-        keyName: 'id',
-        formatter: idFormatter
-      },
-      { label: t('name'), keyName: 'name', required: true },
-      { label: t('unit'), keyName: 'unit', required: true },
-      {
-        label: t('update_frequency'),
-        keyName: 'updateFrequency',
-        required: true
-      },
-      //TODO Asset
-      { label: t('asset_name'), keyName: 'assetName' },
-      { label: t('category'), keyName: 'meterCategory' },
-      { label: t('location_name'), keyName: 'locationName' },
-      {
-        label: t('users'),
-        keyName: 'usersEmails',
-        formatter: arrayFormatter
-      }
-    ],
     'preventive-maintenances': [
       { label: t('name'), keyName: 'name', required: true },
       { label: t('starts_on'), keyName: 'startsOn' },

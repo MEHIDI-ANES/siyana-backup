@@ -22,10 +22,6 @@ function UiConfigurationSettings() {
       label: t('location'),
       name: 'locations'
     },
-    {
-      label: t('meters'),
-      name: 'meters'
-    },
     { label: t('vendors_customers'), name: 'vendorsAndCustomers' }
   ];
 

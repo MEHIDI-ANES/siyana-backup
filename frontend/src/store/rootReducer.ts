@@ -8,7 +8,6 @@ import { reducer as locationReducer } from 'src/slices/location';
 import { reducer as roleReducer } from 'src/slices/role';
 import { reducer as userReducer } from 'src/slices/user';
 import { reducer as teamReducer } from 'src/slices/team';
-import { reducer as meterReducer } from 'src/slices/meter';
 import { reducer as partReducer } from 'src/slices/part';
 import { reducer as purchaseOrderReducer } from 'src/slices/purchaseOrder';
 import { reducer as requestReducer } from 'src/slices/request';
@@ -25,11 +24,9 @@ import { reducer as floorPlanReducer } from 'src/slices/floorPlan';
 import { reducer as currenciesReducer } from 'src/slices/currency';
 import { reducer as workOrderHistoriesReducer } from 'src/slices/workOrderHistory';
 import { reducer as relationReducer } from 'src/slices/relation';
-import { reducer as readingReducer } from 'src/slices/reading';
 import { reducer as fileReducer } from 'src/slices/file';
 import { reducer as subscriptionPlanReducer } from 'src/slices/subscriptionPlan';
 import { reducer as notificationReducer } from 'src/slices/notification';
-import { reducer as workOrderMeterTriggerReducer } from 'src/slices/workOrderMeterTrigger';
 import { reducer as preventiveMaintenanceReducer } from 'src/slices/preventiveMaintenance';
 import { reducer as assetDowntimeReducer } from 'src/slices/assetDowntime';
 import { reducer as woAnalyticsReducer } from 'src/slices/analytics/workOrder';
@@ -54,7 +51,6 @@ const rootReducer = combineReducers({
   users: userReducer,
   teams: teamReducer,
   assets: assetReducer,
-  meters: meterReducer,
   parts: partReducer,
   purchaseOrders: purchaseOrderReducer,
   requests: requestReducer,
@@ -70,11 +66,9 @@ const rootReducer = combineReducers({
   currencies: currenciesReducer,
   workOrderHistories: workOrderHistoriesReducer,
   relations: relationReducer,
-  readings: readingReducer,
   files: fileReducer,
   subscriptionPlans: subscriptionPlanReducer,
   notifications: notificationReducer,
-  workOrderMeterTriggers: workOrderMeterTriggerReducer,
   preventiveMaintenances: preventiveMaintenanceReducer,
   downtimes: assetDowntimeReducer,
   woAnalytics: woAnalyticsReducer,

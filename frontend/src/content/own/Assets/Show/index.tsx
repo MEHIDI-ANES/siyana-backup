@@ -33,7 +33,6 @@ import PermissionErrorMessage from '../../components/PermissionErrorMessage';
 import useAuth from '../../../../hooks/useAuth';
 import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 import ConfirmDialog from '../../components/ConfirmDialog';
-import AssetMeters from './AssetMeters';
 import { handleFileUpload } from '../../../../utils/overall';
 import AssetDowntimes from './AssetDowntimes';
 import AssetAnalytics from './AssetAnalytics';
@@ -83,7 +82,6 @@ const ShowAsset = ({}: PropsType) => {
     { value: 'work-orders', label: t('work_orders') },
     { value: 'parts', label: t('parts') },
     { value: 'files', label: t('files') },
-    { value: 'meters', label: t('meters') },
     { value: 'downtimes', label: t('downtimes') },
     { value: 'analytics', label: t('analytics') }
   ];
@@ -440,11 +438,9 @@ const ShowAsset = ({}: PropsType) => {
           ) : tabIndex === 3 ? (
             <AssetFiles asset={asset} />
           ) : tabIndex === 4 ? (
-            <AssetMeters asset={asset} />
-          ) : tabIndex === 5 ? (
             <AssetDowntimes asset={asset} />
           ) : (
-            tabIndex === 6 && <AssetAnalytics id={Number(assetId)} />
+            tabIndex === 5 && <AssetAnalytics id={Number(assetId)} />
           )
         ) : null}
         <ConfirmDialog
