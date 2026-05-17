@@ -296,7 +296,7 @@ function CustomDatagrid2<TData extends RowData>({
     if (tableRef.current) {
       const viewportOffset = tableRef.current.getBoundingClientRect();
       const top = viewportOffset.top;
-      return height - top - 15;
+      return Math.max(300, height - top - 15);
     }
     return 500;
   };
@@ -702,18 +702,25 @@ function CustomDatagrid2<TData extends RowData>({
             }}
           >
             {table.getRowModel().rows.length === 0 ? (
-              <Box
-                style={{
-                  marginTop: 130,
-                  width: scrollContainerRef.current?.clientWidth ?? 500,
-                  maxWidth: scrollContainerRef.current?.clientWidth ?? 500
-                }}
-              >
-                <NoRowsMessageWrapper
-                  message={noRowsMessage}
-                  action={noRowsAction}
-                />
-              </Box>
+              <TableRow>
+                <TableCell
+                  colSpan={table.getVisibleLeafColumns().length || 1}
+                  sx={{ border: 0, p: 0 }}
+                >
+                  <Box
+                    style={{
+                      marginTop: 130,
+                      width: scrollContainerRef.current?.clientWidth ?? 500,
+                      maxWidth: scrollContainerRef.current?.clientWidth ?? 500
+                    }}
+                  >
+                    <NoRowsMessageWrapper
+                      message={noRowsMessage}
+                      action={noRowsAction}
+                    />
+                  </Box>
+                </TableCell>
+              </TableRow>
             ) : (
               table.getRowModel().rows.map((row) => {
                 const rowDepth = (row.original as any)?.depth ?? 0;

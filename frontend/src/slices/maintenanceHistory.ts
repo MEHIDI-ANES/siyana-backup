@@ -90,7 +90,17 @@ export const getMaintenanceHistory =
       const records = await api.get<MaintenanceHistoryRecord[]>(
         `maintenance-history?${params.toString()}`
       );
-      dispatch(slice.actions.getRecords({ records }));
+      console.log('[MaintenanceHistory] API response:', records);
+      console.log('[MaintenanceHistory] Is array:', Array.isArray(records), 'Length:', Array.isArray(records) ? records.length : 'N/A');
+      if (Array.isArray(records) && records.length > 0) {
+        console.log('[MaintenanceHistory] First record keys:', Object.keys(records[0]));
+        console.log('[MaintenanceHistory] First record:', records[0]);
+      }
+      const safeRecords = Array.isArray(records) ? records : [];
+      dispatch(slice.actions.getRecords({ records: safeRecords }));
+    } catch (err) {
+      console.error('[MaintenanceHistory] API error:', err);
+      dispatch(slice.actions.getRecords({ records: [] }));
     } finally {
       dispatch(slice.actions.setLoadingGet({ loading: false }));
     }

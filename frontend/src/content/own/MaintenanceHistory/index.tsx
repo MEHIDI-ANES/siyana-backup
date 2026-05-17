@@ -269,7 +269,7 @@ export default function MaintenanceHistory() {
     dispatch(getMaintenanceHistory(filters));
   };
 
-  const ALL_COLUMNS: { id: string; label: string }[] = [
+  const ALL_COLUMNS: { id: string; label: string }[] = useMemo(() => [
     { id: 'woNumber', label: t('wo_number') },
     { id: 'stopDate', label: t('stop_date') },
     { id: 'equipmentCode', label: t('equipment_code') },
@@ -285,9 +285,9 @@ export default function MaintenanceHistory() {
     { id: 'qty', label: t('qty') },
     { id: 'technician', label: t('responsible_technician') },
     { id: 'feedback', label: t('feedback') }
-  ];
+  ], [t]);
 
-  const columns: CustomDatagridColumn2<MaintenanceHistoryRecord>[] = [
+  const columns: CustomDatagridColumn2<MaintenanceHistoryRecord>[] = useMemo(() => [
     columnHelper.accessor((row) => row.customId ?? String(row.id), {
       id: 'woNumber',
       header: t('wo_number'),
@@ -461,7 +461,7 @@ export default function MaintenanceHistory() {
       ),
       size: 160
     })
-  ];
+  ], [t]);
 
   return (
     <Box p={3}>
