@@ -22,10 +22,15 @@ import { getUsersMini } from '../../../../slices/user';
 
 export interface WorkerShiftEntry {
   requester: string;
-  shift: '8h:16h' | '16h:00h' | '00h:8h';
+  shift: '8h-16h' | '16h-0h' | '0h-8h';
 }
 
-const SHIFTS: WorkerShiftEntry['shift'][] = ['8h:16h', '16h:00h', '00h:8h'];
+const SHIFTS: WorkerShiftEntry['shift'][] = ['8h-16h', '16h-0h', '0h-8h'];
+
+interface WorkerOption {
+  label: string;
+  shift: string;
+}
 
 interface Props {
   value: WorkerShiftEntry[];
@@ -44,12 +49,13 @@ export default function WorkerShiftTable({ value = [], onChange, label }: Props)
     }
   }, []);
 
-  const workerOptions = allUsersMini.map(
-    (u) => `${u.firstName} ${u.lastName}`
-  );
+  const workerOptions: WorkerOption[] = allUsersMini.map((u) => ({
+    label: `${u.firstName} ${u.lastName}`,
+    shift: u.shift ?? ''
+  }));
 
   const addRow = () => {
-    onChange([...value, { requester: '', shift: '8h:16h' }]);
+    onChange([...value, { requester: '', shift: '8h-16h' }]);
   };
 
   const removeRow = (index: number) => {
@@ -58,6 +64,16 @@ export default function WorkerShiftTable({ value = [], onChange, label }: Props)
 
   const updateRow = (index: number, field: keyof WorkerShiftEntry, val: string) => {
     onChange(value.map((entry, i) => (i === index ? { ...entry, [field]: val } : entry)));
+  };
+
+  const updateRowRequesterAndShift = (index: number, requester: string, shift: string) => {
+    onChange(
+      value.map((entry, i) =>
+        i === index
+          ? { ...entry, requester, shift: (SHIFTS.includes(shift as any) ? shift : entry.shift) as WorkerShiftEntry['shift'] }
+          : entry
+      )
+    );
   };
 
   return (
@@ -82,14 +98,20 @@ export default function WorkerShiftTable({ value = [], onChange, label }: Props)
                 <Autocomplete
                   freeSolo
                   options={workerOptions}
+                  getOptionLabel={(opt) => (typeof opt === 'string' ? opt : opt.label)}
                   value={entry.requester}
-                  onInputChange={(_, newValue) => updateRow(index, 'requester', newValue)}
+                  onChange={(_, newValue) => {
+                    if (newValue && typeof newValue !== 'string') {
+                      updateRowRequesterAndShift(index, newValue.label, newValue.shift);
+                    }
+                  }}
+                  onInputChange={(_, newValue, reason) => {
+                    if (reason === 'input') {
+                      updateRow(index, 'requester', newValue);
+                    }
+                  }}
                   renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      size="small"
-                      placeholder={t('worker_name')}
-                    />
+                    <TextField {...params} size="small" placeholder={t('worker_name')} />
                   )}
                 />
               </TableCell>

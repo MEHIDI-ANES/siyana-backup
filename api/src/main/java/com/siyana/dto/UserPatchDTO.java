@@ -28,4 +28,6 @@ public class UserPatchDTO {
     private File image;
 
     private String newPassword;
+
+    private String shift;
 }

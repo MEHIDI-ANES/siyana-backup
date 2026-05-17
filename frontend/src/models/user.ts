@@ -36,12 +36,15 @@ export interface OwnUser extends Audit {
   lastLogin: string;
   enabled: boolean;
   paddleUserId: string;
+  shift?: string;
 }
 export interface UserMiniDTO {
   firstName: string;
   lastName: string;
   image: File;
   id: number;
+  shift?: string;
+  roleCode?: string;
 }
 
 export interface UserResponseDTO extends OwnUser {

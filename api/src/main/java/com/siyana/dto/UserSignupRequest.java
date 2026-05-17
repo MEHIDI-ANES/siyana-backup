@@ -49,5 +49,7 @@ public class UserSignupRequest {
 
     private String timeZone;
 
+    private String shift;
+
 }
 

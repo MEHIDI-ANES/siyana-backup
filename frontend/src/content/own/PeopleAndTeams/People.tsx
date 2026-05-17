@@ -167,11 +167,22 @@ const People = ({ openModal, handleCloseModal, initialEmail }: PropsType) => {
     window.history.replaceState(null, 'User', `/app/people-teams/people`);
     setDetailDrawerOpen(false);
   };
+  const shiftOptions = [
+    { label: '8h - 16h', value: '8h-16h' },
+    { label: '16h - 0h', value: '16h-0h' },
+    { label: '0h - 8h', value: '0h-8h' }
+  ];
   const defautfields: Array<IField> = [
     {
       name: 'rate',
       type: 'number',
       label: t('hourly_rate')
+    },
+    {
+      name: 'shift',
+      type: 'select',
+      label: t('shift'),
+      items: shiftOptions
     },
     {
       name: 'role',
@@ -232,6 +243,11 @@ const People = ({ openModal, handleCloseModal, initialEmail }: PropsType) => {
             submitText={t('save')}
             values={{
               rate: currentUser?.rate,
+              shift: currentUser?.shift
+                ? shiftOptions.find((o) => o.value === currentUser.shift)
+                  ? { label: shiftOptions.find((o) => o.value === currentUser.shift)!.label, value: currentUser.shift }
+                  : null
+                : null,
               role: currentUser
                 ? {
                     label:
@@ -249,6 +265,7 @@ const People = ({ openModal, handleCloseModal, initialEmail }: PropsType) => {
                 editUser(currentUser.id, {
                   ...currentUser,
                   rate: values.rate ?? currentUser.rate,
+                  shift: values.shift?.value ?? values.shift ?? currentUser.shift ?? null,
                   newPassword: values.password ?? null
                 })
               )
@@ -357,6 +374,12 @@ const People = ({ openModal, handleCloseModal, initialEmail }: PropsType) => {
       header: () => t('hourly_rate'),
       cell: (info) => getFormattedCurrency(info.getValue()),
       size: 150
+    }),
+    columnHelper.accessor('shift', {
+      id: 'shift',
+      header: () => t('shift'),
+      cell: (info) => info.getValue() || '-',
+      size: 120
     }),
     columnHelper.accessor('lastLogin', {
       id: 'lastLogin',

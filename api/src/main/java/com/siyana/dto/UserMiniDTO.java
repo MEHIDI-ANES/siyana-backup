@@ -16,4 +16,6 @@ public class UserMiniDTO {
     private String lastName;
     private FileMiniDTO image;
     private String phone;
+    private String shift;
+    private String roleCode;
 }

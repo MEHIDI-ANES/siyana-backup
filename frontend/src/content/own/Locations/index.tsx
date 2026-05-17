@@ -291,11 +291,8 @@ function Locations() {
 
   const formatValues = (values) => {
     const newValues = { ...values };
-    newValues.customers = formatSelectMultiple(newValues.customers);
     newValues.vendors = formatSelectMultiple(newValues.vendors);
     newValues.workers = formatSelectMultiple(newValues.workers);
-    newValues.teams = formatSelectMultiple(newValues.teams);
-    newValues.parentLocation = formatSelect(newValues.parentLocation);
     newValues.longitude = newValues.coordinates?.lng;
     newValues.latitude = newValues.coordinates?.lat;
     return newValues;
@@ -428,14 +425,7 @@ function Locations() {
       name: 'address',
       type: 'text',
       label: t('address'),
-      placeholder: '13th St, New York'
-    },
-    {
-      name: 'parentLocation',
-      type: 'select',
-      type2: 'parentLocation',
-      label: t('parent_location'),
-      placeholder: t('select_location')
+      placeholder: 'sarl tammy'
     },
     {
       name: 'workers',
@@ -446,28 +436,12 @@ function Locations() {
       placeholder: t('select_workers')
     },
     {
-      name: 'teams',
-      multiple: true,
-      type: 'select',
-      type2: 'team',
-      label: t('teams'),
-      placeholder: 'Select teams'
-    },
-    {
       name: 'vendors',
       multiple: true,
       type: 'select',
       type2: 'vendor',
       label: t('vendors'),
       placeholder: 'Select vendors'
-    },
-    {
-      name: 'customers',
-      multiple: true,
-      type: 'select',
-      type2: 'customer',
-      label: t('customers'),
-      placeholder: 'Select customers'
     },
     ...(apiKey
       ? ([
@@ -661,34 +635,16 @@ function Locations() {
                   value: worker.id
                 };
               }),
-              teams: currentLocation?.teams.map((team) => {
-                return {
-                  label: team.name,
-                  value: team.id
-                };
-              }),
               vendors: currentLocation?.vendors.map((vendor) => {
                 return {
                   label: vendor.companyName,
                   value: vendor.id
                 };
               }),
-              customers: currentLocation?.customers.map((customer) => {
-                return {
-                  label: customer.name,
-                  value: customer.id
-                };
-              }),
               coordinates: currentLocation?.longitude
                 ? {
                     lng: currentLocation.longitude,
                     lat: currentLocation.latitude
-                  }
-                : null,
-              parentLocation: currentLocation?.parentLocation
-                ? {
-                    label: currentLocation.parentLocation.name,
-                    value: currentLocation.parentLocation.id
                   }
                 : null
             }}

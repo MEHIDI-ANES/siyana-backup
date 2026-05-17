@@ -31,6 +31,8 @@ public class OwnUser extends Audit {
 
     private long rate;
 
+    private String shift;
+
     @OneToOne(fetch = FetchType.LAZY)
     private File image;
 

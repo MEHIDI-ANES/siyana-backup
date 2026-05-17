@@ -11,6 +11,8 @@ import {
   Grid,
   IconButton,
   InputAdornment,
+  MenuItem,
+  Select,
   Stack,
   TextField,
   Typography
@@ -211,6 +213,21 @@ function RegisterJWT({
             value={values.phone}
             variant="outlined"
           />
+          {invitationMode && (
+            <Select
+              fullWidth
+              displayEmpty
+              name="shift"
+              value={values.shift ?? ''}
+              onChange={handleChange}
+              sx={{ mt: 2 }}
+            >
+              <MenuItem value="">{t('shift')} ({t('optional')})</MenuItem>
+              <MenuItem value="8h-16h">8h - 16h</MenuItem>
+              <MenuItem value="16h-0h">16h - 0h</MenuItem>
+              <MenuItem value="0h-8h">0h - 8h</MenuItem>
+            </Select>
+          )}
           <TextField
             error={Boolean(touched.password && errors.password)}
             fullWidth

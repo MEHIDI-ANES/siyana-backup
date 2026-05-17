@@ -54,6 +54,9 @@ public class PartPatchDTO {
     @ArraySchema(schema = @Schema(implementation = IdDTO.class))
     private Collection<Team> teams;
 
+    @ArraySchema(schema = @Schema(implementation = IdDTO.class))
+    private Collection<Asset> assets;
+
     private String unit;
-    
+
 }

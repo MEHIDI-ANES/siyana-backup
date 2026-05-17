@@ -85,7 +85,6 @@ const fieldMapping: Record<string, string> = {
   cost: 'cost',
   quantity: 'quantity',
   barcode: 'barcode',
-  area: 'area',
   description: 'description',
   createdAt: 'createdAt',
   openWorkOrders: 'openWorkOrders'
@@ -154,7 +153,6 @@ const Parts = ({ setAction }: PropsType) => {
       'name',
       'description',
       'additionalInfos',
-      'area',
       'barcode'
     ]);
   };
@@ -257,10 +255,9 @@ const Parts = ({ setAction }: PropsType) => {
   };
   const formatValues = (values) => {
     const newValues = { ...values };
-    newValues.assignedTo = formatSelectMultiple(newValues.assignedTo);
-    newValues.teams = formatSelectMultiple(newValues.teams);
-    newValues.customers = formatSelectMultiple(newValues.customers);
     newValues.vendors = formatSelectMultiple(newValues.vendors);
+    newValues.assets = formatSelectMultiple(newValues.assets);
+    newValues.location = formatSelect(newValues.location);
     return newValues;
   };
 
@@ -301,13 +298,7 @@ const Parts = ({ setAction }: PropsType) => {
     }),
     columnHelper.accessor('barcode', {
       id: 'barcode',
-      header: () => t('barcode'),
-      cell: (info) => info.getValue() || '',
-      size: 150
-    }),
-    columnHelper.accessor('area', {
-      id: 'area',
-      header: () => t('area'),
+      header: () => t('code'),
       cell: (info) => info.getValue() || '',
       size: 150
     }),
@@ -316,12 +307,6 @@ const Parts = ({ setAction }: PropsType) => {
       header: () => t('description'),
       cell: (info) => info.getValue() || '',
       size: 300
-    }),
-    columnHelper.accessor('assignedTo', {
-      id: 'assignedTo',
-      header: () => t('assigned_to'),
-      cell: (info) => <UserAvatars users={info.getValue()} />,
-      size: 170
     }),
     columnHelper.accessor('createdAt', {
       id: 'createdAt',
@@ -383,14 +368,23 @@ const Parts = ({ setAction }: PropsType) => {
     {
       name: 'barcode',
       type: 'text',
-      label: t('barcode'),
+      label: t('code'),
       placeholder: t('enter_part_barcode')
     },
     {
-      name: 'area',
-      type: 'text',
-      label: t('area'),
-      placeholder: t('enter_part_area')
+      name: 'location',
+      type: 'select',
+      type2: 'location',
+      label: t('location'),
+      placeholder: t('select_location')
+    },
+    {
+      name: 'assets',
+      type: 'select',
+      type2: 'asset',
+      multiple: true,
+      label: t('assets'),
+      placeholder: t('select_asset')
     },
     {
       name: 'additionalInfos',
@@ -400,36 +394,12 @@ const Parts = ({ setAction }: PropsType) => {
       multiple: true
     },
     {
-      name: 'assignedTo',
-      type: 'select',
-      type2: 'user',
-      multiple: true,
-      label: t('workers'),
-      placeholder: 'Select Workers'
-    },
-    {
-      name: 'teams',
-      type: 'select',
-      type2: 'team',
-      multiple: true,
-      label: t('teams'),
-      placeholder: 'Select Teams'
-    },
-    {
       name: 'vendors',
       type: 'select',
       type2: 'vendor',
       multiple: true,
       label: t('vendors'),
       placeholder: 'Select Vendors'
-    },
-    {
-      name: 'customers',
-      type: 'select',
-      type2: 'customer',
-      multiple: true,
-      label: t('customers'),
-      placeholder: 'Select Customers'
     },
     {
       name: 'image',
@@ -536,7 +506,7 @@ const Parts = ({ setAction }: PropsType) => {
       value: getFormattedCurrency(part.cost)
     },
     {
-      label: t('barcode'),
+      label: t('code'),
       value: part.barcode
     },
     {
@@ -576,30 +546,17 @@ const Parts = ({ setAction }: PropsType) => {
             submitText={t('save')}
             values={{
               ...currentPart,
-              assignedTo: currentPart?.assignedTo.map((user) => {
-                return {
-                  label: `${user.firstName} ${user.lastName}`,
-                  value: user.id.toString()
-                };
-              }),
-              teams: currentPart?.teams.map((team) => {
-                return {
-                  label: team.name,
-                  value: team.id.toString()
-                };
-              }),
-              vendors: currentPart?.vendors.map((vendor) => {
-                return {
-                  label: vendor.companyName,
-                  value: vendor.id.toString()
-                };
-              }),
-              customers: currentPart?.customers.map((customer) => {
-                return {
-                  label: customer.name,
-                  value: customer.id.toString()
-                };
-              })
+              location: currentPart?.location
+                ? { label: (currentPart.location as any).name, value: (currentPart.location as any).id }
+                : null,
+              assets: (currentPart?.assets ?? []).map((asset: any) => ({
+                label: asset.name,
+                value: asset.id.toString()
+              })),
+              vendors: (currentPart?.vendors ?? []).map((vendor: any) => ({
+                label: vendor.companyName,
+                value: vendor.id.toString()
+              }))
             }}
             onChange={({ field, e }) => {}}
             onSubmit={async (values) => {

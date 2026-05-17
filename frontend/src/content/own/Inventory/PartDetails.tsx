@@ -25,9 +25,6 @@ import useAuth from '../../../hooks/useAuth';
 import ImageViewer from 'react-simple-image-viewer';
 import {
   getAssetUrl,
-  getCustomerUrl,
-  getTeamUrl,
-  getUserUrl,
   getVendorUrl,
   getWorkOrderUrl
 } from '../../../utils/urlPaths';
@@ -122,14 +119,12 @@ export default function PartDetails(props: PartDetailsProps) {
       value: getFormattedQuantityWithUnit(part.minQuantity, part.unit)
     },
     {
-      label: t('barcode'),
+      label: t('code'),
       value: part.barcode
-    }
-  ];
-  const areaFieldsToRender = (part: Part): { label: string; value: any }[] => [
+    },
     {
-      label: t('area'),
-      value: part.area
+      label: t('location'),
+      value: part.location?.name
     }
   ];
 
@@ -215,93 +210,24 @@ export default function PartDetails(props: PartDetailsProps) {
               </Grid>
               <Grid item xs={12} lg={12}>
                 <Typography sx={{ mt: 2, mb: 1 }} variant="h4">
-                  {t('area_details')}
-                </Typography>
-                <Grid container spacing={2}>
-                  {areaFieldsToRender(part).map((field) => (
-                    <BasicField
-                      key={field.label}
-                      label={field.label}
-                      value={field.value}
-                    />
-                  ))}
-                </Grid>
-              </Grid>
-              <Grid item xs={12} lg={12}>
-                <Typography sx={{ mt: 2, mb: 1 }} variant="h4">
                   {t('assigned_people')}
                 </Typography>
                 <Grid container spacing={2}>
-                  {!!part.assignedTo.length && (
+                  {!!part.vendors?.length && (
                     <Grid item xs={12} lg={6}>
                       <Typography
                         variant="h6"
                         sx={{ color: theme.colors.alpha.black[70] }}
                       >
-                        Assigned users
+                        {t('vendors')}
                       </Typography>
-                      {part.assignedTo.map((user) => (
-                        <Link
-                          key={user.id}
-                          href={getUserUrl(user.id)}
-                          variant="h6"
-                        >{`${user.firstName} ${user.lastName}`}</Link>
-                      ))}
-                    </Grid>
-                  )}
-                  {!!part.customers.length && (
-                    <Grid item xs={12} lg={6}>
-                      <Typography
-                        variant="h6"
-                        sx={{ color: theme.colors.alpha.black[70] }}
-                      >
-                        {t('assigned_customers')}
-                      </Typography>
-                      {part.customers.map((customer) => (
-                        <Link
-                          key={customer.id}
-                          href={getCustomerUrl(customer.id)}
-                          variant="h6"
-                        >
-                          {customer.name}
-                        </Link>
-                      ))}
-                    </Grid>
-                  )}
-                  {!!part.vendors.length && (
-                    <Grid item xs={12} lg={6}>
-                      <Typography
-                        variant="h6"
-                        sx={{ color: theme.colors.alpha.black[70] }}
-                      >
-                        {t('assigned_vendors')}
-                      </Typography>
-                      {part.vendors.map((vendor) => (
+                      {part.vendors.map((vendor: any) => (
                         <Link
                           key={vendor.id}
                           href={getVendorUrl(vendor.id)}
                           variant="h6"
                         >
                           {vendor.companyName}
-                        </Link>
-                      ))}
-                    </Grid>
-                  )}
-                  {!!part.teams.length && (
-                    <Grid item xs={12} lg={6}>
-                      <Typography
-                        variant="h6"
-                        sx={{ color: theme.colors.alpha.black[70] }}
-                      >
-                        {t('assigned_teams')}
-                      </Typography>
-                      {part.teams.map((team) => (
-                        <Link
-                          key={team.id}
-                          href={getTeamUrl(team.id)}
-                          variant="h6"
-                        >
-                          {team.name}
                         </Link>
                       ))}
                     </Grid>

@@ -1,8 +1,4 @@
 import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Autocomplete,
   Box,
   Button,
   Checkbox,
@@ -12,19 +8,15 @@ import {
   DialogTitle,
   FormControlLabel,
   FormGroup,
-  Tab,
-  Tabs,
   TextField,
   Typography
 } from '@mui/material';
-import { ChangeEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PartMiniDTO } from 'src/models/owns/part';
 import { useDispatch, useSelector } from '../../../../store';
-import ExpandMoreTwoToneIcon from '@mui/icons-material/ExpandMoreTwoTone';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
 import { getPartsMini } from '../../../../slices/part';
-import { getMultiParts } from "../../../../slices/multipart";
 
 interface SelectPartsProps {
   onChange: (parts: PartMiniDTO[]) => void;
@@ -35,19 +27,10 @@ export default function SelectParts({ onChange, selected }: SelectPartsProps) {
   const { t }: { t: any } = useTranslation();
   const dispatch = useDispatch();
   const { partsMini } = useSelector((state) => state.parts);
-  const { multiParts } = useSelector((state) => state.multiParts);
-  const [currentTab, setCurrentTab] = useState<string>('parts');
   const [selectedParts, setSelectedParts] = useState<PartMiniDTO[]>([]);
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [searchString, setSearchString] = useState<string>('');
   const [openModal, setOpenModal] = useState<boolean>(false);
-  const handleTabsChange = (_event: ChangeEvent<{}>, value: string): void => {
-    setCurrentTab(value);
-  };
-  const tabs = [
-    { value: 'parts', label: t('parts') },
-    { value: 'sets', label: t('sets_of_parts') }
-  ];
 
   useEffect(() => {
     if (partsMini.length) {
@@ -66,7 +49,6 @@ export default function SelectParts({ onChange, selected }: SelectPartsProps) {
 
   useEffect(() => {
     dispatch(getPartsMini());
-    dispatch(getMultiParts());
   }, []);
 
   const onSelect = (ids: number[]) => {
@@ -99,75 +81,23 @@ export default function SelectParts({ onChange, selected }: SelectPartsProps) {
             p: 3
           }}
         >
-          <Tabs
-            sx={{ mb: 2 }}
-            onChange={handleTabsChange}
-            value={currentTab}
-            variant="scrollable"
-            scrollButtons="auto"
-            textColor="primary"
-            indicatorColor="primary"
-          >
-            {tabs.map((tab) => (
-              <Tab key={tab.value} label={tab.label} value={tab.value} />
-            ))}
-          </Tabs>
-          {currentTab === 'parts' && (
-            <Box>
-              <TextField sx={{mb:1}} value={searchString} onChange={(event)=>setSearchString(event.target.value)} placeholder={t('search')} label={t('search')}/>
-              <FormGroup>
-                {partsMini.filter(part=>part.name.toLowerCase().includes(searchString.toLowerCase())).map((part) => (
-                  <FormControlLabel
-                    onChange={(event, checked) => {
-                      if (checked) {
-                        onSelect([part.id]);
-                      } else onUnSelect([part.id]);
-                    }}
-                    key={part.id}
-                    control={<Checkbox checked={selectedIds.includes(part.id)} />}
-                    label={part.name}
-                  />
-                ))}
-              </FormGroup>
-            </Box>
-          )}
-          {currentTab === 'sets' && (
+          <Box>
+            <TextField sx={{mb:1}} value={searchString} onChange={(event)=>setSearchString(event.target.value)} placeholder={t('search')} label={t('search')}/>
             <FormGroup>
-              {multiParts.map((set) => (
+              {partsMini.filter(part=>part.name.toLowerCase().includes(searchString.toLowerCase())).map((part) => (
                 <FormControlLabel
-                  key={set.id}
-                  control={
-                    <Box display="flex" flexDirection="row" alignItems="center">
-                      <Checkbox
-                        checked={set.parts.every((part) =>
-                          selectedIds.includes(part.id)
-                        )}
-                        onChange={(event, checked) => {
-                          if (checked) {
-                            onSelect(set.parts.map((part) => part.id));
-                          } else onUnSelect(set.parts.map((part) => part.id));
-                        }}
-                      />
-                      <Accordion>
-                        <AccordionSummary
-                          expandIcon={<ExpandMoreTwoToneIcon />}
-                          aria-controls="panel1a-content"
-                        >
-                          {set.name}
-                        </AccordionSummary>
-                        <AccordionDetails>
-                          {set.parts.map((part) => (
-                            <Typography key={part.id}>{part.name}</Typography>
-                          ))}
-                        </AccordionDetails>
-                      </Accordion>
-                    </Box>
-                  }
-                  label=""
+                  onChange={(event, checked) => {
+                    if (checked) {
+                      onSelect([part.id]);
+                    } else onUnSelect([part.id]);
+                  }}
+                  key={part.id}
+                  control={<Checkbox checked={selectedIds.includes(part.id)} />}
+                  label={part.name}
                 />
               ))}
             </FormGroup>
-          )}
+          </Box>
         </DialogContent>
         <DialogActions>
           <Button variant="outlined" onClick={() => setOpenModal(false)}>

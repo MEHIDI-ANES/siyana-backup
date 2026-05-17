@@ -1,8 +1,7 @@
 import { Audit } from './audit';
-import { UserMiniDTO } from '../user';
 import { VendorMiniDTO } from './vendor';
-import { CustomerMiniDTO } from './customer';
-import { TeamMiniDTO } from './team';
+import { AssetMiniDTO } from './asset';
+import { LocationMiniDTO } from './location';
 import File from './file';
 
 export default interface Part extends Audit {
@@ -13,15 +12,13 @@ export default interface Part extends Audit {
   quantity: number;
   minQuantity: number;
   barcode: string;
-  area: string;
   nonStock: boolean;
   additionalInfos: string;
   image: File | null;
   description: string;
-  assignedTo: UserMiniDTO[];
   vendors: VendorMiniDTO[];
-  customers: CustomerMiniDTO[];
-  teams: TeamMiniDTO[];
+  assets: AssetMiniDTO[];
+  location: LocationMiniDTO | null;
   openWorkOrders: number;
   unit: string;
 }

@@ -51,5 +51,6 @@ public abstract class UserMapper {
         return target;
     }
 
+    @Mapping(source = "role.code", target = "roleCode")
     public abstract UserMiniDTO toMiniDto(OwnUser user);
 }

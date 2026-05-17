@@ -159,10 +159,6 @@ const ownMenuItems: MenuItems[] = [
           {
             name: 'parts',
             link: '/app/inventory/parts'
-          },
-          {
-            name: 'sets_of_parts',
-            link: '/app/inventory/sets'
           }
         ]
       },

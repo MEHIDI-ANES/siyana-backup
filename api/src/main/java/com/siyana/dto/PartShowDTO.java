@@ -45,5 +45,7 @@ public class PartShowDTO extends AuditShowDTO {
 
     private Collection<TeamMiniDTO> teams;
 
+    private Collection<AssetMiniDTO> assets;
+
     private String unit;
 }

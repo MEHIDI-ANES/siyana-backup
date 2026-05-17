@@ -175,12 +175,27 @@ export const CustomSelect = ({
       onOpen = fetchVendors;
       break;
     case 'user':
-      const userOptions = usersMini.map((user) => {
-        return {
-          label: `${user.firstName} ${user.lastName}`,
-          value: user.id
-        };
-      });
+      const currentHour = new Date().getHours();
+      const currentShift =
+        currentHour >= 8 && currentHour < 16
+          ? '8h-16h'
+          : currentHour >= 16
+          ? '16h-0h'
+          : '0h-8h';
+      const adminRoles = ['ADMIN', 'LIMITED_ADMIN'];
+      const userOptions = usersMini
+        .filter(
+          (u) =>
+            !u.shift ||
+            u.shift === currentShift ||
+            adminRoles.includes(u.roleCode ?? '')
+        )
+        .map((user) => {
+          return {
+            label: `${user.firstName} ${user.lastName}`,
+            value: user.id
+          };
+        });
       onOpen = fetchUsers;
 
       return (

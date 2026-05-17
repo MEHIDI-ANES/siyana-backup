@@ -158,8 +158,9 @@ public class Part extends CompanyAudit {
                         ArrayList::new));
     }
 
-    //TODO
-    //Location
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "location_id")
+    private Location location;
 
     public void setQuantity(double quantity) {
         if (quantity < 0) throw new CustomException("The quantity should not be negative", HttpStatus.NOT_ACCEPTABLE);

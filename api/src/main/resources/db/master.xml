@@ -190,4 +190,8 @@
              relativeToChangelogFile="true"/>
     <include file="changelog/2026_03_31_1775000000_add_company_activation_flags.xml"
              relativeToChangelogFile="true"/>
+    <include file="changelog/2026_05_17_add_shift_to_user.xml"
+             relativeToChangelogFile="true"/>
+    <include file="changelog/2026_05_17_add_location_to_part.xml"
+             relativeToChangelogFile="true"/>
 </databaseChangeLog>

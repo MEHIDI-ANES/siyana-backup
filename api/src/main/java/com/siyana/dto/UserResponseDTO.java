@@ -53,4 +53,6 @@ public class UserResponseDTO {
 
     private String paddleUserId;
 
+    private String shift;
+
 }

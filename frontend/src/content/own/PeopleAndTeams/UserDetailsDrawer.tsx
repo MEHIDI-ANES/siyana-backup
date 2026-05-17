@@ -98,6 +98,10 @@ function UserDetailsDrawer({ user }: PropsType) {
     {
       label: t('hourly_rate'),
       value: user.rate
+    },
+    {
+      label: t('shift'),
+      value: user.shift
     }
   ];
 
