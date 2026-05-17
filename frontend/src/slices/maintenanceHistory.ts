@@ -6,17 +6,29 @@ import { revertAll } from 'src/utils/redux';
 import { AssetMiniDTO } from '../models/owns/asset';
 import { LocationMiniDTO } from '../models/owns/location';
 import { PartMiniDTO } from '../models/owns/part';
+import { UserMiniDTO } from '../models/user';
+
+export interface PartQuantityMiniDTO {
+  quantity: number;
+  part: PartMiniDTO;
+}
 
 export interface MaintenanceHistoryRecord {
   id: number;
+  customId?: string;
+  title?: string;
   startedAt: string;
   completedOn: string;
   location: LocationMiniDTO;
   asset: AssetMiniDTO;
   type: 'corrective' | 'preventive';
-  part: PartMiniDTO | null;
-  cause: string | null;
-  customId?: string;
+  maintenanceType?: string;
+  description?: string;
+  cause?: string;
+  actionsTaken?: string;
+  parts: PartQuantityMiniDTO[];
+  primaryUser?: UserMiniDTO;
+  feedback?: string;
 }
 
 export interface MaintenanceHistoryFilters {

@@ -1,9 +1,11 @@
 package com.siyana.controller;
 
 import com.siyana.dto.MaintenanceHistoryRecordDTO;
+import com.siyana.dto.PartQuantityShowDTO;
 import com.siyana.mapper.AssetMapper;
 import com.siyana.mapper.LocationMapper;
 import com.siyana.mapper.PartMapper;
+import com.siyana.mapper.UserMapper;
 import com.siyana.model.OwnUser;
 import com.siyana.model.PartQuantity;
 import com.siyana.model.WorkOrder;
@@ -39,6 +41,7 @@ public class MaintenanceHistoryController {
     private final AssetMapper assetMapper;
     private final LocationMapper locationMapper;
     private final PartMapper partMapper;
+    private final UserMapper userMapper;
 
     @GetMapping("")
     @PreAuthorize("permitAll()")
@@ -57,7 +60,6 @@ public class MaintenanceHistoryController {
 
         Collection<WorkOrder> allWorkOrders = workOrderRepository.findByCompany_Id(companyId);
 
-        // Build a map of workOrder id -> first part for part lookup
         Set<Long> workOrderIdsWithPart = null;
         if (part_id != null) {
             Collection<PartQuantity> pqByPart = partQuantityRepository.findByPart_Id(part_id);
@@ -76,36 +78,65 @@ public class MaintenanceHistoryController {
                 .filter(wo -> asset_id == null || (wo.getAsset() != null && wo.getAsset().getId().equals(asset_id)))
                 .filter(wo -> {
                     if (type == null || type.isEmpty()) return true;
-                    boolean isPreventive = wo.getParentPreventiveMaintenance() != null;
-                    return "preventive".equals(type) ? isPreventive : !isPreventive;
+                    if ("preventive".equals(type)) {
+                        return wo.getMaintenanceType() != null &&
+                                wo.getMaintenanceType().name().startsWith("PREVENTIVE");
+                    }
+                    if ("corrective".equals(type)) {
+                        return wo.getMaintenanceType() == null ||
+                                wo.getMaintenanceType().name().equals("CORRECTIVE");
+                    }
+                    return true;
                 })
                 .filter(wo -> filteredByPart == null || filteredByPart.contains(wo.getId()))
-                .filter(wo -> date_from == null || !wo.getCompletedOn().before(date_from))
-                .filter(wo -> date_to == null || !wo.getCompletedOn().after(date_to))
+                .filter(wo -> date_from == null || !wo.getCreatedAt().before(date_from))
+                .filter(wo -> date_to == null || !wo.getCreatedAt().after(date_to))
+                .sorted(Comparator.comparing(WorkOrder::getCreatedAt).reversed())
                 .collect(Collectors.toList());
 
-        // Gather all work order ids to fetch their part quantities
         Set<Long> resultIds = filtered.stream().map(WorkOrder::getId).collect(Collectors.toSet());
-        Map<Long, PartQuantity> firstPartByWorkOrder = new HashMap<>();
+        Map<Long, List<PartQuantity>> partsByWorkOrder = new HashMap<>();
         if (!resultIds.isEmpty()) {
             for (Long woId : resultIds) {
                 Collection<PartQuantity> pqs = partQuantityRepository.findByWorkOrder_Id(woId);
-                pqs.stream().findFirst().ifPresent(pq -> firstPartByWorkOrder.put(woId, pq));
+                partsByWorkOrder.put(woId, new ArrayList<>(pqs));
             }
         }
 
         return filtered.stream().map(wo -> {
             MaintenanceHistoryRecordDTO dto = new MaintenanceHistoryRecordDTO();
             dto.setId(wo.getId());
+            dto.setCustomId(wo.getCustomId());
+            dto.setTitle(wo.getTitle());
             dto.setStartedAt(wo.getCreatedAt());
             dto.setCompletedOn(wo.getCompletedOn());
             dto.setLocation(wo.getLocation() != null ? locationMapper.toMiniDto(wo.getLocation()) : null);
             dto.setAsset(wo.getAsset() != null ? assetMapper.toMiniDto(wo.getAsset()) : null);
-            dto.setType(wo.getParentPreventiveMaintenance() != null ? "preventive" : "corrective");
-            PartQuantity pq = firstPartByWorkOrder.get(wo.getId());
-            dto.setPart(pq != null ? partMapper.toMiniDto(pq.getPart()) : null);
+
+            String resolvedType;
+            if (wo.getMaintenanceType() != null) {
+                resolvedType = wo.getMaintenanceType().name().startsWith("PREVENTIVE") ? "preventive" : "corrective";
+            } else {
+                resolvedType = wo.getParentPreventiveMaintenance() != null ? "preventive" : "corrective";
+            }
+            dto.setType(resolvedType);
+            dto.setMaintenanceType(wo.getMaintenanceType() != null ? wo.getMaintenanceType().name() : null);
+
+            dto.setDescription(wo.getDescription());
             dto.setCause(null);
-            dto.setCustomId(wo.getCustomId());
+            dto.setActionsTaken(wo.getFeedback());
+            dto.setFeedback(wo.getFeedback());
+            dto.setPrimaryUser(wo.getPrimaryUser() != null ? userMapper.toMiniDto(wo.getPrimaryUser()) : null);
+
+            List<PartQuantity> pqs = partsByWorkOrder.getOrDefault(wo.getId(), Collections.emptyList());
+            List<PartQuantityShowDTO> partDtos = pqs.stream().map(pq -> {
+                PartQuantityShowDTO pDto = new PartQuantityShowDTO();
+                pDto.setQuantity(pq.getQuantity());
+                pDto.setPart(partMapper.toMiniDto(pq.getPart()));
+                return pDto;
+            }).collect(Collectors.toList());
+            dto.setParts(partDtos);
+
             return dto;
         }).collect(Collectors.toList());
     }

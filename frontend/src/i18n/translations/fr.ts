@@ -1947,7 +1947,27 @@ const frJSON = {
   select_equipment_first: "Sélectionnez d'abord un équipement",
   all: 'Tous',
   preventive: 'Préventive',
-  start_date: 'Date de début'
+  start_date: 'Date de début',
+  wo_number: 'N° OT',
+  stop_date: 'Date Arrêt',
+  equipment_code: 'Code Équipement',
+  stop_time: 'Heure Arrêt',
+  resume_time: 'Heure Reprise',
+  downtime_h: 'Durée Arrêt (h)',
+  failure_description: 'Description de la Panne',
+  identified_cause: 'Cause Identifiée',
+  actions_taken_col: 'Actions Effectuées',
+  replaced_parts: 'Pièces Remplacées',
+  qty: 'Qté',
+  responsible_technician: 'Technicien Responsable',
+  date_from_label: 'Date début de recherche',
+  date_to_label: 'Date fin de recherche',
+  no_results_history: 'Aucune intervention trouvée pour ces critères',
+  toggle_columns: 'Colonnes',
+  corrective_type: 'Corrective',
+  preventive_systematic: 'Préventive Systématique',
+  preventive_conditional: 'Préventive Conditionnelle',
+  all_types: 'Tous les types'
 };
 
 export default frJSON;

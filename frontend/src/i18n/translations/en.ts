@@ -1744,7 +1744,26 @@ const locale = {
   select_equipment_first: 'Select equipment first',
   all: 'All',
   preventive: 'Preventive',
-  start_date: 'Start Date'
+  start_date: 'Start Date',
+  wo_number: 'N° WO',
+  stop_date: 'Downtime Date',
+  equipment_code: 'Equipment Code',
+  stop_time: 'Stop Time',
+  resume_time: 'Resume Time',
+  downtime_h: 'Downtime (h)',
+  failure_description: 'Failure Description',
+  identified_cause: 'Identified Cause',
+  actions_taken_col: 'Actions Taken',
+  replaced_parts: 'Replaced Parts',
+  qty: 'Qty',
+  responsible_technician: 'Responsible Technician',
+  date_from_label: 'Search start date',
+  date_to_label: 'Search end date',
+  no_results_history: 'No intervention found for these criteria',
+  corrective_type: 'Corrective',
+  preventive_systematic: 'Preventive Systematic',
+  preventive_conditional: 'Preventive Conditional',
+  all_types: 'All types'
 };
 
 export default locale;

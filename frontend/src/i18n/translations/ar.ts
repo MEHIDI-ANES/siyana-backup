@@ -1724,7 +1724,27 @@ const locale = {
   "select_equipment_first": "اختر المعدة أولاً",
   "all": "الكل",
   "preventive": "وقائي",
-  "start_date": "تاريخ البدء"
+  "start_date": "تاريخ البدء",
+  "wo_number": "رقم أمر العمل",
+  "stop_date": "تاريخ التوقف",
+  "equipment_code": "رمز المعدة",
+  "stop_time": "ساعة التوقف",
+  "resume_time": "ساعة الاستئناف",
+  "downtime_h": "مدة التوقف (س)",
+  "failure_description": "وصف العطل",
+  "identified_cause": "السبب المحدد",
+  "actions_taken_col": "الإجراءات المتخذة",
+  "replaced_parts": "قطع الغيار المستبدلة",
+  "qty": "الكمية",
+  "responsible_technician": "المسؤول التقني",
+  "date_from_label": "تاريخ بداية البحث",
+  "date_to_label": "تاريخ نهاية البحث",
+  "no_results_history": "لم يتم العثور على أي تدخل لهذه المعايير",
+  "toggle_columns": "الأعمدة",
+  "corrective_type": "تصحيحية",
+  "preventive_systematic": "وقائية منهجية",
+  "preventive_conditional": "وقائية مشروطة",
+  "all_types": "جميع الأنواع"
 };
 
 export default locale;
