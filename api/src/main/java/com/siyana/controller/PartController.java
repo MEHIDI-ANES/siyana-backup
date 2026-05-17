@@ -10,10 +10,14 @@ import com.siyana.mapper.PartMapper;
 import com.siyana.model.Asset;
 import com.siyana.model.OwnUser;
 import com.siyana.model.Part;
+import com.siyana.model.PartQuantity;
+import com.siyana.model.WorkOrder;
 import com.siyana.model.Workflow;
 import com.siyana.model.enums.PermissionEntity;
 import com.siyana.model.enums.RoleType;
 import com.siyana.model.enums.workflow.WFMainCondition;
+import com.siyana.repository.PartQuantityRepository;
+import com.siyana.repository.WorkOrderRepository;
 import com.siyana.service.PartService;
 import com.siyana.service.UserService;
 import com.siyana.service.WorkflowService;
@@ -31,8 +35,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
-import java.util.Collection;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
@@ -46,7 +49,24 @@ public class PartController {
     private final UserService userService;
     private final WorkflowService workflowService;
     private final EntityManager em;
+    private final WorkOrderRepository workOrderRepository;
+    private final PartQuantityRepository partQuantityRepository;
 
+
+    @GetMapping("")
+    @PreAuthorize("permitAll()")
+    public List<PartMiniDTO> getByAsset(@RequestParam(required = false) Long asset_id, HttpServletRequest req) {
+        if (asset_id == null) return Collections.emptyList();
+        Collection<WorkOrder> workOrders = workOrderRepository.findByAsset_Id(asset_id);
+        return workOrders.stream()
+                .flatMap(wo -> partQuantityRepository.findByWorkOrder_Id(wo.getId()).stream())
+                .map(PartQuantity::getPart)
+                .filter(Objects::nonNull)
+                .collect(Collectors.collectingAndThen(
+                        Collectors.toMap(Part::getId, p -> p, (a, b) -> a, LinkedHashMap::new),
+                        map -> map.values().stream().map(partMapper::toMiniDto).collect(Collectors.toList())
+                ));
+    }
 
     @PostMapping("/search")
     @PreAuthorize("permitAll()")
