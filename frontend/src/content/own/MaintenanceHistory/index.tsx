@@ -129,7 +129,7 @@ export default function MaintenanceHistory() {
     (state) => state.maintenanceHistory
   );
 
-  // Filters
+  // Filters state
   const [locationId, setLocationId] = useState<number | ''>('');
   const [assetId, setAssetId] = useState<number | ''>('');
   const [dateFrom, setDateFrom] = useState<string>('');
@@ -142,6 +142,7 @@ export default function MaintenanceHistory() {
 
   const [parts, setParts] = useState<PartMiniDTO[]>([]);
   const [causes, setCauses] = useState<string[]>([]);
+  const [loadingParts, setLoadingParts] = useState(false);
 
   // Column visibility
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
@@ -157,44 +158,87 @@ export default function MaintenanceHistory() {
     saveColumnVisibility(next);
   };
 
+  // Load all locations and all parts on mount
   useEffect(() => {
     setTitle(t('maintenance_history'));
     dispatch(getLocationsMini());
+    loadAllParts();
   }, []);
 
+  const loadAllParts = () => {
+    setLoadingParts(true);
+    api
+      .get<PartMiniDTO[]>('parts/mini')
+      .then((p) => {
+        console.log('[MaintenanceHistory] All parts loaded:', p.length);
+        setParts(p);
+      })
+      .catch((err) => {
+        console.error('[MaintenanceHistory] Failed to load parts/mini:', err);
+        showSnackBar(getErrorMessage(err, t('unexpected_error')), 'error');
+      })
+      .finally(() => setLoadingParts(false));
+  };
+
+  // When location changes: reset asset, reload assets
   useEffect(() => {
+    setAssetId('');
+    setPartId('');
+    setCause('');
+    setCauses([]);
     if (locationId !== '') {
-      setAssetId('');
-      setParts([]);
-      setCauses([]);
-      setPartId('');
-      setCause('');
+      console.log('[MaintenanceHistory] Loading assets for locationId:', locationId);
       dispatch(getAssetsMini(locationId as number));
+    } else {
+      dispatch(getAssetsMini());
     }
   }, [locationId]);
 
+  // When asset changes: reload filtered parts + causes (or all parts if no asset)
   useEffect(() => {
+    setPartId('');
+    setCause('');
+    setCauses([]);
+
     if (assetId !== '') {
-      setParts([]);
-      setCauses([]);
-      setPartId('');
-      setCause('');
+      console.log('[MaintenanceHistory] Loading parts & causes for assetId:', assetId);
+
+      setLoadingParts(true);
       api
         .get<PartMiniDTO[]>(`parts?asset_id=${assetId}`)
-        .then((p) => setParts(p))
-        .catch((err) =>
-          showSnackBar(getErrorMessage(err, t('unexpected_error')), 'error')
-        );
+        .then((p) => {
+          console.log('[MaintenanceHistory] Parts for asset loaded:', p.length);
+          // If no parts found by work-order join, fall back to all parts
+          if (p.length === 0) {
+            return api.get<PartMiniDTO[]>('parts/mini').then((all) => {
+              console.log('[MaintenanceHistory] Falling back to all parts:', all.length);
+              setParts(all);
+            });
+          }
+          setParts(p);
+        })
+        .catch((err) => {
+          console.error('[MaintenanceHistory] Failed to load parts for asset:', err);
+          showSnackBar(getErrorMessage(err, t('unexpected_error')), 'error');
+        })
+        .finally(() => setLoadingParts(false));
+
       api
         .get<string[]>(`work-orders/causes?asset_id=${assetId}`)
-        .then((c) => setCauses(c))
-        .catch(() => {});
+        .then((c) => {
+          console.log('[MaintenanceHistory] Causes loaded:', c.length);
+          setCauses(c);
+        })
+        .catch((err) => {
+          console.error('[MaintenanceHistory] Failed to load causes:', err);
+        });
     } else {
-      setParts([]);
-      setCauses([]);
+      // No asset selected — reload all parts
+      loadAllParts();
     }
   }, [assetId]);
 
+  // Search always fires regardless of filter state
   const handleSearch = () => {
     const filters: Record<string, any> = {};
     if (locationId !== '') filters.location_id = locationId;
@@ -203,6 +247,7 @@ export default function MaintenanceHistory() {
     if (partId !== '') filters.part_id = partId;
     if (cause) filters.cause = cause;
 
+    // Dates take priority over period
     if (dateFrom || dateTo) {
       if (dateFrom) filters.date_from = new Date(dateFrom).toISOString();
       if (dateTo) {
@@ -212,14 +257,15 @@ export default function MaintenanceHistory() {
       }
     } else if (period !== '') {
       const now = new Date();
-      let dateFromCalc: Date;
-      if (unit === 'hours') dateFromCalc = subHours(now, period as number);
-      else if (unit === 'days') dateFromCalc = subDays(now, period as number);
-      else dateFromCalc = subMonths(now, period as number);
-      filters.date_from = dateFromCalc.toISOString();
+      let from: Date;
+      if (unit === 'hours') from = subHours(now, period as number);
+      else if (unit === 'days') from = subDays(now, period as number);
+      else from = subMonths(now, period as number);
+      filters.date_from = from.toISOString();
       filters.date_to = now.toISOString();
     }
 
+    console.log('[MaintenanceHistory] Searching with filters:', filters);
     dispatch(getMaintenanceHistory(filters));
   };
 
@@ -422,7 +468,8 @@ export default function MaintenanceHistory() {
       {/* Filter card */}
       <Card sx={{ p: 3, mb: 3 }}>
         <Grid container spacing={2} alignItems="flex-end">
-          {/* Row 1 : Zone + Équipement */}
+
+          {/* Row 1: Zone + Équipement */}
           <Grid item xs={12} sm={6} md={4}>
             <FormControl fullWidth>
               <InputLabel>{t('location')}</InputLabel>
@@ -442,16 +489,12 @@ export default function MaintenanceHistory() {
           </Grid>
 
           <Grid item xs={12} sm={6} md={4}>
-            <FormControl fullWidth disabled={locationId === ''}>
-              <InputLabel>
-                {locationId === '' ? t('select_location_first') : t('asset')}
-              </InputLabel>
+            <FormControl fullWidth>
+              <InputLabel>{t('asset')}</InputLabel>
               <Select
                 value={assetId}
                 onChange={(e) => setAssetId(e.target.value as number | '')}
-                label={
-                  locationId === '' ? t('select_location_first') : t('asset')
-                }
+                label={t('asset')}
               >
                 <MenuItem value="">{t('all_equipment')}</MenuItem>
                 {assetsMini.map((a) => (
@@ -465,7 +508,7 @@ export default function MaintenanceHistory() {
 
           <Grid item xs={12} sm={6} md={4} />
 
-          {/* Row 2 : Date début + Date fin */}
+          {/* Row 2: Date début + Date fin */}
           <Grid item xs={12} sm={6} md={4}>
             <TextField
               fullWidth
@@ -490,7 +533,7 @@ export default function MaintenanceHistory() {
 
           <Grid item xs={12} sm={6} md={4} />
 
-          {/* Row 3 : Période + Unité */}
+          {/* Row 3: Période + Unité */}
           <Grid item xs={12} sm={6} md={4}>
             <Grid container spacing={1}>
               <Grid item xs={6}>
@@ -506,9 +549,6 @@ export default function MaintenanceHistory() {
                   }
                   inputProps={{ min: 1 }}
                   disabled={!!(dateFrom || dateTo)}
-                  helperText={
-                    dateFrom || dateTo ? t('date_from_label') + ' > ' + t('period') : ''
-                  }
                 />
               </Grid>
               <Grid item xs={6}>
@@ -530,7 +570,7 @@ export default function MaintenanceHistory() {
 
           <Grid item xs={12} sm={6} md={8} />
 
-          {/* Row 4 : Type + Pièce + Cause */}
+          {/* Row 4: Type + Pièces + Cause */}
           <Grid item xs={12} sm={6} md={4}>
             <FormControl fullWidth>
               <InputLabel>{t('maintenance_type')}</InputLabel>
@@ -546,15 +586,19 @@ export default function MaintenanceHistory() {
             </FormControl>
           </Grid>
 
+          {/* Parts: always enabled — loads all parts or filtered by asset */}
           <Grid item xs={12} sm={6} md={4}>
-            <FormControl fullWidth disabled={assetId === ''}>
-              <InputLabel>
-                {assetId === '' ? t('select_equipment_first') : t('part')}
-              </InputLabel>
+            <FormControl fullWidth>
+              <InputLabel>{t('part')}</InputLabel>
               <Select
                 value={partId}
                 onChange={(e) => setPartId(e.target.value as number | '')}
-                label={assetId === '' ? t('select_equipment_first') : t('part')}
+                label={t('part')}
+                endAdornment={
+                  loadingParts ? (
+                    <CircularProgress size={16} sx={{ mr: 2 }} />
+                  ) : null
+                }
               >
                 <MenuItem value="">{t('all_parts')}</MenuItem>
                 {parts.map((p) => (
@@ -566,15 +610,14 @@ export default function MaintenanceHistory() {
             </FormControl>
           </Grid>
 
+          {/* Cause: shown, only has options once an asset is chosen */}
           <Grid item xs={12} sm={6} md={4}>
-            <FormControl fullWidth disabled={assetId === '' || causes.length === 0}>
-              <InputLabel>
-                {assetId === '' ? t('select_equipment_first') : t('cause')}
-              </InputLabel>
+            <FormControl fullWidth disabled={causes.length === 0}>
+              <InputLabel>{t('cause')}</InputLabel>
               <Select
                 value={cause}
                 onChange={(e) => setCause(e.target.value)}
-                label={assetId === '' ? t('select_equipment_first') : t('cause')}
+                label={t('cause')}
               >
                 <MenuItem value="">{t('all_causes')}</MenuItem>
                 {causes.map((c) => (
@@ -648,7 +691,12 @@ export default function MaintenanceHistory() {
                 >
                   <Paper
                     elevation={4}
-                    sx={{ p: 1.5, maxHeight: 400, overflowY: 'auto', minWidth: 230 }}
+                    sx={{
+                      p: 1.5,
+                      maxHeight: 400,
+                      overflowY: 'auto',
+                      minWidth: 230
+                    }}
                   >
                     <Typography
                       variant="subtitle2"
@@ -665,10 +713,12 @@ export default function MaintenanceHistory() {
                             size="small"
                             checked={columnVisibility[id] !== false}
                             onChange={() =>
-                              handleColumnVisibilityChange((prev: VisibilityState) => ({
-                                ...prev,
-                                [id]: prev[id] === false
-                              }))
+                              handleColumnVisibilityChange(
+                                (prev: VisibilityState) => ({
+                                  ...prev,
+                                  [id]: prev[id] === false
+                                })
+                              )
                             }
                           />
                         }
