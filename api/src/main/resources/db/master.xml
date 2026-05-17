@@ -194,4 +194,12 @@
              relativeToChangelogFile="true"/>
     <include file="changelog/2026_05_17_add_location_to_part.xml"
              relativeToChangelogFile="true"/>
+    <include file="changelog/2026_05_17_add_maintenance_type_to_work_order.xml"
+             relativeToChangelogFile="true"/>
+    <include file="changelog/2026_05_17_add_maintenance_type_to_preventive_maintenance.xml"
+             relativeToChangelogFile="true"/>
+    <include file="changelog/2026_05_17_add_maintenance_type_to_remaining_work_order_base_tables.xml"
+             relativeToChangelogFile="true"/>
+    <include file="changelog/2026_05_17_add_maintenance_type_to_aud_tables.xml"
+             relativeToChangelogFile="true"/>
 </databaseChangeLog>

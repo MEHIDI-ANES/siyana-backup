@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <!-- maintenance_type was already added in a prior run; this changeset is idempotent -->
+    <changeSet id="2026_05_17_add_maintenance_type_to_work_order_aud" author="maintenance-type">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="work_order_aud" columnName="maintenance_type"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="work_order_aud">
+            <column name="maintenance_type" type="varchar(50)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2026_05_17_add_maintenance_type_mod_to_work_order_aud" author="maintenance-type">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="work_order_aud" columnName="maintenance_type_mod"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="work_order_aud">
+            <column name="maintenance_type_mod" type="boolean">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2026_05_17_add_maintenance_type_to_preventive_maintenance_aud" author="maintenance-type">
+        <preConditions onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="preventive_maintenance_aud"/>
+                <not>
+                    <columnExists tableName="preventive_maintenance_aud" columnName="maintenance_type"/>
+                </not>
+            </and>
+        </preConditions>
+        <addColumn tableName="preventive_maintenance_aud">
+            <column name="maintenance_type" type="varchar(50)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2026_05_17_add_maintenance_type_mod_to_preventive_maintenance_aud" author="maintenance-type">
+        <preConditions onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="preventive_maintenance_aud"/>
+                <not>
+                    <columnExists tableName="preventive_maintenance_aud" columnName="maintenance_type_mod"/>
+                </not>
+            </and>
+        </preConditions>
+        <addColumn tableName="preventive_maintenance_aud">
+            <column name="maintenance_type_mod" type="boolean">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2026_05_17_add_maintenance_type_to_request_aud" author="maintenance-type">
+        <preConditions onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="request_aud"/>
+                <not>
+                    <columnExists tableName="request_aud" columnName="maintenance_type"/>
+                </not>
+            </and>
+        </preConditions>
+        <addColumn tableName="request_aud">
+            <column name="maintenance_type" type="varchar(50)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2026_05_17_add_maintenance_type_mod_to_request_aud" author="maintenance-type">
+        <preConditions onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="request_aud"/>
+                <not>
+                    <columnExists tableName="request_aud" columnName="maintenance_type_mod"/>
+                </not>
+            </and>
+        </preConditions>
+        <addColumn tableName="request_aud">
+            <column name="maintenance_type_mod" type="boolean">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2026_05_17_add_maintenance_type_to_work_order_meter_trigger_aud" author="maintenance-type">
+        <preConditions onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="work_order_meter_trigger_aud"/>
+                <not>
+                    <columnExists tableName="work_order_meter_trigger_aud" columnName="maintenance_type"/>
+                </not>
+            </and>
+        </preConditions>
+        <addColumn tableName="work_order_meter_trigger_aud">
+            <column name="maintenance_type" type="varchar(50)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2026_05_17_add_maintenance_type_mod_to_work_order_meter_trigger_aud" author="maintenance-type">
+        <preConditions onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="work_order_meter_trigger_aud"/>
+                <not>
+                    <columnExists tableName="work_order_meter_trigger_aud" columnName="maintenance_type_mod"/>
+                </not>
+            </and>
+        </preConditions>
+        <addColumn tableName="work_order_meter_trigger_aud">
+            <column name="maintenance_type_mod" type="boolean">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

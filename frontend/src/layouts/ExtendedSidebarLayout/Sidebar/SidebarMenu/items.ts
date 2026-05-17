@@ -23,6 +23,7 @@ import SpeedTwoToneIcon from '@mui/icons-material/SpeedTwoTone';
 import MoveToInboxTwoToneIcon from '@mui/icons-material/MoveToInboxTwoTone';
 import AssignmentTwoToneIcon from '@mui/icons-material/AssignmentTwoTone';
 import PendingActionsTwoToneIcon from '@mui/icons-material/PendingActionsTwoTone';
+import HistoryTwoToneIcon from '@mui/icons-material/HistoryTwoTone';
 import { PermissionEntity } from '../../../../models/owns/role';
 import { PlanFeature } from '../../../../models/owns/subscriptionPlan';
 import { IS_LOCALHOST } from '../../../../config';
@@ -208,6 +209,11 @@ const ownMenuItems: MenuItems[] = [
         icon: AttachFileTwoToneIcon,
         permission: PermissionEntity.FILES,
         planFeature: PlanFeature.FILE
+      },
+      {
+        name: 'maintenance_history',
+        link: '/app/maintenance-history',
+        icon: HistoryTwoToneIcon
       },
       {
         name: 'settings',

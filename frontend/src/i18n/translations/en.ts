@@ -1726,7 +1726,25 @@ const locale = {
   get_mobile_app: 'Get Mobile App',
   scan_qr_to_download: 'Scan the QR code to download the mobile app',
   total_items: 'Total items',
-  items_per_page: 'items per page'
+  items_per_page: 'items per page',
+  maintenance_history: 'History',
+  cause: 'Cause',
+  corrective: 'Corrective',
+  maintenance_type: 'Maintenance Type',
+  CORRECTIVE: 'Corrective',
+  PREVENTIVE_SYSTEMATIC: 'Préventive Systématique',
+  PREVENTIVE_CONDITIONAL: 'Préventive Conditionnelle',
+  period: 'Period',
+  no_maintenance_history: 'No maintenance history found',
+  results_found: '{{count}} result(s) found',
+  all_equipment: 'All Equipment',
+  all_parts: 'All Parts',
+  all_causes: 'All Causes',
+  select_location_first: 'Select a location first',
+  select_equipment_first: 'Select equipment first',
+  all: 'All',
+  preventive: 'Preventive',
+  start_date: 'Start Date'
 };
 
 export default locale;

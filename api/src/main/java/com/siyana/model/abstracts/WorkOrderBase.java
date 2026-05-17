@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.siyana.dto.IdDTO;
 import com.siyana.exception.CustomException;
 import com.siyana.model.*;
+import com.siyana.model.enums.MaintenanceType;
 import com.siyana.model.enums.Priority;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -29,6 +30,9 @@ public abstract class WorkOrderBase extends CompanyAudit {
     private Date dueDate;
 
     private Priority priority = Priority.NONE;
+
+    @Enumerated(EnumType.STRING)
+    private MaintenanceType maintenanceType;
 
     private double estimatedDuration;
 

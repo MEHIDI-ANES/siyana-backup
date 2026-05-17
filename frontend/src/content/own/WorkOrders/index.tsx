@@ -363,6 +363,7 @@ function WorkOrders() {
   const formatValues = (values) => {
     const newValues = { ...values };
     newValues.assetStatus = newValues.assetStatus?.value ?? null;
+    newValues.maintenanceType = newValues.maintenanceType?.value ?? null;
     newValues.primaryUser = formatSelect(newValues.primaryUser);
     newValues.location = formatSelect(newValues.location);
     newValues.team = formatSelect(newValues.team);
@@ -555,6 +556,17 @@ function WorkOrders() {
       label: t('description'),
       placeholder: t('description'),
       multiple: true
+    },
+    {
+      name: 'maintenanceType',
+      type: 'select',
+      label: t('maintenance_type'),
+      placeholder: t('maintenance_type'),
+      items: [
+        { label: t('CORRECTIVE'), value: 'CORRECTIVE' },
+        { label: t('PREVENTIVE_SYSTEMATIC'), value: 'PREVENTIVE_SYSTEMATIC' },
+        { label: t('PREVENTIVE_CONDITIONAL'), value: 'PREVENTIVE_CONDITIONAL' }
+      ]
     },
     {
       name: 'image',

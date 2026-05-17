@@ -1,6 +1,7 @@
 package com.siyana.dto;
 
 import com.siyana.model.*;
+import com.siyana.model.enums.MaintenanceType;
 import com.siyana.model.enums.Priority;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -16,6 +17,7 @@ public class WorkOrderBasePatchDTO {
 
     private Date dueDate;
     private Priority priority = Priority.NONE;
+    private MaintenanceType maintenanceType;
     private double estimatedDuration;
     private Date estimatedStartDate;
     private String description;

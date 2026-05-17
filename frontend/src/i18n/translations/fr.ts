@@ -1929,7 +1929,25 @@ const frJSON = {
   recaptcha_failed: 'La vérification reCAPTCHA a échoué. Veuillez réessayer.',
   select_date_range: 'Sélectionner la plage de dates',
   get_mobile_app: "Obtenir l'application mobile",
-  scan_qr_to_download: 'Scannez le code QR pour télécharger lapplication mobile'
+  scan_qr_to_download: 'Scannez le code QR pour télécharger lapplication mobile',
+  maintenance_history: 'Historique',
+  cause: 'Cause',
+  corrective: 'Corrective',
+  maintenance_type: 'Type de maintenance',
+  CORRECTIVE: 'Corrective',
+  PREVENTIVE_SYSTEMATIC: 'Préventive Systématique',
+  PREVENTIVE_CONDITIONAL: 'Préventive Conditionnelle',
+  period: 'Période',
+  no_maintenance_history: 'Aucun historique de maintenance trouvé',
+  results_found: '{{count}} résultat(s) trouvé(s)',
+  all_equipment: 'Tous les équipements',
+  all_parts: 'Toutes les pièces',
+  all_causes: 'Toutes les causes',
+  select_location_first: "Sélectionnez d'abord un emplacement",
+  select_equipment_first: "Sélectionnez d'abord un équipement",
+  all: 'Tous',
+  preventive: 'Préventive',
+  start_date: 'Date de début'
 };
 
 export default frJSON;

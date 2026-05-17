@@ -8,6 +8,11 @@ import { CustomerMiniDTO } from './customer';
 import { Priority } from './workOrder';
 import { RequestPortalMiniDTO } from './requestPortal';
 
+export type MaintenanceType =
+  | 'CORRECTIVE'
+  | 'PREVENTIVE_SYSTEMATIC'
+  | 'PREVENTIVE_CONDITIONAL';
+
 export interface WorkOrderBase extends Audit {
   title: string;
   id: number;
@@ -15,6 +20,7 @@ export interface WorkOrderBase extends Audit {
   estimatedStartDate: string;
   estimatedDuration: number;
   priority: Priority;
+  maintenanceType: MaintenanceType | null;
   image: File;
   asset: AssetMiniDTO;
   location: LocationMiniDTO;

@@ -94,6 +94,12 @@ public class WorkOrderController {
     @Value("${frontend.url}")
     private String frontendUrl;
 
+    @GetMapping("/causes")
+    @PreAuthorize("permitAll()")
+    public List<String> getCauses(@RequestParam(required = false) Long asset_id, HttpServletRequest req) {
+        return Collections.emptyList();
+    }
+
     @PostMapping("/search")
     @PreAuthorize("permitAll()")
     public ResponseEntity<Page<WorkOrderShowDTO>> search(@RequestBody SearchCriteria searchCriteria,

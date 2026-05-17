@@ -1706,7 +1706,25 @@ const locale = {
   "recaptcha_failed": "فشل التحقق من reCAPTCHA. يرجى المحاولة مرة أخرى.",
   "select_date_range": "حدد نطاق التاريخ",
   "get_mobile_app": "احصل على التطبيق المحمول",
-  "scan_qr_to_download": "امسح رمز QR ضوئيًا لتنزيل التطبيق المحمول"
+  "scan_qr_to_download": "امسح رمز QR ضوئيًا لتنزيل التطبيق المحمول",
+  "maintenance_history": "تاريخ الصيانة",
+  "cause": "السبب",
+  "corrective": "تصحيحي",
+  "maintenance_type": "نوع الصيانة",
+  "CORRECTIVE": "تصحيحية",
+  "PREVENTIVE_SYSTEMATIC": "وقائية منهجية",
+  "PREVENTIVE_CONDITIONAL": "وقائية مشروطة",
+  "period": "الفترة",
+  "no_maintenance_history": "لا يوجد سجل صيانة",
+  "results_found": "تم العثور على {{count}} نتيجة",
+  "all_equipment": "كل المعدات",
+  "all_parts": "كل القطع",
+  "all_causes": "كل الأسباب",
+  "select_location_first": "اختر موقعاً أولاً",
+  "select_equipment_first": "اختر المعدة أولاً",
+  "all": "الكل",
+  "preventive": "وقائي",
+  "start_date": "تاريخ البدء"
 };
 
 export default locale;

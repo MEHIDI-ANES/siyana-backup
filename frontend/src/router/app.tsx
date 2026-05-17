@@ -46,6 +46,9 @@ const SubscriptionPlans = Loader(
   lazy(() => import('../content/own/Subscription/Plans'))
 );
 const Files = Loader(lazy(() => import('../content/own/Files')));
+const MaintenanceHistory = Loader(
+  lazy(() => import('../content/own/MaintenanceHistory'))
+);
 const PurchaseOrders = Loader(
   lazy(() => import('../content/own/PurchaseOrders'))
 );
@@ -143,6 +146,10 @@ const appRoutes = [
   {
     path: 'files',
     element: <Files />
+  },
+  {
+    path: 'maintenance-history',
+    element: <MaintenanceHistory />
   },
   {
     path: 'requests',
