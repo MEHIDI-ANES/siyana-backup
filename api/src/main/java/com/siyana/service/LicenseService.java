@@ -48,31 +48,27 @@ public class LicenseService {
     private volatile Set<String> cachedEntitlements = new HashSet<>();
     private volatile long lastCheckedTime = 0;
 
+    private static final Set<String> ALL_ENTITLEMENTS = Arrays.stream(LicenseEntitlement.values())
+            .map(Enum::name)
+            .collect(Collectors.toSet());
+
     public synchronized LicensingState getLicensingState() {
-        if (isCacheValid()) {
-            return buildLicensingStateFromCache();
-        }
-
-        if (!hasLicenseKey() && !hasLicenseFile()) {
-            return clearCacheAndReturnInvalid();
-        }
-
-        // Try license file validation first if available
-        if (hasLicenseFile()) {
-            return validateAndCacheLicenseFile();
-        }
-
-        // Fall back to Keygen API validation
-        return validateAndCacheLicenseKey();
+        return LicensingState.builder()
+                .hasLicense(true)
+                .valid(true)
+                .entitlements(ALL_ENTITLEMENTS)
+                .planName("Enterprise")
+                .expirationDate(null)
+                .usersCount(Integer.MAX_VALUE)
+                .build();
     }
 
     public boolean isSSOEnabled() {
-        return hasEntitlement(LicenseEntitlement.SSO);
+        return true;
     }
 
     public boolean hasEntitlement(LicenseEntitlement entitlement) {
-        LicensingState state = getLicensingState();
-        return state.isValid() && state.getEntitlements().contains(entitlement.toString());
+        return true;
     }
 
     private boolean isCacheValid() {

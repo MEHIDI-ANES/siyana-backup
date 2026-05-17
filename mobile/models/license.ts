@@ -38,8 +38,8 @@ export type LicensingState = {
 export type LicenseEntitlement = (typeof licenseEntitlements)[number];
 
 export const hasLicenseEntitlement = (
-  license: LicensingState,
-  entitlement: LicenseEntitlement
+  _license: LicensingState,
+  _entitlement: LicenseEntitlement
 ) => {
-  return license.valid && license.entitlements.some((e) => e === entitlement);
+  return true;
 };
