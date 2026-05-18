@@ -84,6 +84,7 @@ const Downgrade = Loader(
 const SwitchAccount = Loader(
   lazy(() => import('../content/own/SwitchAccount'))
 );
+const AIChat = Loader(lazy(() => import('../pages/AIChat')));
 const appRoutes = [
   {
     path: 'settings',
@@ -300,7 +301,8 @@ const appRoutes = [
   },
   { path: 'upgrade', element: <Upgrade /> },
   { path: 'downgrade', element: <Downgrade /> },
-  { path: 'switch-account', element: <SwitchAccount /> }
+  { path: 'switch-account', element: <SwitchAccount /> },
+  { path: 'ai-chat', element: <AIChat /> }
 ];
 
 export default appRoutes;

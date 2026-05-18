@@ -5,20 +5,6 @@ import styles from './AIChat.module.css';
 import { apiUrl } from 'src/config';
 import { authHeader } from 'src/utils/api';
 
-const OLLAMA_URL = 'http://34.76.107.154:11434';
-const MODEL = 'qwen3:4b';
-
-const SYSTEM_PROMPT =
-  'You are an industrial maintenance AI assistant for SARL TAMMY CMMS. \n\n' +
-  'CRITICAL RULES:\n' +
-  '- You ONLY answer based on data provided to you from the database. Never use general knowledge.\n' +
-  '- If data is not provided to you, say exactly: I do not have this information in the database.\n' +
-  '- NEVER invent, assume, or guess any data.\n' +
-  '- NEVER create, modify or delete any data unless the user explicitly uses words like: create, add, delete, update, modify.\n' +
-  '- If user asks a question, only READ and REPORT data.\n' +
-  '- Keep responses under 100 words, plain text, no markdown.\n' +
-  '- Answer in the same language as the user.\n' +
-  '- Before any write action, ask: Are you sure you want to [action]? Only proceed if user replies yes.';
 
 interface Message {
   id: string;
@@ -127,31 +113,17 @@ export default function AIChat() {
 
     try {
       const cmmsData = await fetchCmmsData(text);
-      const userPrompt = cmmsData
-        ? `Database data: ${cmmsData}\nUser question: ${text} /no_think`
-        : `${text} /no_think`;
-
       abortRef.current = new AbortController();
 
-      const response = await fetch(`${OLLAMA_URL}/api/generate`, {
+      const headers = authHeader(false) as Record<string, string>;
+      const response = await fetch(`${apiUrl}api/ai/chat`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { ...headers, 'Content-Type': 'application/json' },
         signal: abortRef.current.signal,
-        body: JSON.stringify({
-          model: MODEL,
-          system: SYSTEM_PROMPT,
-          prompt: userPrompt,
-          options: {
-            num_predict: 150,
-            temperature: 0.1,
-            top_p: 0.9,
-            repeat_penalty: 1.1
-          },
-          stream: true
-        })
+        body: JSON.stringify({ message: text, context: cmmsData })
       });
 
-      if (!response.ok) throw new Error('Ollama error');
+      if (!response.ok) throw new Error('Backend AI proxy error');
 
       const reader = response.body?.getReader();
       if (!reader) throw new Error('No response stream');

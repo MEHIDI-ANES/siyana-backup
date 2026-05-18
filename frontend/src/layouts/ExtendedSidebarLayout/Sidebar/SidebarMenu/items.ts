@@ -216,6 +216,11 @@ const ownMenuItems: MenuItems[] = [
         icon: HistoryTwoToneIcon
       },
       {
+        name: 'AI Assistant',
+        link: '/app/ai-chat',
+        icon: SmartToyTwoToneIcon
+      },
+      {
         name: 'settings',
         link: '/app/settings',
         icon: SettingsTwoToneIcon,
