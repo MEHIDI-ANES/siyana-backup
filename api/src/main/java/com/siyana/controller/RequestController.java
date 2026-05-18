@@ -1,6 +1,8 @@
 package com.siyana.controller;
 
+import com.siyana.advancedsearch.FilterField;
 import com.siyana.advancedsearch.SearchCriteria;
+import jakarta.persistence.criteria.JoinType;
 import com.siyana.dto.*;
 import com.siyana.dto.workOrder.WorkOrderShowDTO;
 import com.siyana.exception.CustomException;
@@ -53,6 +55,7 @@ public class RequestController {
     private final MailServiceFactory mailServiceFactory;
     private final AssetService assetService;
     private final RequestPortalService requestPortalService;
+    private final TeamService teamService;
 
     @Value("${frontend.url}")
     private String frontendUrl;
@@ -90,7 +93,29 @@ public class RequestController {
                 searchCriteria.filterCompany(user);
                 boolean canViewOthers = user.getRole().getViewOtherPermissions().contains(PermissionEntity.REQUESTS);
                 if (!canViewOthers) {
-                    searchCriteria.filterCreatedBy(user);
+                    searchCriteria.getFilterFields().add(FilterField.builder()
+                            .field("createdBy")
+                            .value(user.getId())
+                            .operation("eq")
+                            .values(new ArrayList<>())
+                            .alternatives(Arrays.asList(
+                                    FilterField.builder()
+                                            .field("assignedTo")
+                                            .operation("inm")
+                                            .joinType(JoinType.LEFT)
+                                            .value("")
+                                            .values(Collections.singletonList(user.getId())).build(),
+                                    FilterField.builder()
+                                            .field("primaryUser")
+                                            .operation("eq")
+                                            .value(user.getId())
+                                            .values(Collections.singletonList(user.getId())).build(),
+                                    FilterField.builder()
+                                            .field("team")
+                                            .operation("in")
+                                            .value("")
+                                            .values(teamService.findByUser(user.getId()).stream().map(Team::getId).collect(Collectors.toList())).build()
+                            )).build());
                 }
             } else throw new CustomException("Access Denied", HttpStatus.FORBIDDEN);
         }
@@ -115,7 +140,7 @@ public class RequestController {
         if (optionalRequest.isPresent()) {
             Request savedRequest = optionalRequest.get();
             if (user.getRole().getViewPermissions().contains(PermissionEntity.REQUESTS) &&
-                    (user.getRole().getViewOtherPermissions().contains(PermissionEntity.REQUESTS) || savedRequest.getCreatedBy().equals(user.getId()))) {
+                    (user.getRole().getViewOtherPermissions().contains(PermissionEntity.REQUESTS) || savedRequest.getCreatedBy().equals(user.getId()) || savedRequest.isAssignedTo(user))) {
                 return requestMapper.toShowDto(savedRequest);
             } else throw new CustomException("Access denied", HttpStatus.FORBIDDEN);
         } else throw new CustomException("Not found", HttpStatus.NOT_FOUND);

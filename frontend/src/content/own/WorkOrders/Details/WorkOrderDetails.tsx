@@ -86,6 +86,7 @@ import {
   getUserUrl
 } from '../../../../utils/urlPaths';
 import CompleteWOModal from './CompleteWOModal';
+import InterventionReportModal from './InterventionReportModal';
 import useAuth from '../../../../hooks/useAuth';
 import { PermissionEntity } from '../../../../models/owns/role';
 import { getSingleUserMini } from '../../../../slices/user';
@@ -129,7 +130,8 @@ export default function WorkOrderDetails(props: WorkOrderDetailsProps) {
   const [openAddFileModal, setOpenAddFileModal] = useState<boolean>(false);
   const [openAddCostModal, setOpenAddCostModal] = useState<boolean>(false);
   const [openLinkModal, setOpenLinkModal] = useState<boolean>(false);
-  const [openCompleteModal, setOpenCompleteModal] = useState<boolean>(false);
+  const [openInterventionReportModal, setOpenInterventionReportModal] =
+    useState<boolean>(false);
   const [currentTab, setCurrentTab] = useState<string>('details');
   const [changingStatus, setChangingStatus] = useState<boolean>(false);
   const { partQuantitiesByWorkOrder, loadingPartQuantities } = useSelector(
@@ -292,21 +294,6 @@ export default function WorkOrderDetails(props: WorkOrderDetailsProps) {
     () => debounce(onPartQuantityChange, 1500),
     []
   );
-  const onCompleteWO = (
-    signature: string | undefined,
-    feedback: string | undefined
-  ) => {
-    setChangingStatus(true);
-    return dispatch(
-      changeWorkOrderStatus(workOrder?.id, {
-        status: 'COMPLETE',
-        feedback: feedback ?? null,
-        signature
-      })
-    )
-      .then(() => dispatch(getLabors(workOrder?.id)))
-      .finally(() => setChangingStatus(false));
-  };
   const groupRelations = (
     relations: Relation[]
   ): { [key: string]: { id: number; workOrder: WorkOrder }[] } => {
@@ -573,33 +560,20 @@ export default function WorkOrderDetails(props: WorkOrderDetailsProps) {
                     <Select
                       onChange={(event) => {
                         if (event.target.value === 'COMPLETE') {
-                          if (canComplete()) {
-                            if (
-                              generalPreferences.askFeedBackOnWOClosed ||
-                              workOrder.requiredSignature
-                            ) {
-                              let error;
-                              if (workOrder.requiredSignature) {
-                                if (!hasFeature(PlanFeature.SIGNATURE)) {
-                                  error =
-                                    'Signature on Work Order completion is not available in your current subscription plan.';
-                                }
-                              }
-                              if (error) {
-                                showSnackBar(t(error), 'error');
-                              } else {
-                                setOpenCompleteModal(true);
-                                return;
-                              }
-                            }
-                          } else return;
+                          if (!canComplete()) return;
                         }
                         setChangingStatus(true);
                         dispatch(
                           changeWorkOrderStatus(workOrder?.id, {
                             status: event.target.value
                           })
-                        ).finally(() => setChangingStatus(false));
+                        )
+                          .then(() => {
+                            if (event.target.value === 'COMPLETE') {
+                              setOpenInterventionReportModal(true);
+                            }
+                          })
+                          .finally(() => setChangingStatus(false));
                       }}
                       disabled={
                         !hasEditPermission(
@@ -1392,14 +1366,9 @@ export default function WorkOrderDetails(props: WorkOrderDetailsProps) {
           />
         </div>
       )}
-      <CompleteWOModal
-        open={openCompleteModal}
-        onClose={() => setOpenCompleteModal(false)}
-        fieldsConfig={{
-          feedback: generalPreferences.askFeedBackOnWOClosed,
-          signature: workOrder.requiredSignature
-        }}
-        onComplete={onCompleteWO}
+      <InterventionReportModal
+        open={openInterventionReportModal}
+        workOrder={workOrder}
       />
       <Menu anchorEl={anchorEl} open={openMenu} onClose={handleCloseMenu}>
         <MenuItem

@@ -313,7 +313,11 @@ function SidebarMenu() {
                   : true
                 : true;
 
-              return hasPermission && featured && inUiConfig;
+              const hasRole = item.roleCode
+                ? user.role.code === item.roleCode
+                : true;
+
+              return hasPermission && featured && inUiConfig && hasRole;
             });
             if (index === 0) {
               //ownItems

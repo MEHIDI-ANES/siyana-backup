@@ -24,7 +24,7 @@ import MoveToInboxTwoToneIcon from '@mui/icons-material/MoveToInboxTwoTone';
 import AssignmentTwoToneIcon from '@mui/icons-material/AssignmentTwoTone';
 import PendingActionsTwoToneIcon from '@mui/icons-material/PendingActionsTwoTone';
 import HistoryTwoToneIcon from '@mui/icons-material/HistoryTwoTone';
-import { PermissionEntity } from '../../../../models/owns/role';
+import { PermissionEntity, RoleCode } from '../../../../models/owns/role';
 import { PlanFeature } from '../../../../models/owns/subscriptionPlan';
 import { IS_LOCALHOST } from '../../../../config';
 import { UiConfiguration } from '../../../../models/owns/uiConfiguration';
@@ -37,6 +37,7 @@ export interface MenuItem {
   permission?: PermissionEntity;
   planFeature?: PlanFeature;
   uiConfigKey?: keyof Omit<UiConfiguration, 'id'>;
+  roleCode?: RoleCode;
 
   items?: MenuItem[];
   name: string;
@@ -139,6 +140,12 @@ const ownMenuItems: MenuItems[] = [
         uiConfigKey: 'requests'
       },
       {
+        name: 'mes_rapports',
+        link: '/app/intervention-reports',
+        icon: AssignmentTwoToneIcon,
+        roleCode: 'TECHNICIAN'
+      },
+      {
         name: 'assets',
         link: '/app/assets',
         icon: Inventory2TwoToneIcon,
@@ -214,6 +221,12 @@ const ownMenuItems: MenuItems[] = [
         name: 'maintenance_history',
         link: '/app/maintenance-history',
         icon: HistoryTwoToneIcon
+      },
+      {
+        name: 'intervention_reports',
+        link: '/app/intervention-reports',
+        icon: HistoryTwoToneIcon,
+        permission: PermissionEntity.SETTINGS
       },
       {
         name: 'AI Assistant',

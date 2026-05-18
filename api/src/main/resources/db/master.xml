@@ -202,4 +202,6 @@
              relativeToChangelogFile="true"/>
     <include file="changelog/2026_05_17_add_maintenance_type_to_aud_tables.xml"
              relativeToChangelogFile="true"/>
+    <include file="changelog/2026_05_18_add_intervention_report.xml"
+             relativeToChangelogFile="true"/>
 </databaseChangeLog>

@@ -1931,6 +1931,8 @@ const frJSON = {
   get_mobile_app: "Obtenir l'application mobile",
   scan_qr_to_download: 'Scannez le code QR pour télécharger lapplication mobile',
   maintenance_history: 'Historique',
+  mes_rapports: 'Mes Rapports',
+  intervention_reports: "Rapports d'Intervention",
   cause: 'Cause',
   corrective: 'Corrective',
   maintenance_type: 'Type de maintenance',

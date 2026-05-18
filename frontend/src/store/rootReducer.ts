@@ -39,6 +39,7 @@ import { reducer as workflowReducer } from 'src/slices/workflow';
 import { reducer as licenseReducer } from 'src/slices/license';
 import { reducer as requestPortalReducer } from 'src/slices/requestPortal';
 import { reducer as maintenanceHistoryReducer } from 'src/slices/maintenanceHistory';
+import { reducer as interventionReportReducer } from 'src/slices/interventionReport';
 
 const rootReducer = combineReducers({
   calendar: calendarReducer,
@@ -80,7 +81,8 @@ const rootReducer = combineReducers({
   workflows: workflowReducer,
   license: licenseReducer,
   requestPortals: requestPortalReducer,
-  maintenanceHistory: maintenanceHistoryReducer
+  maintenanceHistory: maintenanceHistoryReducer,
+  interventionReports: interventionReportReducer
 });
 
 export default rootReducer;

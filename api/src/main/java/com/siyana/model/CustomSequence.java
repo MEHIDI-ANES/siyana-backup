@@ -23,6 +23,7 @@ public class CustomSequence {
     private Long preventiveMaintenanceSequence = 1L;
     private Long locationSequence = 1L;
     private Long requestSequence = 1L;
+    private Long interventionReportSequence = 1L;
 
     // Constructor with company
     public CustomSequence(Company company) {
@@ -48,6 +49,10 @@ public class CustomSequence {
 
     public Long getAndIncrementRequestSequence() {
         return requestSequence++;
+    }
+
+    public Long getAndIncrementInterventionReportSequence() {
+        return interventionReportSequence++;
     }
 }
 

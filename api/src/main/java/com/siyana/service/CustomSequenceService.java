@@ -74,4 +74,12 @@ public class CustomSequenceService {
         return nextSequence;
     }
 
+    @Transactional
+    public Long getNextInterventionReportSequence(Company company) {
+        CustomSequence customSequence = getOrCreateCustomSequence(company);
+        Long nextSequence = customSequence.getAndIncrementInterventionReportSequence();
+        customSequenceRepository.save(customSequence);
+        return nextSequence;
+    }
+
 }

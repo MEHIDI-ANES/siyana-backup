@@ -271,16 +271,17 @@ public class Helper {
                         .code(RoleCode.TECHNICIAN)
                         .name("Technician")
                         .paid(true)
-                        .createPermissions(new HashSet<>(Arrays.asList(PermissionEntity.WORK_ORDERS,
-                                PermissionEntity.ASSETS, PermissionEntity.LOCATIONS, PermissionEntity.FILES)))
+                        .createPermissions(new HashSet<>(Arrays.asList(PermissionEntity.REQUESTS,
+                                PermissionEntity.FILES)))
                         .editOtherPermissions(new HashSet<>())
                         .deleteOtherPermissions(new HashSet<>())
-                        .viewOtherPermissions(new HashSet<>(Arrays.asList(PermissionEntity.WORK_ORDERS,
+                        .viewOtherPermissions(new HashSet<>(Arrays.asList(
                                 PermissionEntity.PARTS_AND_MULTIPARTS, PermissionEntity.LOCATIONS,
                                 PermissionEntity.ASSETS)))
                         .viewPermissions(new HashSet<>(Arrays.asList(PermissionEntity.WORK_ORDERS,
                                 PermissionEntity.LOCATIONS, PermissionEntity.ASSETS, PermissionEntity.CATEGORIES,
-                                PermissionEntity.PREVENTIVE_MAINTENANCES, PermissionEntity.METERS)))
+                                PermissionEntity.PREVENTIVE_MAINTENANCES, PermissionEntity.METERS,
+                                PermissionEntity.REQUESTS, PermissionEntity.PARTS_AND_MULTIPARTS)))
                         .build(),
                 Role.builder()
                         .roleType(RoleType.ROLE_CLIENT)

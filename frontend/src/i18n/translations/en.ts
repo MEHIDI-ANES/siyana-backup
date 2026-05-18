@@ -1728,6 +1728,8 @@ const locale = {
   total_items: 'Total items',
   items_per_page: 'items per page',
   maintenance_history: 'History',
+  mes_rapports: 'My Reports',
+  intervention_reports: 'Intervention Reports',
   cause: 'Cause',
   corrective: 'Corrective',
   maintenance_type: 'Maintenance Type',

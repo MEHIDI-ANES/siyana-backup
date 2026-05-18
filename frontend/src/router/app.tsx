@@ -46,6 +46,9 @@ const SubscriptionPlans = Loader(
   lazy(() => import('../content/own/Subscription/Plans'))
 );
 const Files = Loader(lazy(() => import('../content/own/Files')));
+const InterventionReports = Loader(
+  lazy(() => import('../content/own/InterventionReports'))
+);
 const MaintenanceHistory = Loader(
   lazy(() => import('../content/own/MaintenanceHistory'))
 );
@@ -151,6 +154,13 @@ const appRoutes = [
   {
     path: 'maintenance-history',
     element: <MaintenanceHistory />
+  },
+  {
+    path: 'intervention-reports',
+    children: [
+      { path: '', element: <InterventionReports /> },
+      { path: ':interventionReportId', element: <InterventionReports /> }
+    ]
   },
   {
     path: 'requests',
