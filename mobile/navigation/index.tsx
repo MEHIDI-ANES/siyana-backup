@@ -54,6 +54,8 @@ import WorkOrdersScreen from '../screens/workOrders/WorkOrdersScreen';
 import { SheetManager } from 'react-native-actions-sheet';
 import CompleteWorkOrderModal from '../screens/workOrders/CompleteWorkOrderModal';
 import InterventionReportScreen from '../screens/workOrders/InterventionReportScreen';
+import MyReportsScreen from '../screens/reports/MyReportsScreen';
+import ReportDetailScreen from '../screens/reports/ReportDetailScreen';
 import SelectPartsModal from '../screens/modals/SelectPartsModal';
 import TasksScreen from '../screens/workOrders/TasksScreen';
 import SelectCustomersModal from '../screens/modals/SelectCustomersModal';
@@ -384,6 +386,16 @@ function RootNavigator() {
         component={ScanAssetScreen}
         options={{ title: t('to_scan') }}
       />
+      <Stack.Screen
+        name="MyReports"
+        component={MyReportsScreen}
+        options={{ title: 'Mes Rapports' }}
+      />
+      <Stack.Screen
+        name="ReportDetail"
+        component={ReportDetailScreen}
+        options={{ title: "Rapport d'Intervention" }}
+      />
       <Stack.Group screenOptions={{ presentation: 'modal' }}>
         <Stack.Screen name="Modal" component={ModalScreen} />
         <Stack.Screen
@@ -575,7 +587,11 @@ function BottomTabNavigator({ navigation }: RootTabScreenProps<'Home'>) {
   ) {
     rightButtonsCount++;
   }
-  if (viewMoreEntities.some((entity) => hasViewPermission(entity))) {
+  if (
+    viewMoreEntities.some((entity) => hasViewPermission(entity)) ||
+    user.role.code === 'TECHNICIAN' ||
+    user.role.code === 'LIMITED_TECHNICIAN'
+  ) {
     rightButtonsCount++;
   }
 
@@ -708,7 +724,9 @@ function BottomTabNavigator({ navigation }: RootTabScreenProps<'Home'>) {
             }}
           />
         )}
-      {viewMoreEntities.some((entity) => hasViewPermission(entity)) && (
+      {(viewMoreEntities.some((entity) => hasViewPermission(entity)) ||
+        user.role.code === 'TECHNICIAN' ||
+        user.role.code === 'LIMITED_TECHNICIAN') && (
         <BottomTab.Screen
           name="MoreEntities"
           component={MoreEntitiesScreen}

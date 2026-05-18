@@ -75,6 +75,15 @@ export default function MoreEntitiesScreen({
       link: 'VendorsCustomers',
       visible: hasViewPermission(PermissionEntity.VENDORS_AND_CUSTOMERS),
       uiConfigKey: 'vendorsAndCustomers'
+    },
+    {
+      label: 'my_reports',
+      icon: 'file-document-outline',
+      color: '#5B21B6',
+      backgroundColor: '#cac8d3',
+      link: 'MyReports',
+      visible:
+        user.role.code === 'TECHNICIAN' || user.role.code === 'LIMITED_TECHNICIAN'
     }
   ];
   return (

@@ -482,6 +482,7 @@ const frJSON = {
   parts_and_inventory: 'Pièces/Inventaire',
   purchase_orders: 'Bons de commande',
   meters: 'Compteurs',
+  my_reports: 'Mes Rapports',
   people_teams: 'Personnes & Equipes',
   people: 'Personnes',
   teams: 'Équipes',

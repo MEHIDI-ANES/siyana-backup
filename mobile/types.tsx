@@ -22,6 +22,7 @@ import Category from './models/category';
 import { FilterField } from './models/page';
 import Request from './models/request';
 import Meter, { MeterMiniDTO } from './models/meter';
+import InterventionReport from './models/interventionReport';
 
 declare global {
   namespace ReactNavigation {
@@ -148,6 +149,8 @@ export type RootStackParamList = {
   AddAdditionalCost: { workOrderId: number };
   AddAdditionalTime: { workOrderId: number };
   ScanAsset: undefined;
+  MyReports: undefined;
+  ReportDetail: { id: number; report?: InterventionReport };
 };
 
 export type RootStackScreenProps<Screen extends keyof RootStackParamList> =

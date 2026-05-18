@@ -370,6 +370,7 @@ const locale = {
   parts_and_inventory: 'Parts/Inventory',
   purchase_orders: 'Purchase Orders',
   meters: 'Meters',
+  my_reports: 'My Reports',
   people_teams: 'People & Teams',
   people: 'People',
   teams: 'Teams',
