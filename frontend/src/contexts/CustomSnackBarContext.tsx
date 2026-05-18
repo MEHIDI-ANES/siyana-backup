@@ -1,5 +1,6 @@
 import { createContext, FC } from 'react';
-import { Zoom } from '@mui/material';
+import { IconButton, Zoom } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
 import { useSnackbar } from 'notistack';
 
 type CustomSnackBarContext = {
@@ -12,7 +13,7 @@ export const CustomSnackBarContext = createContext<CustomSnackBarContext>(
 );
 
 export const CustomSnackBarProvider: FC = ({ children }) => {
-  const { enqueueSnackbar } = useSnackbar();
+  const { enqueueSnackbar, closeSnackbar } = useSnackbar();
   const showSnackBar = (message: string, type: 'error' | 'success') => {
     enqueueSnackbar(message, {
       variant: type,
@@ -20,7 +21,16 @@ export const CustomSnackBarProvider: FC = ({ children }) => {
         vertical: 'top',
         horizontal: 'right'
       },
-      TransitionComponent: Zoom
+      TransitionComponent: Zoom,
+      action: (key) => (
+        <IconButton
+          size="small"
+          onClick={() => closeSnackbar(key)}
+          sx={{ color: 'inherit', opacity: 0.7, '&:hover': { opacity: 1 } }}
+        >
+          <CloseIcon fontSize="small" />
+        </IconButton>
+      )
     });
   };
   return (
