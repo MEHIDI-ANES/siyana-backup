@@ -1,0 +1,100 @@
+/* ============================================================
+   Siyana AI - Custom theme for Open WebUI
+   Primary: #FF6B00  |  Background: #ffffff  |  Light mode only
+   ============================================================ */
+
+/* ── Force light mode everywhere ─────────────────────────── */
+html, html.dark {
+  background-color: #ffffff !important;
+  color-scheme: light !important;
+}
+
+/* Reset dark-mode background overrides */
+html.dark body,
+html.dark #app,
+.dark\:bg-gray-900,
+.dark\:bg-gray-850,
+.dark\:bg-gray-800,
+.dark\:bg-gray-750,
+.dark\:bg-gray-700 {
+  background-color: #ffffff !important;
+}
+
+.dark\:bg-gray-600 { background-color: #f5f5f5 !important; }
+
+/* ── Siyana primary orange color ─────────────────────────── */
+[class*="bg-blue-"], [class*="bg-indigo-"] { background-color: #FF6B00 !important; }
+[class*="text-blue-"], [class*="text-indigo-"] { color: #FF6B00 !important; }
+[class*="border-blue-"], [class*="border-indigo-"] { border-color: #FF6B00 !important; }
+*:focus-visible { outline-color: #FF6B00 !important; }
+
+/* Send / submit button */
+button[type="submit"],
+button.bg-black { background-color: #FF6B00 !important; color: #ffffff !important; }
+button.bg-black:hover { background-color: #e05a00 !important; }
+
+/* Selected chat item */
+.bg-gray-200 { background-color: #FFF0E6 !important; }
+
+/* ── Text in dark overrides ─────────────────────────────── */
+.dark\:text-white,
+.dark\:text-gray-100,
+.dark\:text-gray-200 { color: #1a1a1a !important; }
+.dark\:text-gray-300,
+.dark\:text-gray-400 { color: #555555 !important; }
+
+/* ── Input backgrounds ───────────────────────────────────── */
+input, textarea {
+  background-color: #f5f5f5 !important;
+  color: #1a1a1a !important;
+  border-color: #e0e0e0 !important;
+}
+input:focus, textarea:focus {
+  border-color: #FF6B00 !important;
+  outline-color: #FF6B00 !important;
+}
+
+/* ── Dividers ────────────────────────────────────────────── */
+.dark\:border-gray-700,
+.dark\:border-gray-600,
+.dark\:border-gray-800 { border-color: #e8e8e8 !important; }
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f5f5f5; }
+::-webkit-scrollbar-thumb { background: #cccccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #FF6B00; }
+
+/* ============================================================
+   HIDE UNWANTED UI ELEMENTS
+   ============================================================ */
+
+/* Notes and Workspace in sidebar */
+a[href="/notes"],
+#sidebar-pinned-notes { display: none !important; }
+a[href="/workspace"] { display: none !important; }
+
+/* Chat input + button (InputMenu): hides Upload, Capture,
+   Attach Webpage, Knowledge, Notes, Reference Chats */
+#input-menu-button { display: none !important; }
+
+/* Voice dictation (microphone) button */
+#voice-input-button,
+button[aria-label="Voice Input"] { display: none !important; }
+
+/* Voice mode / Call button (round black button when prompt empty) */
+button.bg-black.rounded-full { display: none !important; }
+
+/* Stop audio / TTS playback buttons */
+button[aria-label="Stop Audio"],
+button[aria-label="Stop"],
+button[aria-label="Pause"] { display: none !important; }
+
+/* Capture / screen share */
+button[aria-label="Capture"] { display: none !important; }
+
+/* ============================================================
+   BRANDING / SPLASH SCREEN
+   ============================================================ */
+#splash-screen { background: #ffffff !important; }
+#progress-bar { background-color: #FF6B00 !important; }

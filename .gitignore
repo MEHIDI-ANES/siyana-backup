@@ -6,3 +6,13 @@
 siyana_backups
 docker-compose-dev.yml
 logo
+
+# Open WebUI - exclude large binary/generated files
+openwebui/backend/open_webui/static/fonts/
+openwebui/backend/open_webui/static/swagger-ui/
+openwebui/static/
+openwebui/node_modules/
+openwebui/.svelte-kit/
+openwebui/build/
+openwebui/cypress/videos/
+openwebui/cypress/screenshots/
