@@ -423,46 +423,14 @@ export default function WODetailsScreen({
 
     setIsExtended(currentScrollPosition <= 0);
   };
-  const onCompleteWO = (
-    signature: string | undefined,
-    feedback: string | undefined
-  ): Promise<any> => {
-    return dispatch(
-      changeWorkOrderStatus(id, {
-        status: 'COMPLETE',
-        feedback: feedback ?? null,
-        signature
-      })
-    ).then(() => navigation.navigate('Root'));
-  };
   const onStatusChange = (status: string) => {
     if (status === 'COMPLETE') {
-      if (canComplete()) {
-        if (
-          generalPreferences.askFeedBackOnWOClosed ||
-          workOrder?.requiredSignature
-        ) {
-          let error;
-          if (workOrder?.requiredSignature) {
-            if (!hasFeature(PlanFeature.SIGNATURE)) {
-              error =
-                'Signature on Work Order completion is not available in your current subscription plan.';
-            }
-          }
-          if (error) {
-            showSnackBar(t(error), 'error');
-          } else {
-            navigation.navigate('CompleteWorkOrder', {
-              onComplete: onCompleteWO,
-              fieldsConfig: {
-                feedback: generalPreferences.askFeedBackOnWOClosed,
-                signature: workOrder?.requiredSignature
-              }
-            });
-            return;
-          }
-        }
-      } else return;
+      if (!canComplete()) return;
+      navigation.navigate('InterventionReport', {
+        workOrderId: id,
+        workOrder
+      });
+      return;
     }
     setLoading(true);
     dispatch(

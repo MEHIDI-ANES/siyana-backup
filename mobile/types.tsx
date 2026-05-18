@@ -128,6 +128,10 @@ export type RootStackParamList = {
     ) => Promise<any>;
     fieldsConfig: { feedback: boolean; signature: boolean };
   };
+  InterventionReport: {
+    workOrderId: number;
+    workOrder: WorkOrder;
+  };
   NotFound: undefined;
   Meters: undefined;
   Parts: undefined;

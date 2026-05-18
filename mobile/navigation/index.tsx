@@ -53,6 +53,7 @@ import MetersScreen from '../screens/meters/MetersScreen';
 import WorkOrdersScreen from '../screens/workOrders/WorkOrdersScreen';
 import { SheetManager } from 'react-native-actions-sheet';
 import CompleteWorkOrderModal from '../screens/workOrders/CompleteWorkOrderModal';
+import InterventionReportScreen from '../screens/workOrders/InterventionReportScreen';
 import SelectPartsModal from '../screens/modals/SelectPartsModal';
 import TasksScreen from '../screens/workOrders/TasksScreen';
 import SelectCustomersModal from '../screens/modals/SelectCustomersModal';
@@ -389,6 +390,11 @@ function RootNavigator() {
           name="CompleteWorkOrder"
           component={CompleteWorkOrderModal}
           options={{ title: t('complete_work_order') }}
+        />
+        <Stack.Screen
+          name="InterventionReport"
+          component={InterventionReportScreen}
+          options={{ title: "Rapport d'Intervention" }}
         />
         <Stack.Screen
           name="SelectParts"
