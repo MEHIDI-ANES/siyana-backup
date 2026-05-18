@@ -87,7 +87,7 @@ const Downgrade = Loader(
 const SwitchAccount = Loader(
   lazy(() => import('../content/own/SwitchAccount'))
 );
-const AIChat = Loader(lazy(() => import('../pages/AIChat')));
+const AIChat = Loader(lazy(() => import('../pages/AIAssistant')));
 const appRoutes = [
   {
     path: 'settings',
