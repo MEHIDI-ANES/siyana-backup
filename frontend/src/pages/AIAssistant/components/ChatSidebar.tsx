@@ -51,7 +51,7 @@ export default function ChatSidebar({
     <aside className={styles.sidebar}>
       <div className={styles.sidebarHeader}>
         <div className={styles.sidebarTitle}>
-          <BotIcon />
+          <span className={styles.sidebarTitleIcon}><BotIcon /></span>
           <span>Siyana AI</span>
         </div>
         <button className={styles.newChatBtn} onClick={onNew}>

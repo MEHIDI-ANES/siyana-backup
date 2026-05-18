@@ -11,7 +11,7 @@
 .sidebar {
   width: 260px;
   min-width: 260px;
-  background: #1a1a2e;
+  background: #1C1C2E;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -35,6 +35,12 @@
   letter-spacing: -0.3px;
 }
 
+.sidebarTitleIcon {
+  color: #FF6B00;
+  display: flex;
+  align-items: center;
+}
+
 .newChatBtn {
   display: flex;
   align-items: center;
@@ -49,7 +55,7 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.18s ease, transform 0.1s ease;
+  transition: background 0.2s ease, transform 0.1s ease;
 }
 
 .newChatBtn:hover {
@@ -67,7 +73,7 @@
   gap: 8px;
   margin: 0 12px 8px;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.07);
+  background: #2a2a3e;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.45);
@@ -101,7 +107,7 @@
 }
 
 .chatList::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 107, 0, 0.3);
   border-radius: 2px;
 }
 
@@ -113,7 +119,7 @@
   display: block;
   font-size: 11px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.35);
+  color: #888;
   text-transform: uppercase;
   letter-spacing: 0.7px;
   padding: 8px 8px 4px;
@@ -127,20 +133,22 @@
   border-radius: 8px;
   cursor: pointer;
   color: rgba(255, 255, 255, 0.75);
-  font-size: 13px;
-  transition: background 0.15s ease, color 0.15s ease;
+  font-size: 14px;
+  transition: background 0.2s ease, color 0.2s ease;
   min-height: 36px;
+  border-left: 3px solid transparent;
 }
 
 .chatItem:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: #2a2a3e;
   color: #ffffff;
 }
 
 .chatItemActive {
   background: rgba(255, 107, 0, 0.2) !important;
-  color: #FF6B00 !important;
+  color: #ffffff !important;
   font-weight: 500;
+  border-left-color: #FF6B00 !important;
 }
 
 .chatItemActive:hover {
@@ -196,6 +204,8 @@
   border-bottom: 1px solid #f0f0f0;
   display: flex;
   align-items: center;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
 
 .topBarTitle {
@@ -215,7 +225,7 @@
 }
 
 .messagesArea::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 
 .messagesArea::-webkit-scrollbar-track {
@@ -223,15 +233,17 @@
 }
 
 .messagesArea::-webkit-scrollbar-thumb {
-  background: #e0e0e0;
-  border-radius: 3px;
+  background: rgba(255, 107, 0, 0.35);
+  border-radius: 2px;
 }
 
 .messageList {
-  padding: 20px 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 /* ─── Empty state ─────────────────────────────────────── */
@@ -248,16 +260,17 @@
 .emptyIcon {
   width: 88px;
   height: 88px;
-  background: rgba(255, 107, 0, 0.08);
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.15), rgba(255, 107, 0, 0.05));
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(255, 107, 0, 0.12);
 }
 
 .emptyTitle {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   color: #1a1a2e;
   margin: 0 0 8px;
@@ -266,32 +279,57 @@
 .emptySubtitle {
   font-size: 15px;
   color: #888;
-  margin: 0 0 28px;
+  margin: 0 0 32px;
 }
 
 .suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  max-width: 520px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 560px;
+  width: 100%;
 }
 
-.suggestionChip {
-  padding: 9px 16px;
-  background: #f7f7f7;
-  border: 1px solid #e8e8e8;
-  border-radius: 20px;
+.suggestionCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1.5px solid #eeeeee;
+  border-radius: 12px;
   font-size: 13px;
   color: #444;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+  text-align: left;
+  line-height: 1.45;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
 
-.suggestionChip:hover {
-  background: rgba(255, 107, 0, 0.06);
+.suggestionCard:hover {
+  background: rgba(255, 107, 0, 0.04);
   border-color: #FF6B00;
+  box-shadow: 0 2px 12px rgba(255, 107, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.suggestionCardIcon {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 107, 0, 0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #FF6B00;
+  flex-shrink: 0;
+}
+
+.suggestionCardText {
+  flex: 1;
+  font-weight: 500;
+  color: #333;
 }
 
 /* ─── Message bubbles ─────────────────────────────────── */
@@ -299,61 +337,67 @@
   display: flex;
   align-items: flex-end;
   gap: 10px;
-  max-width: 82%;
+  max-width: 75%;
 }
 
 .messageRowUser {
   align-self: flex-end;
   flex-direction: row-reverse;
+  max-width: 70%;
 }
 
 .messageRowAI {
   align-self: flex-start;
+  max-width: 75%;
 }
 
 .messageBubble {
   padding: 12px 16px;
   border-radius: 18px;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.6;
   word-break: break-word;
   max-width: 100%;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 
 .bubbleUser {
-  background: #FF6B00;
+  background: linear-gradient(135deg, #FF6B00, #e55a00);
   color: #ffffff;
-  border-bottom-right-radius: 4px;
+  border-radius: 18px 18px 4px 18px;
 }
 
 .bubbleAI {
-  background: #F5F5F5;
-  color: #222;
-  border-bottom-left-radius: 4px;
+  background: #F8F8F8;
+  color: #1a1a1a;
+  border-radius: 18px 18px 18px 4px;
+  border: 1px solid #eeeeee;
 }
 
 .robotAvatar {
-  width: 32px;
-  height: 32px;
-  background: rgba(255, 107, 0, 0.1);
+  width: 34px;
+  height: 34px;
+  background: #1C1C2E;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #FF6B00;
   flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
 }
 
 .userAvatar {
-  width: 32px;
-  height: 32px;
-  background: #FF6B00;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #FF6B00, #e55a00);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
   flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(255, 107, 0, 0.3);
 }
 
 /* ─── Markdown inside AI bubbles ──────────────────────── */
@@ -375,7 +419,7 @@
 }
 
 .inlineCode {
-  background: rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.07);
   border-radius: 4px;
   padding: 2px 5px;
   font-family: 'Fira Code', monospace;
@@ -417,10 +461,12 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 12px 16px;
-  background: #F5F5F5;
+  padding: 14px 18px;
+  background: #F8F8F8;
   border-radius: 18px;
-  border-bottom-left-radius: 4px;
+  border-radius: 18px 18px 18px 4px;
+  border: 1px solid #eeeeee;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 
 .typingDot {
@@ -435,21 +481,22 @@
 .inputBar {
   padding: 12px 24px 20px;
   background: #ffffff;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid #eeeeee;
 }
 
 .inputInner {
-  border: 1.5px solid #e0e0e0;
+  max-width: 800px;
+  margin: 0 auto;
+  border: 2px solid #eeeeee;
   border-radius: 24px;
-  background: #fafafa;
+  background: #ffffff;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
 }
 
 .inputInner:focus-within {
   border-color: #FF6B00;
-  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.12);
-  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
 }
 
 .inputRow {
@@ -464,7 +511,7 @@
   background: transparent;
   border: none;
   outline: none;
-  font-size: 14px;
+  font-size: 15px;
   font-family: inherit;
   color: #222;
   resize: none;
@@ -477,10 +524,10 @@
 }
 
 .sendBtn {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
-  background: #FF6B00;
+  background: linear-gradient(135deg, #FF6B00, #e55a00);
   border: none;
   border-radius: 50%;
   color: #ffffff;
@@ -488,18 +535,20 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.18s ease, transform 0.1s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
   padding: 0;
   align-self: flex-end;
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.3);
 }
 
 .sendBtn:hover:not(:disabled) {
-  background: #e55f00;
   transform: scale(1.05);
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.4);
 }
 
 .sendBtnDisabled {
-  background: #ccc !important;
+  background: #e0e0e0 !important;
+  box-shadow: none !important;
   cursor: not-allowed !important;
   transform: none !important;
 }
@@ -516,11 +565,11 @@
   color: #888;
   background: transparent;
   border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  padding: 3px 8px;
+  border-radius: 20px;
+  padding: 3px 10px;
   cursor: pointer;
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .modelSelect:hover,

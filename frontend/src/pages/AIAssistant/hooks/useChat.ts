@@ -27,7 +27,7 @@ export function useChat() {
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [isStreaming, setIsStreaming] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
-  const [model, setModel] = useState<ModelId>('qwen3:4b');
+  const [model, setModel] = useState<ModelId>('qwen3:1.7b');
   const abortRef = useRef<AbortController | null>(null);
 
   const activeChat = chats.find((c) => c.id === activeChatId) ?? null;

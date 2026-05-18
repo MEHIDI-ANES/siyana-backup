@@ -33,7 +33,7 @@ public class AiChatController {
     private final InterventionReportService interventionReportService;
     private final UserService userService;
 
-    @Value("${ollama.url:http://34.76.107.154:11434}")
+    @Value("${ollama.url:http://host.docker.internal:11434}")
     private String ollamaUrl;
 
     private static final String SYSTEM_PROMPT =
@@ -78,11 +78,12 @@ public class AiChatController {
         messages.add(userMsg);
 
         Map<String, Object> options = new LinkedHashMap<>();
-        options.put("num_predict", 200);
+        options.put("num_predict", 150);
         options.put("temperature", 0.1);
+        options.put("num_ctx", 2048);
 
         Map<String, Object> ollamaBody = new LinkedHashMap<>();
-        ollamaBody.put("model", request.getModel() != null ? request.getModel() : "qwen3:4b");
+        ollamaBody.put("model", request.getModel() != null ? request.getModel() : "qwen3:1.7b");
         ollamaBody.put("messages", messages);
         ollamaBody.put("stream", true);
         ollamaBody.put("options", options);
@@ -91,13 +92,13 @@ public class AiChatController {
             try {
                 String requestJson = objectMapper.writeValueAsString(ollamaBody);
                 HttpClient client = HttpClient.newBuilder()
-                    .connectTimeout(Duration.ofSeconds(30))
+                    .connectTimeout(Duration.ofMillis(120000))
                     .build();
                 HttpRequest httpRequest = HttpRequest.newBuilder()
                     .uri(URI.create(ollamaUrl + "/api/chat"))
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(requestJson))
-                    .timeout(Duration.ofSeconds(120))
+                    .timeout(Duration.ofMillis(120000))
                     .build();
 
                 HttpResponse<InputStream> response = client.send(

@@ -144,4 +144,4 @@ sendgrid:
 intercom:
   token: ${INTERCOM_TOKEN:}
 ollama:
-  url: ${OLLAMA_URL:http://34.76.107.154:11434}
+  url: ${OLLAMA_URL:http://host.docker.internal:11434}
