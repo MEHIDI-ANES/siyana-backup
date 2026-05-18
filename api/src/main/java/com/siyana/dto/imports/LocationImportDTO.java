@@ -15,6 +15,7 @@ import java.util.Collection;
 public class LocationImportDTO {
 
     private Long id;
+    private String customId;
     private String name;
 
     private String address;

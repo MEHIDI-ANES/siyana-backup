@@ -46,40 +46,17 @@ export const getOwnHeadersConfig = (
     locations: [
       {
         label: t('id'),
-        keyName: 'id',
-        formatter: idFormatter
+        keyName: 'customId'
       },
       { label: t('name'), keyName: 'name', required: true },
       { label: t('address'), keyName: 'address' },
       { label: t('longitude'), keyName: 'longitude' },
-      { label: t('latitude'), keyName: 'latitude' },
-      { label: t('parent_location'), keyName: 'parentLocationName' },
-      {
-        label: t('customers'),
-        keyName: 'customersNames',
-        formatter: arrayFormatter
-      },
-      {
-        label: t('vendors'),
-        keyName: 'vendorsNames',
-        formatter: arrayFormatter
-      },
-      {
-        label: t('assigned_to'),
-        keyName: 'workersEmails',
-        formatter: arrayFormatter
-      },
-      {
-        label: t('teams'),
-        keyName: 'teamsNames',
-        formatter: arrayFormatter
-      }
+      { label: t('latitude'), keyName: 'latitude' }
     ],
     assets: [
       {
         label: t('id'),
-        keyName: 'id',
-        formatter: idFormatter
+        keyName: 'customId'
       },
       { label: t('name'), keyName: 'name', required: true },
       { label: t('archived'), keyName: 'archived' },

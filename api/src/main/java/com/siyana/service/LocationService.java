@@ -48,7 +48,15 @@ public class LocationService {
     @Transactional
     public Location create(Location location, Company company) {
         checkUsageBasedLimit(company);
-        location.setCustomId(getLocationNumber(company));
+        String customId = location.getCustomId();
+        if (customId != null && !customId.trim().isEmpty()) {
+            if (locationRepository.existsByCustomIdAndCompany_Id(customId.trim(), company.getId())) {
+                throw new CustomException("Location code already exists: " + customId.trim(), HttpStatus.CONFLICT);
+            }
+            location.setCustomId(customId.trim());
+        } else {
+            location.setCustomId(getLocationNumber(company));
+        }
 
         Location savedLocation = locationRepository.saveAndFlush(location);
         em.refresh(savedLocation);
@@ -123,7 +131,7 @@ public class LocationService {
 
     private String getLocationNumber(Company company) {
         Long nextSequence = customSequenceService.getNextLocationSequence(company);
-        return "L" + String.format("%06d", nextSequence);
+        return "TAM-L" + String.format("%03d", nextSequence);
     }
 
     public void save(Location location) {
@@ -176,7 +184,16 @@ public class LocationService {
             optionalTeam.ifPresent(teams::add);
         });
         location.setTeams(teams);
-        location.setCustomId(getLocationNumber(company));
+        String dtoCustomId = dto.getCustomId();
+        if (dtoCustomId != null && !dtoCustomId.trim().isEmpty()) {
+            String trimmed = dtoCustomId.trim();
+            if (locationRepository.existsByCustomIdAndCompany_Id(trimmed, company.getId())) {
+                throw new CustomException("Location code already exists: " + trimmed, HttpStatus.CONFLICT);
+            }
+            location.setCustomId(trimmed);
+        } else {
+            location.setCustomId(getLocationNumber(company));
+        }
         List<Customer> customers = new ArrayList<>();
         dto.getCustomersNames().forEach(name -> {
             Optional<Customer> optionalCustomer = customerService.findByNameIgnoreCaseAndCompany(name, companyId);

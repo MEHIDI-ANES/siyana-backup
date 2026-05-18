@@ -291,7 +291,16 @@ public class AssetService {
         asset.setDescription(dto.getDescription());
         asset.setModel(dto.getModel());
         asset.setPower(dto.getPower());
-        asset.setCustomId(getAssetNumber(company));
+        String dtoCustomId = dto.getCustomId();
+        if (dtoCustomId != null && !dtoCustomId.trim().isEmpty()) {
+            String trimmed = dtoCustomId.trim();
+            if (assetRepository.existsByCustomIdAndCompany_Id(trimmed, company.getId())) {
+                throw new CustomException("Asset code already exists: " + trimmed, HttpStatus.CONFLICT);
+            }
+            asset.setCustomId(trimmed);
+        } else {
+            asset.setCustomId(getAssetNumber(company));
+        }
         asset.setManufacturer(dto.getManufacturer());
         Optional<Location> optionalLocation = locationService.findByNameIgnoreCaseAndCompany(dto.getLocationName(),
                 companyId).stream().findFirst();

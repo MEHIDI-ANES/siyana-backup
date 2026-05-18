@@ -37,6 +37,7 @@ export interface WorkOrderImportDTO {
 
 interface AssetImportDTO {
   id: number;
+  customId: string;
   archived: string;
   locationName: string;
   parentAssetName: string;
@@ -62,6 +63,7 @@ interface AssetImportDTO {
 
 interface LocationImportDTO {
   id: number;
+  customId: string;
   name: string;
   address: string;
   longitude: number;

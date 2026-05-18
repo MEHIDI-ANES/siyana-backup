@@ -413,6 +413,34 @@ function Locations() {
       size: 120
     })
   ];
+  const addFields: Array<IField> = [
+    {
+      name: 'customId',
+      type: 'text',
+      label: t('id'),
+      placeholder: 'Auto: TAM-L001, TAM-L002…'
+    },
+    {
+      name: 'name',
+      type: 'text',
+      label: t('name'),
+      placeholder: t('enter_location_name'),
+      required: true
+    },
+    {
+      name: 'address',
+      type: 'text',
+      label: t('address'),
+      placeholder: 'sarl tammy'
+    },
+    {
+      name: 'image',
+      type: 'file',
+      fileType: 'image',
+      label: t('image')
+    }
+  ];
+
   const fields: Array<IField> = [
     {
       name: 'name',
@@ -523,7 +551,7 @@ function Locations() {
       >
         <Box>
           <Form
-            fields={fields}
+            fields={addFields}
             validation={Yup.object().shape(shape)}
             submitText={t('add')}
             values={initialLocationName ? { name: initialLocationName } : {}}

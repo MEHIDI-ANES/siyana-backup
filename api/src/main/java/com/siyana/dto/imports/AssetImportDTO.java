@@ -15,6 +15,7 @@ import java.util.Collection;
 public class AssetImportDTO {
 
     private Long id;
+    private String customId;
     private String archived;
     private String description;
 
