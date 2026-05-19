@@ -7,7 +7,6 @@ import java.util.List;
 
 @Data
 public class BSMPostDTO {
-    @NotNull
     private Long workOrderId;
     @NotNull
     private Long technicianId;

@@ -444,6 +444,20 @@ public class WorkOrderService {
                         .values(new ArrayList<>()).build());
             }
 //            else throw new CustomException("Access Denied", HttpStatus.FORBIDDEN); //Work order is viewed by everyone
+            if (user.getRole().getCode() == RoleCode.WAREHOUSE_MANAGER) {
+                List<Long> woIdsWithParts = partQuantityService.findWorkOrderIdsByCompany(user.getCompany().getId());
+                List<java.lang.Object> filterIds = new ArrayList<>();
+                if (woIdsWithParts.isEmpty()) {
+                    filterIds.add(-1L);
+                } else {
+                    filterIds.addAll(woIdsWithParts);
+                }
+                searchCriteria.getFilterFields().add(FilterField.builder()
+                        .field("id")
+                        .operation("in")
+                        .value("")
+                        .values(filterIds).build());
+            }
         }
         return searchCriteria;
     }

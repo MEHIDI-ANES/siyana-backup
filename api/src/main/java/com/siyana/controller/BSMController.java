@@ -18,6 +18,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/bsm")
@@ -55,6 +56,25 @@ public class BSMController {
         if (!isWarehouseManager(user) && !isAdmin(user))
             throw new CustomException("Access denied", HttpStatus.FORBIDDEN);
         return bsm;
+    }
+
+    @PostMapping("/from-work-order/{workOrderId}")
+    @PreAuthorize("hasRole('ROLE_CLIENT')")
+    public BSM createFromWorkOrder(@PathVariable Long workOrderId, HttpServletRequest req) {
+        OwnUser user = userService.whoami(req);
+        if (!isWarehouseManager(user)) throw new CustomException("Access denied", HttpStatus.FORBIDDEN);
+        return bsmService.createFromWorkOrder(workOrderId, user);
+    }
+
+    @GetMapping("/work-order/{workOrderId}")
+    @PreAuthorize("hasRole('ROLE_CLIENT')")
+    public List<BSM> getByWorkOrder(@PathVariable Long workOrderId, HttpServletRequest req) {
+        OwnUser user = userService.whoami(req);
+        if (!isWarehouseManager(user) && !isAdmin(user))
+            throw new CustomException("Access denied", HttpStatus.FORBIDDEN);
+        return bsmService.findByCompany(user.getCompany().getId()).stream()
+                .filter(b -> b.getWorkOrder() != null && b.getWorkOrder().getId().equals(workOrderId))
+                .collect(Collectors.toList());
     }
 
     @PutMapping("/{id}/approve")

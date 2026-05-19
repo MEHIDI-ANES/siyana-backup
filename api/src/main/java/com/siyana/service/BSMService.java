@@ -8,6 +8,7 @@ import com.siyana.model.enums.BSMStatus;
 import com.siyana.model.enums.BonCommandeStatus;
 import com.siyana.model.enums.NotificationType;
 import com.siyana.model.enums.RoleCode;
+import com.siyana.model.enums.Status;
 import com.siyana.repository.BSMRepository;
 import com.siyana.repository.PartQuantityRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -35,8 +37,10 @@ public class BSMService {
 
     @Transactional
     public BSM create(BSMPostDTO dto, OwnUser creator) {
-        WorkOrder workOrder = workOrderService.findById(dto.getWorkOrderId())
-                .orElseThrow(() -> new CustomException("Work order not found", HttpStatus.NOT_FOUND));
+        WorkOrder workOrder = dto.getWorkOrderId() != null
+                ? workOrderService.findById(dto.getWorkOrderId())
+                        .orElseThrow(() -> new CustomException("Work order not found", HttpStatus.NOT_FOUND))
+                : null;
         OwnUser technician = userService.findById(dto.getTechnicianId())
                 .orElseThrow(() -> new CustomException("Technician not found", HttpStatus.NOT_FOUND));
 
@@ -47,7 +51,7 @@ public class BSMService {
         bsm.setCustomId(getNextCustomId(creator.getCompany()));
 
         List<BSMPart> bsmParts = new ArrayList<>();
-        if (dto.getParts() != null) {
+        if (dto.getParts() != null && !dto.getParts().isEmpty()) {
             for (BSMPostDTO.BSMPartDTO partDto : dto.getParts()) {
                 Part part = partService.findById(partDto.getPartId())
                         .orElseThrow(() -> new CustomException("Part not found: " + partDto.getPartId(), HttpStatus.NOT_FOUND));
@@ -57,7 +61,7 @@ public class BSMService {
                 bsmPart.setQuantityNeeded(partDto.getQuantityNeeded());
                 bsmParts.add(bsmPart);
             }
-        } else {
+        } else if (workOrder != null) {
             Collection<PartQuantity> partQuantities = partQuantityRepository.findByWorkOrder_Id(workOrder.getId());
             for (PartQuantity pq : partQuantities) {
                 BSMPart bsmPart = new BSMPart();
@@ -66,6 +70,9 @@ public class BSMService {
                 bsmPart.setQuantityNeeded(pq.getQuantity());
                 bsmParts.add(bsmPart);
             }
+        }
+        if (bsmParts.isEmpty()) {
+            throw new CustomException("BSM must have at least one part", HttpStatus.BAD_REQUEST);
         }
         bsm.setParts(bsmParts);
 
@@ -132,6 +139,88 @@ public class BSMService {
 
     public Optional<BSM> findById(Long id) {
         return bsmRepository.findById(id);
+    }
+
+    @Transactional
+    public BSM createFromWorkOrder(Long workOrderId, OwnUser creator) {
+        WorkOrder workOrder = workOrderService.findById(workOrderId)
+                .orElseThrow(() -> new CustomException("Work order not found", HttpStatus.NOT_FOUND));
+
+        Collection<PartQuantity> partQuantities = partQuantityRepository.findByWorkOrder_Id(workOrderId);
+        if (partQuantities.isEmpty()) {
+            throw new CustomException("Work order has no parts assigned", HttpStatus.BAD_REQUEST);
+        }
+
+        List<StockCheckResponseDTO.MissingPartDTO> missingParts = new ArrayList<>();
+        List<BSMPart> bsmParts = new ArrayList<>();
+
+        BSM bsm = new BSM();
+        bsm.setWorkOrder(workOrder);
+        OwnUser technician = workOrder.getPrimaryUser() != null ? workOrder.getPrimaryUser()
+                : (workOrder.getAssignedTo() != null && !workOrder.getAssignedTo().isEmpty()
+                        ? workOrder.getAssignedTo().get(0) : null);
+        bsm.setTechnician(technician);
+        bsm.setCustomId(getNextCustomId(creator.getCompany()));
+
+        for (PartQuantity pq : partQuantities) {
+            Part part = pq.getPart();
+            if (part.getQuantity() < pq.getQuantity()) {
+                StockCheckResponseDTO.MissingPartDTO missing = new StockCheckResponseDTO.MissingPartDTO();
+                missing.setPartId(part.getId());
+                missing.setPartName(part.getName());
+                missing.setAvailable(part.getQuantity());
+                missing.setNeeded(pq.getQuantity());
+                missingParts.add(missing);
+            }
+            BSMPart bsmPart = new BSMPart();
+            bsmPart.setBsm(bsm);
+            bsmPart.setPart(part);
+            bsmPart.setQuantityNeeded(pq.getQuantity());
+            bsmParts.add(bsmPart);
+        }
+        bsm.setParts(bsmParts);
+
+        if (!missingParts.isEmpty()) {
+            for (StockCheckResponseDTO.MissingPartDTO missing : missingParts) {
+                Part part = partService.findById(missing.getPartId())
+                        .orElseThrow(() -> new CustomException("Part not found", HttpStatus.NOT_FOUND));
+                bonCommandeService.createAutomatic(part, missing.getNeeded() - missing.getAvailable(),
+                        "Insufficient stock for WO " + (workOrder.getCustomId() != null ? workOrder.getCustomId() : workOrder.getId()),
+                        creator.getCompany());
+            }
+            String missingNames = missingParts.stream()
+                    .map(StockCheckResponseDTO.MissingPartDTO::getPartName)
+                    .collect(Collectors.joining(", "));
+            throw new CustomException("Stock insuffisant pour: " + missingNames, HttpStatus.CONFLICT);
+        }
+
+        bsm.setStatus(BSMStatus.APPROVED);
+        BSM saved = bsmRepository.save(bsm);
+
+        for (BSMPart bsmPart : saved.getParts()) {
+            Part part = bsmPart.getPart();
+            double newQty = part.getQuantity() - bsmPart.getQuantityNeeded();
+            part.setQuantity(newQty);
+            partService.save(part);
+            if (part.getQuantity() <= part.getMinQuantity()) {
+                bonCommandeService.createAutomatic(part, part.getMinQuantity() - part.getQuantity() + 1,
+                        "Stock minimum atteint: " + part.getName(), creator.getCompany());
+            }
+        }
+
+        workOrder.setStatus(Status.IN_PROGRESS);
+        workOrderService.save(workOrder);
+
+        if (technician != null) {
+            notificationService.create(new Notification(
+                    "BSM " + saved.getCustomId() + " - pieces pretes pour retrait",
+                    technician,
+                    NotificationType.BSM,
+                    saved.getId()
+            ));
+        }
+
+        return saved;
     }
 
     private List<StockCheckResponseDTO.MissingPartDTO> checkStock(BSM bsm) {

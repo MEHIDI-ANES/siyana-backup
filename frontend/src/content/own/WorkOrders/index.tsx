@@ -969,6 +969,13 @@ function WorkOrders() {
             </Stack>
           )}
           <Divider sx={{ mt: 1 }} />
+          {user.role.code === 'WAREHOUSE_MANAGER' && (
+            <Box sx={{ px: 2, py: 1, bgcolor: 'info.lighter', borderRadius: 1, mx: 1, mt: 1 }}>
+              <Typography variant="body2" color="info.dark">
+                {t('showing_wo_with_parts_only') || 'Showing: Work Orders with Parts Only'}
+              </Typography>
+            </Box>
+          )}
           <Box sx={{ width: '95%' }}>
             {currentTab === 'list' ? (
               <CustomDatagrid2

@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -66,5 +67,9 @@ public class PartQuantityService {
 
     public void save(PartQuantity partQuantity) {
         partQuantityRepository.save(partQuantity);
+    }
+
+    public List<Long> findWorkOrderIdsByCompany(Long companyId) {
+        return partQuantityRepository.findWorkOrderIdsByCompany(companyId);
     }
 }

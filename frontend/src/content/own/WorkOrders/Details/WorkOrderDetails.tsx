@@ -1,8 +1,13 @@
 import {
+  Alert,
   Box,
   Button,
   CircularProgress,
   debounce,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   Divider,
   Grid,
   IconButton,
@@ -48,6 +53,7 @@ import {
   getPDFReport,
   removeFileFromWorkOrder
 } from '../../../../slices/workOrder';
+import { createBSMFromWorkOrder } from '../../../../slices/bsm';
 import { useDispatch, useSelector } from '../../../../store';
 import MoreVertTwoToneIcon from '@mui/icons-material/MoreVertTwoTone';
 import SelectParts from '../../components/form/SelectParts';
@@ -170,6 +176,9 @@ export default function WorkOrderDetails(props: WorkOrderDetailsProps) {
   const [primaryTimeHours, setPrimaryTimeHours] = useState<number>();
   const [primaryTimeMinutes, setPrimaryTimeMinutes] = useState<number>();
   const [savingPrimaryTime, setSavingPrimaryTime] = useState<boolean>(false);
+  const [issuingParts, setIssuingParts] = useState<boolean>(false);
+  const [insufficientStockMessage, setInsufficientStockMessage] = useState<string | null>(null);
+  const [openInsufficientModal, setOpenInsufficientModal] = useState<boolean>(false);
   useEffect(() => {
     [workOrder.createdBy, workOrder.parentRequest?.createdBy].forEach(
       (createdBy) => {
@@ -1166,6 +1175,39 @@ export default function WorkOrderDetails(props: WorkOrderDetailsProps) {
                   )}
                 </Fragment>
               )}
+              {user.role.code === 'WAREHOUSE_MANAGER' &&
+                partQuantities.length > 0 &&
+                (workOrder.status === 'OPEN' || workOrder.status === 'IN_PROGRESS') && (
+                  <Box sx={{ mt: 2 }}>
+                    <Button
+                      variant="contained"
+                      color="success"
+                      disabled={issuingParts}
+                      startIcon={issuingParts ? <CircularProgress size="1rem" color="inherit" /> : null}
+                      onClick={async () => {
+                        setIssuingParts(true);
+                        try {
+                          const bsm = await dispatch(createBSMFromWorkOrder(workOrder.id)) as any;
+                          showSnackBar(`BSM créé: ${bsm.customId}`, 'success');
+                        } catch (err: any) {
+                          const raw = err?.message ?? '';
+                          let msg = raw;
+                          try { msg = JSON.parse(raw)?.message ?? raw; } catch {}
+                          if (msg.startsWith('Stock insuffisant pour:')) {
+                            setInsufficientStockMessage(msg);
+                            setOpenInsufficientModal(true);
+                          } else {
+                            showSnackBar(msg || t('error_occurred'), 'error');
+                          }
+                        } finally {
+                          setIssuingParts(false);
+                        }
+                      }}
+                    >
+                      ✅ Accepter & Émettre Pièces (BSM)
+                    </Button>
+                  </Box>
+                )}
             </Box>
             <Box>
               <Divider sx={{ mt: 2 }} />
@@ -1370,6 +1412,22 @@ export default function WorkOrderDetails(props: WorkOrderDetailsProps) {
         open={openInterventionReportModal}
         workOrder={workOrder}
       />
+      <Dialog open={openInsufficientModal} onClose={() => setOpenInsufficientModal(false)} maxWidth="sm" fullWidth>
+        <DialogTitle>Stock insuffisant</DialogTitle>
+        <DialogContent>
+          <Alert severity="warning" sx={{ mb: 2 }}>
+            {insufficientStockMessage}
+          </Alert>
+          <Typography>
+            Des bons de commande ont été créés automatiquement pour les pièces manquantes.
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setOpenInsufficientModal(false)} variant="contained">
+            Fermer
+          </Button>
+        </DialogActions>
+      </Dialog>
       <Menu anchorEl={anchorEl} open={openMenu} onClose={handleCloseMenu}>
         <MenuItem
           onClick={() => {

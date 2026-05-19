@@ -252,6 +252,7 @@ const WAREHOUSE_MANAGER_ALLOWED_ITEMS = [
   'bsm',
   'bem',
   'bon_commande',
+  'AI Assistant',
   'settings'
 ];
 

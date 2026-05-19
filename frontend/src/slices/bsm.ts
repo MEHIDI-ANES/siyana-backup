@@ -63,12 +63,20 @@ export const getSingleBSM =
 
 export const createBSM =
   (dto: {
-    workOrderId: number;
+    workOrderId?: number | null;
     technicianId: number;
     parts?: { partId: number; quantityNeeded: number }[];
   }): AppThunk =>
   async (dispatch) => {
     const bsm = await api.post<BSM>(basePath, dto);
+    dispatch(slice.actions.addBSM({ bsm }));
+    return bsm;
+  };
+
+export const createBSMFromWorkOrder =
+  (workOrderId: number): AppThunk =>
+  async (dispatch) => {
+    const bsm = await api.post<BSM>(`${basePath}/from-work-order/${workOrderId}`, {});
     dispatch(slice.actions.addBSM({ bsm }));
     return bsm;
   };
