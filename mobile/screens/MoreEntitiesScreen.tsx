@@ -3,7 +3,7 @@ import { View } from '../components/Themed';
 import { IconSource } from 'react-native-paper/lib/typescript/components/Icon';
 import { IconButton, Text, useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
-import { RootStackParamList, RootTabScreenProps } from '../types';
+import { RootParamList, RootStackParamList, RootTabScreenProps } from '../types';
 import useAuth from '../hooks/useAuth';
 import { PermissionEntity } from '../models/role';
 import { UiConfiguration } from '../models/uiConfiguration';
@@ -19,7 +19,7 @@ export default function MoreEntitiesScreen({
     icon: IconSource;
     color: string;
     backgroundColor: string;
-    link: keyof RootStackParamList;
+    link: keyof RootParamList;
     visible: boolean;
     uiConfigKey?: keyof UiConfiguration;
   }[] = [
@@ -84,6 +84,14 @@ export default function MoreEntitiesScreen({
       link: 'MyReports',
       visible:
         user.role.code === 'TECHNICIAN' || user.role.code === 'LIMITED_TECHNICIAN'
+    },
+    {
+      label: 'AI Assistant',
+      icon: 'robot',
+      color: '#FF6B00',
+      backgroundColor: '#FFE8D6',
+      link: 'AIChat',
+      visible: true
     }
   ];
   return (

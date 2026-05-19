@@ -109,6 +109,7 @@ import {
 } from '../models/role';
 import RequestsScreen from '../screens/requests/RequestsScreen';
 import SwitchAccountScreen from '../screens/superUser/SwitchAccountScreen';
+import AIChatScreen from '../screens/AIChat/AIChatScreen';
 import { FontAwesome, Ionicons, Feather } from '@expo/vector-icons';
 import { Fragment, ReactElement, ReactNode } from 'react';
 
@@ -742,6 +743,25 @@ function BottomTabNavigator({ navigation }: RootTabScreenProps<'Home'>) {
           }}
         />
       )}
+      <BottomTab.Screen
+        name="AIChat"
+        component={AIChatScreen}
+        options={{
+          title: 'AI',
+          headerTitle: 'Siyana AI',
+          headerStyle: { backgroundColor: '#1C1C2E' },
+          headerTintColor: '#FF6B00',
+          headerTitleStyle: { fontWeight: 'bold', fontSize: 20 },
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? 'hardware-chip' : 'hardware-chip-outline'}
+              size={28}
+              color={focused ? '#FF6B00' : color}
+            />
+          ),
+          tabBarActiveTintColor: '#FF6B00'
+        }}
+      />
     </BottomTab.Navigator>
   );
 }

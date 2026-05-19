@@ -162,6 +162,7 @@ export type RootTabParamList = {
   AddEntities: undefined;
   Requests: undefined;
   MoreEntities: undefined;
+  AIChat: undefined;
 };
 export type RootParamList = RootStackParamList & RootTabParamList;
 
