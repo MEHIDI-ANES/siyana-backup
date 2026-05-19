@@ -41,12 +41,12 @@ public class AiChatController {
 
     private static final String SYSTEM_PROMPT =
         "You are the AI maintenance assistant for SARL TAMMY CMMS (Siyana).\n" +
-        "Answer ONLY based on database data provided below.\n" +
-        "Never invent or assume data.\n" +
-        "If the database shows no work orders today, say 'No machines reported down today based on the data.' " +
+        "Answer ONLY based on the database data provided below. Never invent or assume data.\n" +
+        "When asked about assets in a zone or location, filter the ALL ASSETS list by the Location field and list them.\n" +
+        "When asked which machine is down, check ASSETS NOT OPERATIONAL and RECENT WORK ORDERS.\n" +
+        "If the database shows no work orders today, say 'No machines reported down today based on the data.'\n" +
         "Never say you don't have information if data was provided.\n" +
-        "Be concise - max 3 sentences unless user asks for details.\n" +
-        "Answer in the same language as the user.\n" +
+        "Be concise - list items clearly. Answer in the same language as the user.\n" +
         "Never create/modify/delete data unless user explicitly asks.";
 
     @PostMapping("/chat")
@@ -89,7 +89,7 @@ public class AiChatController {
         messages.add(userMsg);
 
         Map<String, Object> options = new LinkedHashMap<>();
-        options.put("num_predict", 200);
+        options.put("num_predict", 300);
         options.put("temperature", 0.1);
         options.put("num_ctx", 4096);
 
@@ -139,105 +139,87 @@ public class AiChatController {
     private String fetchContext(String message, Long companyId) {
         StringBuilder ctx = new StringBuilder();
         try {
-            boolean wantsAssets = contains(message, "asset", "machine", "equipment", "actif", "équipement", "appareil", "device");
-            boolean wantsWorkOrders = contains(message, "work order", "workorder", "ot ", " ot", "intervention", "maintenance", "order", "ordre", "task", "tâche", "repair", "réparation");
-            boolean wantsLocations = contains(message, "location", "zone", "site", "area", "lieu", "endroit", "place", "where");
-            boolean wantsReports = contains(message, "intervention report", "rapport", "report", "compte rendu");
-            boolean wantsRequests = contains(message, "request", "demande", "ticket", "complaint", "réclamation");
+            // --- ALWAYS include: assets, locations, recent work orders ---
+
+            // All locations
+            StringBuilder locBlock = new StringBuilder();
+            for (com.siyana.model.Location l : locationService.findByCompany(companyId)) {
+                locBlock.append("- ID: ").append(l.getId())
+                        .append(" | Name: ").append(l.getName());
+                if (l.getAddress() != null) locBlock.append(" | Code: ").append(l.getAddress());
+                locBlock.append("\n");
+            }
+            if (locBlock.length() > 0) ctx.append("ALL LOCATIONS:\n").append(locBlock).append("\n");
+
+            // All assets with status and location
+            StringBuilder assetBlock = new StringBuilder();
+            for (com.siyana.model.Asset a : assetService.findByCompany(companyId)) {
+                assetBlock.append("- ID: ").append(a.getId())
+                          .append(" | Name: ").append(a.getName())
+                          .append(" | Status: ").append(a.getStatus())
+                          .append(" | Location: ").append(a.getLocation() != null ? a.getLocation().getName() : "No location")
+                          .append(" | Model: ").append(a.getModel() != null ? a.getModel() : "N/A")
+                          .append("\n");
+            }
+            if (assetBlock.length() > 0) ctx.append("ALL ASSETS IN DATABASE:\n").append(assetBlock).append("\n");
+
+            // Assets not operational (quick reference)
+            StringBuilder downBlock = new StringBuilder();
+            for (com.siyana.model.Asset a : assetService.findByCompany(companyId)) {
+                if (a.getStatus() != null && a.getStatus().isReallyDown()) {
+                    downBlock.append("- Asset: ").append(a.getName())
+                             .append(" | Status: ").append(a.getStatus())
+                             .append(" | Location: ").append(a.getLocation() != null ? a.getLocation().getName() : "N/A")
+                             .append("\n");
+                }
+            }
+            ctx.append("ASSETS NOT OPERATIONAL:\n");
+            ctx.append(downBlock.length() > 0 ? downBlock : "- All assets are operational\n");
+            ctx.append("\n");
+
+            // Recent work orders (last 30 days)
+            LocalDate today = LocalDate.now();
+            Date thirtyDaysAgo = Date.from(today.minusDays(30).atStartOfDay(ZoneId.systemDefault()).toInstant());
+            Date tomorrow = Date.from(today.plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant());
+            StringBuilder woBlock = new StringBuilder();
+            for (com.siyana.model.WorkOrder w : workOrderService.findByCompanyAndCreatedAtBetween(companyId, thirtyDaysAgo, tomorrow)) {
+                woBlock.append("- ID: ").append(w.getId())
+                       .append(" | Title: ").append(w.getTitle())
+                       .append(" | Status: ").append(w.getStatus())
+                       .append(" | Asset: ").append(w.getAsset() != null ? w.getAsset().getName() : "No asset")
+                       .append(" | Location: ").append(w.getAsset() != null && w.getAsset().getLocation() != null
+                               ? w.getAsset().getLocation().getName() : "N/A")
+                       .append(" | Priority: ").append(w.getPriority())
+                       .append(" | Created: ").append(w.getCreatedAt())
+                       .append("\n");
+            }
+            ctx.append("RECENT WORK ORDERS (last 30 days):\n");
+            ctx.append(woBlock.length() > 0 ? woBlock : "- No work orders in the last 30 days\n");
+            ctx.append("\n");
+
+            // Today's work orders (highlighted separately for downtime queries)
+            Date startOfDay = Date.from(today.atStartOfDay(ZoneId.systemDefault()).toInstant());
+            StringBuilder todayBlock = new StringBuilder();
+            for (com.siyana.model.WorkOrder w : workOrderService.findByCompanyAndCreatedAtBetween(companyId, startOfDay, tomorrow)) {
+                todayBlock.append("- WO#").append(w.getId())
+                          .append(" Title: ").append(w.getTitle())
+                          .append(" Status: ").append(w.getStatus())
+                          .append(" Asset: ").append(w.getAsset() != null ? w.getAsset().getName() : "No asset")
+                          .append(" Location: ").append(w.getAsset() != null && w.getAsset().getLocation() != null
+                                  ? w.getAsset().getLocation().getName() : "N/A")
+                          .append(" Priority: ").append(w.getPriority())
+                          .append("\n");
+            }
+            ctx.append("WORK ORDERS CREATED TODAY (").append(today).append("):\n");
+            ctx.append(todayBlock.length() > 0 ? todayBlock : "- No work orders created today\n");
+            ctx.append("\n");
+
+            // --- KEYWORD-BASED additional context ---
+
             boolean wantsParts = contains(message, "part", "stock", "inventory", "piece", "spare", "pièce", "inventaire", "quantit");
+            boolean wantsRequests = contains(message, "request", "demande", "ticket", "complaint", "réclamation");
+            boolean wantsReports = contains(message, "intervention report", "rapport", "report", "compte rendu");
             boolean wantsUsers = contains(message, "worker", "technician", "technicien", "team", "user", "personnel", "équipe", "staff", "employee", "employé");
-            boolean wantsHistory = contains(message, "history", "historique", "past", "previous", "last", "dernier");
-            boolean wantsDowntime = contains(message, "today", "aujourd'hui", "down", "panne", "broke", "broken",
-                    "failed", "failure", "stopped", "arrêt", "which machine", "quelle machine", "tomber en panne",
-                    "not working", "out of service", "hors service");
-
-            // Downtime queries need focused context — suppress generic asset list so it doesn't bury the key data
-            if (wantsDowntime) wantsAssets = false;
-
-            // For general/overview questions that match no specific keyword, fetch everything
-            boolean noneMatched = !wantsAssets && !wantsWorkOrders && !wantsLocations
-                    && !wantsReports && !wantsRequests && !wantsParts && !wantsUsers && !wantsHistory && !wantsDowntime;
-            if (noneMatched) {
-                wantsAssets = true;
-                wantsWorkOrders = true;
-                wantsParts = true;
-                wantsRequests = true;
-                wantsUsers = true;
-            }
-
-            if (wantsLocations) {
-                int count = 0;
-                StringBuilder block = new StringBuilder();
-                for (com.siyana.model.Location l : locationService.findByCompany(companyId)) {
-                    if (count++ >= 30) break;
-                    block.append("- ").append(l.getName());
-                    if (l.getAddress() != null) block.append(" (").append(l.getAddress()).append(")");
-                    block.append("\n");
-                }
-                if (block.length() > 0) ctx.append("LOCATIONS:\n").append(block).append("\n");
-            }
-
-            if (wantsAssets) {
-                int count = 0;
-                StringBuilder block = new StringBuilder();
-                for (com.siyana.model.Asset a : assetService.findByCompany(companyId)) {
-                    if (count++ >= 30) break;
-                    block.append("- ").append(a.getName());
-                    if (a.getLocation() != null) block.append(" | Location: ").append(a.getLocation().getName());
-                    if (a.getDescription() != null) block.append(" | ").append(a.getDescription());
-                    block.append("\n");
-                }
-                if (block.length() > 0) ctx.append("ASSETS:\n").append(block).append("\n");
-            }
-
-            if (wantsWorkOrders || wantsHistory) {
-                int count = 0;
-                StringBuilder block = new StringBuilder();
-                for (com.siyana.model.WorkOrder w : workOrderService.findByCompany(companyId)) {
-                    if (count++ >= 30) break;
-                    block.append("- [").append(w.getStatus()).append("] ").append(w.getTitle());
-                    if (w.getAsset() != null) block.append(" | Asset: ").append(w.getAsset().getName());
-                    if (w.getLocation() != null) block.append(" | Location: ").append(w.getLocation().getName());
-                    block.append("\n");
-                }
-                if (block.length() > 0) ctx.append("WORK ORDERS:\n").append(block).append("\n");
-            }
-
-            if (wantsDowntime) {
-                LocalDate today = LocalDate.now();
-                Date startOfDay = Date.from(today.atStartOfDay(ZoneId.systemDefault()).toInstant());
-                Date startOfTomorrow = Date.from(today.plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant());
-
-                StringBuilder block = new StringBuilder();
-                for (com.siyana.model.WorkOrder w : workOrderService.findByCompanyAndCreatedAtBetween(companyId, startOfDay, startOfTomorrow)) {
-                    block.append("- WO#").append(w.getId())
-                         .append(" Title: ").append(w.getTitle())
-                         .append(" Status: ").append(w.getStatus())
-                         .append(" Asset: ").append(w.getAsset() != null ? w.getAsset().getName() : "No asset")
-                         .append(" Location: ").append(w.getAsset() != null && w.getAsset().getLocation() != null
-                                 ? w.getAsset().getLocation().getName() : "N/A")
-                         .append(" Priority: ").append(w.getPriority())
-                         .append(" Created: ").append(w.getCreatedAt())
-                         .append("\n");
-                }
-                ctx.append("WORK ORDERS CREATED TODAY (").append(today).append("):\n");
-                ctx.append(block.length() > 0 ? block : "- No work orders created today\n");
-                ctx.append("\n");
-
-                StringBuilder downBlock = new StringBuilder();
-                for (com.siyana.model.Asset a : assetService.findByCompany(companyId)) {
-                    if (a.getStatus() != null && a.getStatus().isReallyDown()) {
-                        downBlock.append("- Asset: ").append(a.getName())
-                                 .append(" ID: ").append(a.getId())
-                                 .append(" Status: ").append(a.getStatus())
-                                 .append(" Location: ").append(a.getLocation() != null ? a.getLocation().getName() : "N/A")
-                                 .append("\n");
-                    }
-                }
-                ctx.append("ASSETS NOT OPERATIONAL:\n");
-                ctx.append(downBlock.length() > 0 ? downBlock : "- All assets are operational\n");
-                ctx.append("\n");
-            }
 
             if (wantsParts) {
                 int count = 0;
@@ -287,6 +269,7 @@ public class AiChatController {
                 }
                 if (block.length() > 0) ctx.append("PERSONNEL:\n").append(block).append("\n");
             }
+
         } catch (Exception e) {
             // Return whatever was built before the error
         }
