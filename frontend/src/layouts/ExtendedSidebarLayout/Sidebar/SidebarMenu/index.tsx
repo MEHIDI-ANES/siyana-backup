@@ -243,14 +243,16 @@ const reduceChildRoutes = ({
   return ev;
 };
 
-const WAREHOUSE_HIDDEN_ITEMS = [
-  'preventive_maintenance',
-  'Statistics',
-  'requests',
-  'people_teams',
-  'vendors_customers',
-  'files',
-  'maintenance_history'
+const WAREHOUSE_MANAGER_ALLOWED_ITEMS = [
+  'work_orders',
+  'assets',
+  'locations',
+  'parts_and_inventory',
+  'purchase_orders',
+  'bsm',
+  'bem',
+  'bon_commande',
+  'settings'
 ];
 
 function SidebarMenu() {
@@ -327,16 +329,17 @@ function SidebarMenu() {
                 ? user.role.code === item.roleCode
                 : true;
 
-              const isHiddenForWarehouseManager =
-                user.role.code === 'WAREHOUSE_MANAGER' &&
-                WAREHOUSE_HIDDEN_ITEMS.includes(item.name);
+              const isAllowedByRole =
+                user.role.code === 'WAREHOUSE_MANAGER'
+                  ? WAREHOUSE_MANAGER_ALLOWED_ITEMS.includes(item.name)
+                  : true;
 
               return (
                 hasPermission &&
                 featured &&
                 inUiConfig &&
                 hasRole &&
-                !isHiddenForWarehouseManager
+                isAllowedByRole
               );
             });
             if (index === 0) {
