@@ -16,7 +16,11 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/api/ai")
@@ -39,7 +43,8 @@ public class AiChatController {
         "You are the AI maintenance assistant for SARL TAMMY CMMS (Siyana).\n" +
         "Answer ONLY based on database data provided below.\n" +
         "Never invent or assume data.\n" +
-        "If data not available say: I don't have this information.\n" +
+        "If the database shows no work orders today, say 'No machines reported down today based on the data.' " +
+        "Never say you don't have information if data was provided.\n" +
         "Be concise - max 3 sentences unless user asks for details.\n" +
         "Answer in the same language as the user.\n" +
         "Never create/modify/delete data unless user explicitly asks.";
@@ -51,7 +56,14 @@ public class AiChatController {
 
         Long companyId = currentUser.getCompany().getId();
         String message = request.getMessage() != null ? request.getMessage().toLowerCase() : "";
-        String context = fetchContext(message, companyId);
+        String context;
+        try {
+            context = CompletableFuture
+                .supplyAsync(() -> fetchContext(message, companyId))
+                .get(30, TimeUnit.SECONDS);
+        } catch (Exception e) {
+            context = "";
+        }
 
         String userContent = (context.isEmpty()
             ? request.getMessage()
@@ -90,13 +102,13 @@ public class AiChatController {
         try {
             String requestJson = objectMapper.writeValueAsString(ollamaBody);
             HttpClient client = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(60))
+                .connectTimeout(Duration.ofSeconds(90))
                 .build();
             HttpRequest httpRequest = HttpRequest.newBuilder()
                 .uri(URI.create(ollamaUrl + "/api/chat"))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(requestJson))
-                .timeout(Duration.ofSeconds(60))
+                .timeout(Duration.ofSeconds(90))
                 .build();
 
             HttpResponse<String> response = client.send(
@@ -127,14 +139,28 @@ public class AiChatController {
     private String fetchContext(String message, Long companyId) {
         StringBuilder ctx = new StringBuilder();
         try {
-            boolean wantsAssets = contains(message, "asset", "machine", "equipment", "actif");
-            boolean wantsWorkOrders = contains(message, "work order", "workorder", "ot ", " ot", "intervention", "maintenance");
-            boolean wantsLocations = contains(message, "location", "zone", "site", "area");
-            boolean wantsReports = contains(message, "intervention report", "rapport", "report");
-            boolean wantsRequests = contains(message, "request", "demande", "ticket");
-            boolean wantsParts = contains(message, "part", "stock", "inventory", "piece", "spare");
-            boolean wantsUsers = contains(message, "worker", "technician", "technicien", "team", "user", "personnel");
-            boolean wantsHistory = contains(message, "history", "historique", "past", "previous");
+            boolean wantsAssets = contains(message, "asset", "machine", "equipment", "actif", "équipement", "appareil", "device");
+            boolean wantsWorkOrders = contains(message, "work order", "workorder", "ot ", " ot", "intervention", "maintenance", "order", "ordre", "task", "tâche", "repair", "réparation");
+            boolean wantsLocations = contains(message, "location", "zone", "site", "area", "lieu", "endroit", "place", "where");
+            boolean wantsReports = contains(message, "intervention report", "rapport", "report", "compte rendu");
+            boolean wantsRequests = contains(message, "request", "demande", "ticket", "complaint", "réclamation");
+            boolean wantsParts = contains(message, "part", "stock", "inventory", "piece", "spare", "pièce", "inventaire", "quantit");
+            boolean wantsUsers = contains(message, "worker", "technician", "technicien", "team", "user", "personnel", "équipe", "staff", "employee", "employé");
+            boolean wantsHistory = contains(message, "history", "historique", "past", "previous", "last", "dernier");
+            boolean wantsDowntime = contains(message, "today", "aujourd'hui", "down", "panne", "broke", "broken",
+                    "failed", "failure", "stopped", "arrêt", "which machine", "quelle machine", "tomber en panne",
+                    "not working", "out of service", "hors service");
+
+            // For general/overview questions that match no specific keyword, fetch everything
+            boolean noneMatched = !wantsAssets && !wantsWorkOrders && !wantsLocations
+                    && !wantsReports && !wantsRequests && !wantsParts && !wantsUsers && !wantsHistory && !wantsDowntime;
+            if (noneMatched) {
+                wantsAssets = true;
+                wantsWorkOrders = true;
+                wantsParts = true;
+                wantsRequests = true;
+                wantsUsers = true;
+            }
 
             if (wantsLocations) {
                 int count = 0;
@@ -172,6 +198,42 @@ public class AiChatController {
                     block.append("\n");
                 }
                 if (block.length() > 0) ctx.append("WORK ORDERS:\n").append(block).append("\n");
+            }
+
+            if (wantsDowntime) {
+                LocalDate today = LocalDate.now();
+                Date startOfDay = Date.from(today.atStartOfDay(ZoneId.systemDefault()).toInstant());
+                Date startOfTomorrow = Date.from(today.plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant());
+
+                StringBuilder block = new StringBuilder();
+                for (com.siyana.model.WorkOrder w : workOrderService.findByCompanyAndCreatedAtBetween(companyId, startOfDay, startOfTomorrow)) {
+                    block.append("- WO#").append(w.getId())
+                         .append(" Title: ").append(w.getTitle())
+                         .append(" Status: ").append(w.getStatus())
+                         .append(" Asset: ").append(w.getAsset() != null ? w.getAsset().getName() : "No asset")
+                         .append(" Location: ").append(w.getAsset() != null && w.getAsset().getLocation() != null
+                                 ? w.getAsset().getLocation().getName() : "N/A")
+                         .append(" Priority: ").append(w.getPriority())
+                         .append(" Created: ").append(w.getCreatedAt())
+                         .append("\n");
+                }
+                ctx.append("WORK ORDERS CREATED TODAY (").append(today).append("):\n");
+                ctx.append(block.length() > 0 ? block : "- No work orders created today\n");
+                ctx.append("\n");
+
+                StringBuilder downBlock = new StringBuilder();
+                for (com.siyana.model.Asset a : assetService.findByCompany(companyId)) {
+                    if (a.getStatus() != null && a.getStatus().isReallyDown()) {
+                        downBlock.append("- Asset: ").append(a.getName())
+                                 .append(" ID: ").append(a.getId())
+                                 .append(" Status: ").append(a.getStatus())
+                                 .append(" Location: ").append(a.getLocation() != null ? a.getLocation().getName() : "N/A")
+                                 .append("\n");
+                    }
+                }
+                ctx.append("ASSETS NOT OPERATIONAL:\n");
+                ctx.append(downBlock.length() > 0 ? downBlock : "- All assets are operational\n");
+                ctx.append("\n");
             }
 
             if (wantsParts) {
