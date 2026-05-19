@@ -112,11 +112,13 @@ export function useChat() {
       }));
 
       abortRef.current = new AbortController();
+      const timeoutId = setTimeout(() => abortRef.current?.abort('timeout'), 180000);
 
       try {
         const response = await fetch(`${apiUrl}api/ai/chat`, {
           method: 'POST',
           headers: {
+            'Content-Type': 'application/json',
             ...(authHeader(false) as Record<string, string>)
           },
           body: JSON.stringify({
@@ -126,6 +128,7 @@ export function useChat() {
           }),
           signal: abortRef.current.signal
         });
+        clearTimeout(timeoutId);
 
         if (!response.ok) throw new Error('AI request failed');
 
@@ -153,7 +156,12 @@ export function useChat() {
           )
         );
       } catch (err: any) {
-        if (err?.name === 'AbortError') return;
+        clearTimeout(timeoutId);
+        if (err?.name === 'AbortError' && err?.message !== 'timeout') return;
+        const isTimeout = err?.message === 'timeout' || err?.name === 'TimeoutError';
+        const errorContent = isTimeout
+          ? 'La réponse prend trop de temps. Essayez une question plus spécifique.'
+          : 'Impossible de contacter le service AI. Vérifiez que Ollama est actif.';
         setIsTyping(false);
         setChats((prev) =>
           prev.map((c) =>
@@ -165,8 +173,7 @@ export function useChat() {
                     {
                       id: assistantMsgId,
                       role: 'assistant',
-                      content:
-                        'Sorry, I could not connect to the AI service. Please try again.',
+                      content: errorContent,
                       timestamp: new Date().toISOString()
                     }
                   ]
@@ -175,6 +182,7 @@ export function useChat() {
           )
         );
       } finally {
+        clearTimeout(timeoutId);
         setIsTyping(false);
         setIsStreaming(false);
         abortRef.current = null;

@@ -74,7 +74,9 @@ spring:
   cache:
     type: caffeine
 server:
-  port: 8080 # This is the default port anyway, but you can change it here
+  port: 8080
+  tomcat:
+    connection-timeout: 180000
 
 security:
   jwt:

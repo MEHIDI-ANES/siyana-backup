@@ -60,7 +60,7 @@ public class AiChatController {
         try {
             context = CompletableFuture
                 .supplyAsync(() -> fetchContext(message, companyId))
-                .get(30, TimeUnit.SECONDS);
+                .get(120, TimeUnit.SECONDS);
         } catch (Exception e) {
             context = "";
         }
@@ -89,7 +89,7 @@ public class AiChatController {
         messages.add(userMsg);
 
         Map<String, Object> options = new LinkedHashMap<>();
-        options.put("num_predict", 300);
+        options.put("num_predict", 500);
         options.put("temperature", 0.1);
         options.put("num_ctx", 4096);
 
@@ -102,13 +102,13 @@ public class AiChatController {
         try {
             String requestJson = objectMapper.writeValueAsString(ollamaBody);
             HttpClient client = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(90))
+                .connectTimeout(Duration.ofSeconds(180))
                 .build();
             HttpRequest httpRequest = HttpRequest.newBuilder()
                 .uri(URI.create(ollamaUrl + "/api/chat"))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(requestJson))
-                .timeout(Duration.ofSeconds(90))
+                .timeout(Duration.ofSeconds(180))
                 .build();
 
             HttpResponse<String> response = client.send(
@@ -142,8 +142,9 @@ public class AiChatController {
             // --- ALWAYS include: assets, locations, recent work orders ---
 
             // All locations
+            List<com.siyana.model.Location> allLocations = new ArrayList<>(locationService.findByCompany(companyId));
             StringBuilder locBlock = new StringBuilder();
-            for (com.siyana.model.Location l : locationService.findByCompany(companyId)) {
+            for (com.siyana.model.Location l : allLocations) {
                 locBlock.append("- ID: ").append(l.getId())
                         .append(" | Name: ").append(l.getName());
                 if (l.getAddress() != null) locBlock.append(" | Code: ").append(l.getAddress());
@@ -151,21 +152,45 @@ public class AiChatController {
             }
             if (locBlock.length() > 0) ctx.append("ALL LOCATIONS:\n").append(locBlock).append("\n");
 
-            // All assets with status and location
-            StringBuilder assetBlock = new StringBuilder();
-            for (com.siyana.model.Asset a : assetService.findByCompany(companyId)) {
-                assetBlock.append("- ID: ").append(a.getId())
-                          .append(" | Name: ").append(a.getName())
-                          .append(" | Status: ").append(a.getStatus())
-                          .append(" | Location: ").append(a.getLocation() != null ? a.getLocation().getName() : "No location")
-                          .append(" | Model: ").append(a.getModel() != null ? a.getModel() : "N/A")
-                          .append("\n");
+            // Detect if message mentions a specific location
+            com.siyana.model.Location mentionedLocation = null;
+            for (com.siyana.model.Location l : allLocations) {
+                if (l.getName() != null && message.contains(l.getName().toLowerCase())) {
+                    mentionedLocation = l;
+                    break;
+                }
             }
-            if (assetBlock.length() > 0) ctx.append("ALL ASSETS IN DATABASE:\n").append(assetBlock).append("\n");
+
+            // All assets: filter to mentioned location if one was detected, otherwise send all compactly
+            List<com.siyana.model.Asset> allAssets = new ArrayList<>(assetService.findByCompany(companyId));
+            StringBuilder assetBlock = new StringBuilder();
+            if (mentionedLocation != null) {
+                final Long locId = mentionedLocation.getId();
+                ctx.append("ASSETS IN ").append(mentionedLocation.getName()).append(":\n");
+                for (com.siyana.model.Asset a : allAssets) {
+                    if (a.getLocation() != null && a.getLocation().getId().equals(locId)) {
+                        assetBlock.append("- ").append(a.getName())
+                                  .append(" [").append(a.getId()).append("]")
+                                  .append(" Status:").append(a.getStatus())
+                                  .append(" Model:").append(a.getModel() != null ? a.getModel() : "N/A")
+                                  .append("\n");
+                    }
+                }
+            } else {
+                ctx.append("ALL ASSETS IN DATABASE:\n");
+                for (com.siyana.model.Asset a : allAssets) {
+                    assetBlock.append("- ").append(a.getName())
+                              .append(" [").append(a.getId()).append("]")
+                              .append(" Status:").append(a.getStatus())
+                              .append(" Loc:").append(a.getLocation() != null ? a.getLocation().getName() : "N/A")
+                              .append("\n");
+                }
+            }
+            ctx.append(assetBlock).append("\n");
 
             // Assets not operational (quick reference)
             StringBuilder downBlock = new StringBuilder();
-            for (com.siyana.model.Asset a : assetService.findByCompany(companyId)) {
+            for (com.siyana.model.Asset a : allAssets) {
                 if (a.getStatus() != null && a.getStatus().isReallyDown()) {
                     downBlock.append("- Asset: ").append(a.getName())
                              .append(" | Status: ").append(a.getStatus())
