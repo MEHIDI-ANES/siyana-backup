@@ -56,8 +56,8 @@ export default function ChatInput({
             value={model}
             onChange={(e) => onModelChange(e.target.value as ModelId)}
           >
+            <option value="qwen3:1.7b">qwen3:1.7b (fast)</option>
             <option value="qwen3:4b">qwen3:4b</option>
-            <option value="qwen3:1.7b">qwen3:1.7b</option>
           </select>
           <span className={styles.inputHint}>
             Press Enter to send · Shift+Enter for new line

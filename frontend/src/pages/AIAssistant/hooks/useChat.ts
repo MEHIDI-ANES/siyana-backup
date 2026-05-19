@@ -116,7 +116,10 @@ export function useChat() {
       try {
         const response = await fetch(`${apiUrl}api/ai/chat`, {
           method: 'POST',
-          headers: authHeader(false) as Record<string, string>,
+          headers: {
+            ...(authHeader(false) as Record<string, string>),
+            Accept: 'application/x-ndjson, */*'
+          },
           body: JSON.stringify({
             message: content.trim(),
             model,

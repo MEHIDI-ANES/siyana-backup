@@ -30,7 +30,8 @@ export default function AIAssistant() {
   };
 
   const handleSuggestion = (text: string) => {
-    setInputValue(text);
+    if (isStreaming) return;
+    sendMessage(text);
   };
 
   const chatTitle =

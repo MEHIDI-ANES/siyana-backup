@@ -72,7 +72,7 @@ export default function ChatMessages({ messages, isTyping, onSuggestion }: Props
 
 function LargeBotIcon() {
   return (
-    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" strokeWidth="1.5">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" strokeWidth="1.5">
       <path d="M12 8V4H8" stroke="#FF6B00" />
       <rect width="16" height="12" x="4" y="8" rx="2" stroke="#FF6B00" fill="rgba(255,107,0,0.08)" />
       <path d="M2 14h2" stroke="#FF6B00" />

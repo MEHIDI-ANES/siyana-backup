@@ -29,6 +29,7 @@ export interface MaintenanceHistoryRecord {
   parts: PartQuantityMiniDTO[];
   primaryUser?: UserMiniDTO;
   feedback?: string;
+  downtime?: number; // seconds, from intervention report
 }
 
 export interface MaintenanceHistoryFilters {

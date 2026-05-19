@@ -24,4 +24,5 @@ public class MaintenanceHistoryRecordDTO {
     private List<PartQuantityShowDTO> parts;
     private UserMiniDTO primaryUser;
     private String feedback;
+    private Long downtime; // in seconds, from intervention report
 }

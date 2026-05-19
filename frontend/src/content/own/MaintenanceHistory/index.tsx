@@ -81,6 +81,13 @@ const calcDowntime = (
   }
 };
 
+const getDowntime = (row: MaintenanceHistoryRecord): string => {
+  if (row.downtime != null && row.downtime > 0) {
+    return (row.downtime / 3600).toFixed(2);
+  }
+  return calcDowntime(row.startedAt, row.completedOn);
+};
+
 const getTypeColor = (
   type: string | undefined
 ): 'error' | 'success' | 'warning' => {
@@ -325,7 +332,7 @@ export default function MaintenanceHistory() {
       size: 90
     }),
     columnHelper.accessor(
-      (row) => calcDowntime(row.startedAt, row.completedOn),
+      (row) => getDowntime(row),
       {
         id: 'downtimeH',
         header: t('downtime_h'),

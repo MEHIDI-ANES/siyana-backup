@@ -36,6 +36,8 @@ spring:
   profiles:
     active: dev
   mvc:
+    async:
+      request-timeout: -1
     pathmatch:
       matching-strategy: ant_path_matcher
   jpa:
@@ -144,4 +146,4 @@ sendgrid:
 intercom:
   token: ${INTERCOM_TOKEN:}
 ollama:
-  url: ${OLLAMA_URL:http://host.docker.internal:11434}
+  url: ${OLLAMA_URL:http://localhost:11434}

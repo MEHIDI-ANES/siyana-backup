@@ -6,10 +6,12 @@ import com.siyana.mapper.AssetMapper;
 import com.siyana.mapper.LocationMapper;
 import com.siyana.mapper.PartMapper;
 import com.siyana.mapper.UserMapper;
+import com.siyana.model.InterventionReport;
 import com.siyana.model.OwnUser;
 import com.siyana.model.PartQuantity;
 import com.siyana.model.WorkOrder;
 import com.siyana.model.enums.Status;
+import com.siyana.repository.InterventionReportRepository;
 import com.siyana.repository.PartQuantityRepository;
 import com.siyana.repository.WorkOrderRepository;
 import com.siyana.service.UserService;
@@ -37,6 +39,7 @@ public class MaintenanceHistoryController {
 
     private final WorkOrderRepository workOrderRepository;
     private final PartQuantityRepository partQuantityRepository;
+    private final InterventionReportRepository interventionReportRepository;
     private final UserService userService;
     private final AssetMapper assetMapper;
     private final LocationMapper locationMapper;
@@ -103,6 +106,17 @@ public class MaintenanceHistoryController {
             }
         }
 
+        // Build intervention report lookup: workOrderId → most recent report
+        Map<Long, InterventionReport> reportByWorkOrder = new HashMap<>();
+        if (!resultIds.isEmpty()) {
+            for (Long woId : resultIds) {
+                List<InterventionReport> reports = interventionReportRepository.findByWorkOrder_Id(woId);
+                if (!reports.isEmpty()) {
+                    reportByWorkOrder.put(woId, reports.get(reports.size() - 1));
+                }
+            }
+        }
+
         return filtered.stream().map(wo -> {
             MaintenanceHistoryRecordDTO dto = new MaintenanceHistoryRecordDTO();
             dto.setId(wo.getId());
@@ -122,11 +136,22 @@ public class MaintenanceHistoryController {
             dto.setType(resolvedType);
             dto.setMaintenanceType(wo.getMaintenanceType() != null ? wo.getMaintenanceType().name() : null);
 
-            dto.setDescription(wo.getDescription());
-            dto.setCause(null);
-            dto.setActionsTaken(wo.getFeedback());
-            dto.setFeedback(wo.getFeedback());
-            dto.setPrimaryUser(wo.getPrimaryUser() != null ? userMapper.toMiniDto(wo.getPrimaryUser()) : null);
+            InterventionReport ir = reportByWorkOrder.get(wo.getId());
+            if (ir != null) {
+                dto.setDescription(ir.getDescriptionPanne());
+                dto.setCause(ir.getCauseIdentifiee());
+                dto.setActionsTaken(ir.getActionEffectuee());
+                dto.setFeedback(ir.getFeedback());
+                dto.setPrimaryUser(ir.getTechnician() != null ? userMapper.toMiniDto(ir.getTechnician()) : (wo.getPrimaryUser() != null ? userMapper.toMiniDto(wo.getPrimaryUser()) : null));
+                dto.setDowntime(ir.getDureeIntervention() > 0 ? ir.getDureeIntervention() : null);
+            } else {
+                dto.setDescription(wo.getDescription());
+                dto.setCause(null);
+                dto.setActionsTaken(null);
+                dto.setFeedback(null);
+                dto.setPrimaryUser(wo.getPrimaryUser() != null ? userMapper.toMiniDto(wo.getPrimaryUser()) : null);
+                dto.setDowntime(null);
+            }
 
             List<PartQuantity> pqs = partsByWorkOrder.getOrDefault(wo.getId(), Collections.emptyList());
             List<PartQuantityShowDTO> partDtos = pqs.stream().map(pq -> {
