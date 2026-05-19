@@ -146,4 +146,4 @@ sendgrid:
 intercom:
   token: ${INTERCOM_TOKEN:}
 ollama:
-  url: ${OLLAMA_URL:http://localhost:11434}
+  url: ${OLLAMA_URL:http://172.17.0.1:11434}
