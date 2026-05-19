@@ -117,8 +117,7 @@ export function useChat() {
         const response = await fetch(`${apiUrl}api/ai/chat`, {
           method: 'POST',
           headers: {
-            ...(authHeader(false) as Record<string, string>),
-            Accept: 'application/x-ndjson, */*'
+            ...(authHeader(false) as Record<string, string>)
           },
           body: JSON.stringify({
             message: content.trim(),
@@ -129,55 +128,30 @@ export function useChat() {
         });
 
         if (!response.ok) throw new Error('AI request failed');
-        if (!response.body) throw new Error('No response body');
+
+        const data = await response.json();
+        const responseContent: string =
+          data?.content ?? data?.message?.content ?? 'No response received.';
 
         setIsTyping(false);
         setChats((prev) =>
           prev.map((c) =>
-            c.id === chatId
-              ? { ...c, messages: [...c.messages, assistantMsg] }
-              : c
+            c.id !== chatId
+              ? c
+              : {
+                  ...c,
+                  messages: [
+                    ...c.messages,
+                    {
+                      id: assistantMsgId,
+                      role: 'assistant' as const,
+                      content: responseContent,
+                      timestamp: new Date().toISOString()
+                    }
+                  ]
+                }
           )
         );
-
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = '';
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split('\n');
-          buffer = lines.pop() ?? '';
-
-          for (const line of lines) {
-            const trimmed = line.trim();
-            if (!trimmed) continue;
-            try {
-              const json = JSON.parse(trimmed);
-              const token =
-                json?.message?.content ?? json?.response ?? '';
-              if (token) {
-                setChats((prev) =>
-                  prev.map((c) =>
-                    c.id === chatId
-                      ? {
-                          ...c,
-                          messages: c.messages.map((m) =>
-                            m.id === assistantMsgId
-                              ? { ...m, content: m.content + token }
-                              : m
-                          )
-                        }
-                      : c
-                  )
-                );
-              }
-            } catch {}
-          }
-        }
       } catch (err: any) {
         if (err?.name === 'AbortError') return;
         setIsTyping(false);

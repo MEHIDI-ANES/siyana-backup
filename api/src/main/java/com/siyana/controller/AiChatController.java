@@ -1,5 +1,6 @@
 package com.siyana.controller;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.siyana.model.OwnUser;
 import com.siyana.security.CurrentUser;
@@ -9,9 +10,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
-import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -46,7 +45,7 @@ public class AiChatController {
         "Never create/modify/delete data unless user explicitly asks.";
 
     @PostMapping("/chat")
-    public ResponseEntity<StreamingResponseBody> chat(
+    public ResponseEntity<String> chat(
             @RequestBody AiChatRequest request,
             @CurrentUser OwnUser currentUser) {
 
@@ -54,9 +53,9 @@ public class AiChatController {
         String message = request.getMessage() != null ? request.getMessage().toLowerCase() : "";
         String context = fetchContext(message, companyId);
 
-        String userContent = context.isEmpty()
-            ? request.getMessage() + " /no_think"
-            : "Database context:\n" + context + "\n\nQuestion: " + request.getMessage() + " /no_think";
+        String userContent = (context.isEmpty()
+            ? request.getMessage()
+            : "Database context:\n" + context + "\n\nQuestion: " + request.getMessage()) + " /no_think";
 
         List<Map<String, String>> messages = new ArrayList<>();
         Map<String, String> systemMsg = new LinkedHashMap<>();
@@ -85,44 +84,44 @@ public class AiChatController {
         Map<String, Object> ollamaBody = new LinkedHashMap<>();
         ollamaBody.put("model", request.getModel() != null ? request.getModel() : "qwen3:1.7b");
         ollamaBody.put("messages", messages);
-        ollamaBody.put("stream", true);
+        ollamaBody.put("stream", false);
         ollamaBody.put("options", options);
 
-        StreamingResponseBody stream = outputStream -> {
+        try {
+            String requestJson = objectMapper.writeValueAsString(ollamaBody);
+            HttpClient client = HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(60))
+                .build();
+            HttpRequest httpRequest = HttpRequest.newBuilder()
+                .uri(URI.create(ollamaUrl + "/api/chat"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(requestJson))
+                .timeout(Duration.ofSeconds(60))
+                .build();
+
+            HttpResponse<String> response = client.send(
+                httpRequest, HttpResponse.BodyHandlers.ofString());
+
+            JsonNode root = objectMapper.readTree(response.body());
+            String content = root.path("message").path("content").asText("");
+
+            Map<String, String> result = new LinkedHashMap<>();
+            result.put("content", content);
+            return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(objectMapper.writeValueAsString(result));
+
+        } catch (Exception e) {
             try {
-                String requestJson = objectMapper.writeValueAsString(ollamaBody);
-                HttpClient client = HttpClient.newBuilder()
-                    .connectTimeout(Duration.ofMillis(120000))
-                    .build();
-                HttpRequest httpRequest = HttpRequest.newBuilder()
-                    .uri(URI.create(ollamaUrl + "/api/chat"))
-                    .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(requestJson))
-                    .timeout(Duration.ofMillis(120000))
-                    .build();
-
-                HttpResponse<InputStream> response = client.send(
-                    httpRequest, HttpResponse.BodyHandlers.ofInputStream());
-
-                try (InputStream is = response.body()) {
-                    byte[] buffer = new byte[4096];
-                    int bytesRead;
-                    while ((bytesRead = is.read(buffer)) != -1) {
-                        outputStream.write(buffer, 0, bytesRead);
-                        outputStream.flush();
-                    }
-                }
-            } catch (Exception e) {
-                try {
-                    String error = "{\"error\":\"" + e.getMessage().replace("\"", "'") + "\"}";
-                    outputStream.write(error.getBytes());
-                } catch (Exception ignored) {}
+                Map<String, String> err = new LinkedHashMap<>();
+                err.put("error", e.getMessage() != null ? e.getMessage() : "Unknown error");
+                return ResponseEntity.internalServerError()
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(objectMapper.writeValueAsString(err));
+            } catch (Exception ignored) {
+                return ResponseEntity.internalServerError().body("{\"error\":\"Internal error\"}");
             }
-        };
-
-        return ResponseEntity.ok()
-            .contentType(MediaType.valueOf("application/x-ndjson"))
-            .body(stream);
+        }
     }
 
     private String fetchContext(String message, Long companyId) {
