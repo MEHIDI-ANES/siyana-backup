@@ -158,10 +158,6 @@ public class WorkOrderService {
         return workOrderRepository.findByCompany_Id(id);
     }
 
-    public Collection<WorkOrder> findByCompanyAndCreatedAtBetween(Long id, Date start, Date end) {
-        return workOrderRepository.findByCompany_IdAndCreatedAtBetween(id, start, end);
-    }
-
     public List<WorkOrder> findByCompanyForExport(Long companyId) {
         return workOrderRepository.findByCompanyForExport(companyId);
     }

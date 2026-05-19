@@ -89,9 +89,9 @@ public class AiChatController {
         messages.add(userMsg);
 
         Map<String, Object> options = new LinkedHashMap<>();
-        options.put("num_predict", 150);
+        options.put("num_predict", 200);
         options.put("temperature", 0.1);
-        options.put("num_ctx", 2048);
+        options.put("num_ctx", 4096);
 
         Map<String, Object> ollamaBody = new LinkedHashMap<>();
         ollamaBody.put("model", request.getModel() != null ? request.getModel() : "qwen3:1.7b");
@@ -150,6 +150,9 @@ public class AiChatController {
             boolean wantsDowntime = contains(message, "today", "aujourd'hui", "down", "panne", "broke", "broken",
                     "failed", "failure", "stopped", "arrêt", "which machine", "quelle machine", "tomber en panne",
                     "not working", "out of service", "hors service");
+
+            // Downtime queries need focused context — suppress generic asset list so it doesn't bury the key data
+            if (wantsDowntime) wantsAssets = false;
 
             // For general/overview questions that match no specific keyword, fetch everything
             boolean noneMatched = !wantsAssets && !wantsWorkOrders && !wantsLocations
