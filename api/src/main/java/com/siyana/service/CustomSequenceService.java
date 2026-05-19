@@ -82,4 +82,28 @@ public class CustomSequenceService {
         return nextSequence;
     }
 
+    @Transactional
+    public Long getNextBsmSequence(Company company) {
+        CustomSequence customSequence = getOrCreateCustomSequence(company);
+        Long nextSequence = customSequence.getAndIncrementBsmSequence();
+        customSequenceRepository.save(customSequence);
+        return nextSequence;
+    }
+
+    @Transactional
+    public Long getNextBemSequence(Company company) {
+        CustomSequence customSequence = getOrCreateCustomSequence(company);
+        Long nextSequence = customSequence.getAndIncrementBemSequence();
+        customSequenceRepository.save(customSequence);
+        return nextSequence;
+    }
+
+    @Transactional
+    public Long getNextBonCommandeSequence(Company company) {
+        CustomSequence customSequence = getOrCreateCustomSequence(company);
+        Long nextSequence = customSequence.getAndIncrementBonCommandeSequence();
+        customSequenceRepository.save(customSequence);
+        return nextSequence;
+    }
+
 }

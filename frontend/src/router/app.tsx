@@ -88,6 +88,9 @@ const SwitchAccount = Loader(
   lazy(() => import('../content/own/SwitchAccount'))
 );
 const AIChat = Loader(lazy(() => import('../pages/AIAssistant')));
+const BSMPage = Loader(lazy(() => import('../content/own/BSM')));
+const BEMPage = Loader(lazy(() => import('../content/own/BEM')));
+const BonCommandePage = Loader(lazy(() => import('../content/own/BonCommande')));
 const appRoutes = [
   {
     path: 'settings',
@@ -161,6 +164,18 @@ const appRoutes = [
       { path: '', element: <InterventionReports /> },
       { path: ':interventionReportId', element: <InterventionReports /> }
     ]
+  },
+  {
+    path: 'bsm',
+    element: <BSMPage />
+  },
+  {
+    path: 'bem',
+    element: <BEMPage />
+  },
+  {
+    path: 'bon-commande',
+    element: <BonCommandePage />
   },
   {
     path: 'requests',

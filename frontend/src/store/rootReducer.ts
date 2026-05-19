@@ -40,6 +40,9 @@ import { reducer as licenseReducer } from 'src/slices/license';
 import { reducer as requestPortalReducer } from 'src/slices/requestPortal';
 import { reducer as maintenanceHistoryReducer } from 'src/slices/maintenanceHistory';
 import { reducer as interventionReportReducer } from 'src/slices/interventionReport';
+import { reducer as bsmReducer } from 'src/slices/bsm';
+import { reducer as bemReducer } from 'src/slices/bem';
+import { reducer as bonCommandeReducer } from 'src/slices/bonCommande';
 
 const rootReducer = combineReducers({
   calendar: calendarReducer,
@@ -82,7 +85,10 @@ const rootReducer = combineReducers({
   license: licenseReducer,
   requestPortals: requestPortalReducer,
   maintenanceHistory: maintenanceHistoryReducer,
-  interventionReports: interventionReportReducer
+  interventionReports: interventionReportReducer,
+  bsms: bsmReducer,
+  bems: bemReducer,
+  bonCommandes: bonCommandeReducer
 });
 
 export default rootReducer;

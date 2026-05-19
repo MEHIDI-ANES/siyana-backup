@@ -204,4 +204,6 @@
              relativeToChangelogFile="true"/>
     <include file="changelog/2026_05_18_add_intervention_report.xml"
              relativeToChangelogFile="true"/>
+    <include file="changelog/2026_05_19_add_warehouse_management.xml"
+             relativeToChangelogFile="true"/>
 </databaseChangeLog>

@@ -33,6 +33,14 @@ function patch<T>(url, data, options?: Options) {
   });
 }
 
+function put<T>(url, data?, options?: Options) {
+  return api<T>(apiUrl + url, {
+    ...options,
+    method: 'PUT',
+    body: data !== undefined ? JSON.stringify(data) : undefined
+  });
+}
+
 function deletes<T>(url, options?: Options) {
   return api<T>(apiUrl + url, { ...options, method: 'DELETE' });
 }
@@ -67,4 +75,4 @@ export const getErrorMessage = (
   }
 };
 
-export default { get, patch, post, deletes };
+export default { get, patch, post, put, deletes };

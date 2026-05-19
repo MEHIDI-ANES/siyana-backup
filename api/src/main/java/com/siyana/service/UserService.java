@@ -338,6 +338,10 @@ public class UserService {
         return userRepository.findByCompany_Id(id);
     }
 
+    public List<OwnUser> findByRoleCodeAndCompany(com.siyana.model.enums.RoleCode roleCode, Long companyId) {
+        return userRepository.findByRoleCodeAndCompany_Id(roleCode, companyId);
+    }
+
     public Collection<OwnUser> findWorkersByCompany(Long id) {
         return userRepository.findWorkersByCompany(id, Arrays.asList(RoleCode.REQUESTER, RoleCode.VIEW_ONLY));
     }

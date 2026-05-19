@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="2026_05_19_create_hibernate_sequences" author="siyana">
+        <createSequence sequenceName="bsm_seq" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="bem_seq" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="bon_commande_seq" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="bsm_part_seq" startValue="1" incrementBy="50"/>
+    </changeSet>
+
+    <changeSet id="2026_05_19_add_bsm_bem_boncommande_sequences" author="siyana">
+        <addColumn tableName="custom_sequence">
+            <column name="bsm_sequence" type="BIGINT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+            <column name="bem_sequence" type="BIGINT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+            <column name="bon_commande_sequence" type="BIGINT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2026_05_19_create_bsm_table" author="siyana">
+        <createTable tableName="bsm">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="custom_id" type="VARCHAR(255)"/>
+            <column name="date" type="TIMESTAMP"/>
+            <column name="status" type="VARCHAR(50)" defaultValue="PENDING">
+                <constraints nullable="false"/>
+            </column>
+            <column name="work_order_id" type="BIGINT">
+                <constraints foreignKeyName="fk_bsm_work_order" references="work_order(id)" deleteCascade="true"/>
+            </column>
+            <column name="technician_id" type="BIGINT">
+                <constraints foreignKeyName="fk_bsm_technician" references="own_user(id)"/>
+            </column>
+            <column name="company_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_bsm_company" references="company(id)"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="BIGINT"/>
+            <column name="updated_by" type="BIGINT"/>
+        </createTable>
+
+        <createIndex tableName="bsm" indexName="idx_bsm_company_id">
+            <column name="company_id"/>
+        </createIndex>
+        <createIndex tableName="bsm" indexName="idx_bsm_work_order_id">
+            <column name="work_order_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="2026_05_19_create_bsm_part_table" author="siyana">
+        <createTable tableName="bsm_part">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="bsm_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_bsmpart_bsm" references="bsm(id)" deleteCascade="true"/>
+            </column>
+            <column name="part_id" type="BIGINT">
+                <constraints foreignKeyName="fk_bsmpart_part" references="part(id)"/>
+            </column>
+            <column name="quantity_needed" type="DOUBLE PRECISION" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createIndex tableName="bsm_part" indexName="idx_bsmpart_bsm_id">
+            <column name="bsm_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="2026_05_19_create_bem_table" author="siyana">
+        <createTable tableName="bem">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="custom_id" type="VARCHAR(255)"/>
+            <column name="date" type="TIMESTAMP"/>
+            <column name="part_id" type="BIGINT">
+                <constraints foreignKeyName="fk_bem_part" references="part(id)"/>
+            </column>
+            <column name="quantity_received" type="DOUBLE PRECISION" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="supplier" type="VARCHAR(255)"/>
+            <column name="company_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_bem_company" references="company(id)"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="BIGINT"/>
+            <column name="updated_by" type="BIGINT"/>
+        </createTable>
+
+        <createIndex tableName="bem" indexName="idx_bem_company_id">
+            <column name="company_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="2026_05_19_create_bon_commande_table" author="siyana">
+        <createTable tableName="bon_commande">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="custom_id" type="VARCHAR(255)"/>
+            <column name="date" type="TIMESTAMP"/>
+            <column name="part_id" type="BIGINT">
+                <constraints foreignKeyName="fk_bc_part" references="part(id)"/>
+            </column>
+            <column name="quantity_requested" type="DOUBLE PRECISION" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reason" type="VARCHAR(1000)"/>
+            <column name="status" type="VARCHAR(50)" defaultValue="PENDING">
+                <constraints nullable="false"/>
+            </column>
+            <column name="approved_by_id" type="BIGINT">
+                <constraints foreignKeyName="fk_bc_approved_by" references="own_user(id)"/>
+            </column>
+            <column name="company_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_bc_company" references="company(id)"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="created_by" type="BIGINT"/>
+            <column name="updated_by" type="BIGINT"/>
+        </createTable>
+
+        <createIndex tableName="bon_commande" indexName="idx_bc_company_id">
+            <column name="company_id"/>
+        </createIndex>
+        <createIndex tableName="bon_commande" indexName="idx_bc_status">
+            <column name="status"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

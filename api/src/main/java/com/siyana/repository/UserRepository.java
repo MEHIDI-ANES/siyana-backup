@@ -36,6 +36,9 @@ public interface UserRepository extends JpaRepository<OwnUser, Long>, JpaSpecifi
     @Query("select u from OwnUser u where u.company.id=:id and u.role.code not in :roleCodes")
     Collection<OwnUser> findWorkersByCompany(@Param("id") Long id, @Param("roleCodes") List<RoleCode> roleCodes);
 
+    @Query("select u from OwnUser u where u.company.id=:companyId and u.role.code=:roleCode and u.enabled=true")
+    List<OwnUser> findByRoleCodeAndCompany_Id(@Param("roleCode") RoleCode roleCode, @Param("companyId") Long companyId);
+
     @Query("select u from OwnUser u where u.createdViaSso=true and lower(u.email) like concat('%@',lower" +
             "(:emailDomain))")
     List<OwnUser> findBySSOCompany(@Param("emailDomain") String emailDomain);

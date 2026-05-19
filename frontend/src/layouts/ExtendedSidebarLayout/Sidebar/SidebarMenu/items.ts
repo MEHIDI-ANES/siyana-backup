@@ -24,6 +24,10 @@ import MoveToInboxTwoToneIcon from '@mui/icons-material/MoveToInboxTwoTone';
 import AssignmentTwoToneIcon from '@mui/icons-material/AssignmentTwoTone';
 import PendingActionsTwoToneIcon from '@mui/icons-material/PendingActionsTwoTone';
 import HistoryTwoToneIcon from '@mui/icons-material/HistoryTwoTone';
+import WarehouseTwoToneIcon from '@mui/icons-material/WarehouseTwoTone';
+import OutputTwoToneIcon from '@mui/icons-material/OutputTwoTone';
+import InputTwoToneIcon from '@mui/icons-material/InputTwoTone';
+import ShoppingCartTwoToneIcon from '@mui/icons-material/ShoppingCartTwoTone';
 import { PermissionEntity, RoleCode } from '../../../../models/owns/role';
 import { PlanFeature } from '../../../../models/owns/subscriptionPlan';
 import { IS_LOCALHOST } from '../../../../config';
@@ -237,6 +241,30 @@ const ownMenuItems: MenuItems[] = [
         name: 'settings',
         link: '/app/settings',
         icon: SettingsTwoToneIcon,
+        permission: PermissionEntity.SETTINGS
+      },
+      {
+        name: 'bsm',
+        link: '/app/bsm',
+        icon: OutputTwoToneIcon,
+        roleCode: 'WAREHOUSE_MANAGER'
+      },
+      {
+        name: 'bem',
+        link: '/app/bem',
+        icon: InputTwoToneIcon,
+        roleCode: 'WAREHOUSE_MANAGER'
+      },
+      {
+        name: 'bon_commande',
+        link: '/app/bon-commande',
+        icon: ShoppingCartTwoToneIcon,
+        roleCode: 'WAREHOUSE_MANAGER'
+      },
+      {
+        name: 'bon_commande',
+        link: '/app/bon-commande',
+        icon: ShoppingCartTwoToneIcon,
         permission: PermissionEntity.SETTINGS
       }
     ]

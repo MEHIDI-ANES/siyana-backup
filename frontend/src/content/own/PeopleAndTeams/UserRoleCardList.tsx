@@ -46,17 +46,13 @@ function UserRoleCardList({ onChange }: Props) {
       name: 'ADMIN_name',
       description: 'ADMIN_description'
     },
-    LIMITED_ADMIN: {
-      name: 'LIMITED_ADMIN_name',
-      description: 'LIMITED_ADMIN_description'
-    },
     TECHNICIAN: {
       name: 'TECHNICIAN_name',
       description: 'TECHNICIAN_description'
     },
-    LIMITED_TECHNICIAN: {
-      name: 'LIMITED_TECHNICIAN_name',
-      description: 'LIMITED_TECHNICIAN_description'
+    WAREHOUSE_MANAGER: {
+      name: 'WAREHOUSE_MANAGER_name',
+      description: 'WAREHOUSE_MANAGER_description'
     },
     VIEW_ONLY: {
       name: 'VIEW_ONLY_name',
