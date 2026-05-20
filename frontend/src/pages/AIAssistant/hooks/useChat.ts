@@ -4,11 +4,32 @@ import { authHeader } from 'src/utils/api';
 import { apiUrl } from 'src/config';
 import { useLocalStorage } from './useLocalStorage';
 
+export interface PendingPart {
+  partName: string;
+  partCode?: string;
+  quantity: number;
+}
+
+export interface PendingWorkOrder {
+  assetName?: string;
+  assetIdCode?: string;
+  title?: string;
+  description?: string;
+  priority?: string;
+  maintenanceType?: string;
+  assignedTo?: string;
+  resolvedAssignedName?: string;
+  partsNeeded?: PendingPart[];
+}
+
 export interface Message {
   id: string;
   role: 'user' | 'assistant';
   content: string;
   timestamp: string;
+  pendingWorkOrder?: PendingWorkOrder;
+  requiresConfirmation?: boolean;
+  workOrderCreated?: string;
 }
 
 export interface Chat {
@@ -94,12 +115,6 @@ export function useChat() {
       );
 
       const assistantMsgId = uuidv4();
-      const assistantMsg: Message = {
-        id: assistantMsgId,
-        role: 'assistant',
-        content: '',
-        timestamp: new Date().toISOString()
-      };
 
       setIsTyping(true);
       setIsStreaming(true);
@@ -136,23 +151,22 @@ export function useChat() {
         const responseContent: string =
           data?.content ?? data?.message?.content ?? 'No response received.';
 
+        const assistantMsg: Message = {
+          id: assistantMsgId,
+          role: 'assistant',
+          content: responseContent,
+          timestamp: new Date().toISOString(),
+          pendingWorkOrder: data?.pendingWorkOrder ?? undefined,
+          requiresConfirmation: data?.requiresConfirmation ?? undefined,
+          workOrderCreated: data?.workOrderCreated ?? undefined
+        };
+
         setIsTyping(false);
         setChats((prev) =>
           prev.map((c) =>
             c.id !== chatId
               ? c
-              : {
-                  ...c,
-                  messages: [
-                    ...c.messages,
-                    {
-                      id: assistantMsgId,
-                      role: 'assistant' as const,
-                      content: responseContent,
-                      timestamp: new Date().toISOString()
-                    }
-                  ]
-                }
+              : { ...c, messages: [...c.messages, assistantMsg] }
           )
         );
       } catch (err: any) {
