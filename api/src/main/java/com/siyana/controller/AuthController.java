@@ -64,6 +64,20 @@ public class AuthController {
     }
 
     @PostMapping(
+            path = "/login",
+            produces = {MediaType.APPLICATION_JSON_VALUE}
+    )
+    public ResponseEntity<Map<String, Object>> loginWithUser(
+            @RequestBody Map<String, String> body) {
+        String email = body.getOrDefault("email", "").toLowerCase();
+        String password = body.getOrDefault("password", "");
+        String token = userService.signin(email, password, "CLIENT");
+        OwnUser user = userRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> new CustomException("User not found", HttpStatus.NOT_FOUND));
+        return ResponseEntity.ok(Map.of("token", token, "user", userMapper.toResponseDto(user)));
+    }
+
+    @PostMapping(
             path = "/signup",
             produces = {
                     MediaType.APPLICATION_JSON_VALUE

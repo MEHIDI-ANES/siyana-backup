@@ -28,6 +28,7 @@ import WarehouseTwoToneIcon from '@mui/icons-material/WarehouseTwoTone';
 import OutputTwoToneIcon from '@mui/icons-material/OutputTwoTone';
 import InputTwoToneIcon from '@mui/icons-material/InputTwoTone';
 import ShoppingCartTwoToneIcon from '@mui/icons-material/ShoppingCartTwoTone';
+import RouterTwoToneIcon from '@mui/icons-material/RouterTwoTone';
 import { PermissionEntity, RoleCode } from '../../../../models/owns/role';
 import { PlanFeature } from '../../../../models/owns/subscriptionPlan';
 import { IS_LOCALHOST } from '../../../../config';
@@ -236,6 +237,11 @@ const ownMenuItems: MenuItems[] = [
         name: 'AI Assistant',
         link: '/app/ai-chat',
         icon: SmartToyTwoToneIcon
+      },
+      {
+        name: 'Live System',
+        link: '/app/live-system',
+        icon: RouterTwoToneIcon
       },
       {
         name: 'settings',

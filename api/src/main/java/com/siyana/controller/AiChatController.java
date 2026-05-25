@@ -11,6 +11,7 @@ import com.siyana.model.enums.MaintenanceType;
 import com.siyana.model.enums.Priority;
 import com.siyana.model.enums.Status;
 import com.siyana.security.CurrentUser;
+import com.siyana.model.IotDevice;
 import com.siyana.service.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -46,6 +47,7 @@ public class AiChatController {
     private final RequestService requestService;
     private final InterventionReportService interventionReportService;
     private final UserService userService;
+    private final IotService iotService;
 
     @Value("${ollama.url:http://host.docker.internal:11434}")
     private String ollamaUrl;
@@ -90,6 +92,57 @@ public class AiChatController {
                 pendingWOCache.remove(userId);
                 Map<String, Object> result = new LinkedHashMap<>();
                 result.put("content", "Work order cancelled.");
+                return ok(result);
+            }
+
+            // --- IoT command intent (stop/start motor) ---
+            if (isIotCommandIntent(msgLower)) {
+                List<IotDevice> allDevices = iotService.getDevicesByCompany(companyId);
+                if (allDevices.isEmpty()) {
+                    Map<String, Object> result = new LinkedHashMap<>();
+                    result.put("content", "No IoT devices found for your company. Register a device first via the Live System page.");
+                    return ok(result);
+                }
+
+                boolean isStopping = contains(msgLower,
+                    "stop", "arrêter", "arreter", "couper", "éteindre", "eteindre", "halt", "désactiver");
+                String command = isStopping ? "STOP" : "START";
+                String emoji = isStopping ? "🔴" : "🟢";
+                String action = isStopping ? "Stopping" : "Starting";
+
+                // Match devices mentioned in the message, fall back to all
+                List<IotDevice> targets = new ArrayList<>();
+                for (IotDevice d : allDevices) {
+                    String dName = (d.getMachineName() != null ? d.getMachineName() : d.getName()).toLowerCase();
+                    if (msgLower.contains(dName) || msgLower.contains(d.getDeviceId().toLowerCase())) {
+                        targets.add(d);
+                    }
+                }
+                if (targets.isEmpty()) targets = allDevices;
+
+                StringBuilder sb = new StringBuilder();
+                sb.append(emoji).append(" ").append(action).append(" motor");
+                if (targets.size() == 1) {
+                    String name = targets.get(0).getMachineName() != null
+                        ? targets.get(0).getMachineName() : targets.get(0).getName();
+                    sb.append(" for **").append(name).append("**");
+                }
+                sb.append("...\n\n");
+
+                for (IotDevice d : targets) {
+                    String name = d.getMachineName() != null ? d.getMachineName() : d.getName();
+                    try {
+                        iotService.sendCommand(d.getId(), command, companyId);
+                        sb.append("✅ ").append(command).append(" command sent to **").append(name).append("**\n");
+                    } catch (Exception e) {
+                        sb.append("❌ Failed to send command to **").append(name).append("**\n");
+                    }
+                }
+                sb.append("\nCheck the **Live System** page to confirm the status change.");
+
+                Map<String, Object> result = new LinkedHashMap<>();
+                result.put("content", sb.toString());
+                result.put("iotAction", command);
                 return ok(result);
             }
 
@@ -237,6 +290,16 @@ public class AiChatController {
 
     private boolean isNo(String msg) {
         return msg.equals("no") || msg.equals("non") || msg.equals("cancel") || msg.equals("annuler");
+    }
+
+    private boolean isIotCommandIntent(String msgLower) {
+        boolean hasStop = contains(msgLower,
+            "stop", "arrêter", "arreter", "couper", "éteindre", "eteindre", "halt", "désactiver", "desactiver");
+        boolean hasStart = contains(msgLower,
+            "start", "démarrer", "demarrer", "lancer", "allumer", "enable", "activer");
+        boolean hasMachine = contains(msgLower,
+            "motor", "moteur", "machine", "corazza", "esp32", "device");
+        return (hasStop || hasStart) && hasMachine;
     }
 
     private boolean isCreateWorkOrderIntent(String msgLower) {
@@ -575,6 +638,33 @@ public class AiChatController {
             ctx.append("WORK ORDERS CREATED TODAY (").append(today).append("):\n");
             ctx.append(todayBlock.length() > 0 ? todayBlock : "- No work orders created today\n");
             ctx.append("\n");
+
+            boolean wantsIot = contains(message,
+                "temperature", "°c", "rpm", "iot", "live system", "live machine",
+                "motor", "moteur", "corazza", "esp32", "capteur", "sensor",
+                "machine status", "device status", "running", "stopped");
+            if (wantsIot) {
+                List<IotDevice> iotDevices = iotService.getDevicesByCompany(companyId);
+                ctx.append("IOT LIVE MACHINE STATUS:\n");
+                if (iotDevices.isEmpty()) {
+                    ctx.append("- No IoT devices registered.\n");
+                } else {
+                    for (IotDevice d : iotDevices) {
+                        String name = d.getMachineName() != null ? d.getMachineName() : d.getName();
+                        ctx.append("- Machine: ").append(name)
+                           .append(" | Device ID: ").append(d.getDeviceId())
+                           .append(" | Status: ").append(d.getStatus())
+                           .append(" | Temperature: ").append(
+                               d.getLastTemperature() != null ? String.format("%.1f°C", d.getLastTemperature()) : "N/A")
+                           .append(" | RPM: ").append(
+                               d.getLastRpm() != null ? String.format("%.0f", d.getLastRpm()) : "N/A")
+                           .append(" | Last Update: ").append(
+                               d.getLastUpdate() != null ? d.getLastUpdate().toString() : "Never")
+                           .append("\n");
+                    }
+                }
+                ctx.append("\n");
+            }
 
             boolean wantsParts = contains(message, "part", "stock", "inventory", "piece", "spare", "pièce", "inventaire", "quantit");
             boolean wantsRequests = contains(message, "request", "demande", "ticket", "complaint", "réclamation");

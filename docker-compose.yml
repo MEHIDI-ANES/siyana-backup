@@ -22,6 +22,11 @@ services:
       context: ./api
       dockerfile: Dockerfile
     container_name: siyana-cmms-backend
+    command: >
+      java
+      --add-opens=java.base/java.util=ALL-UNNAMED
+      --add-opens=java.base/java.lang=ALL-UNNAMED
+      -jar /app/my-spring-boot-app.jar
     depends_on:
       postgres:
         condition: service_healthy

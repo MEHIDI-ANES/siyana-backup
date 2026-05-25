@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="2026_05_25_create_iot_sequences" author="siyana">
+        <createSequence sequenceName="iot_device_seq" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="iot_command_seq" startValue="1" incrementBy="50"/>
+    </changeSet>
+
+    <changeSet id="2026_05_25_create_iot_device_table" author="siyana">
+        <createTable tableName="iot_device">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="device_id" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="machine_name" type="VARCHAR(255)"/>
+            <column name="company_id" type="BIGINT">
+                <constraints foreignKeyName="fk_iot_device_company" references="company(id)" deleteCascade="true"/>
+            </column>
+            <column name="last_temperature" type="DOUBLE PRECISION"/>
+            <column name="last_rpm" type="DOUBLE PRECISION"/>
+            <column name="status" type="VARCHAR(50)" defaultValue="OFFLINE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_update" type="TIMESTAMP"/>
+            <column name="alarm_start_time" type="TIMESTAMP"/>
+            <column name="last_alarm_work_order_time" type="TIMESTAMP"/>
+            <column name="created_at" type="TIMESTAMP"/>
+        </createTable>
+
+        <createIndex tableName="iot_device" indexName="idx_iot_device_device_id">
+            <column name="device_id"/>
+        </createIndex>
+        <createIndex tableName="iot_device" indexName="idx_iot_device_company_id">
+            <column name="company_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="2026_05_25_create_iot_command_table" author="siyana">
+        <createTable tableName="iot_command">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="device_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="command" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="processed" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP"/>
+        </createTable>
+
+        <createIndex tableName="iot_command" indexName="idx_iot_command_device_id">
+            <column name="device_id"/>
+        </createIndex>
+        <createIndex tableName="iot_command" indexName="idx_iot_command_processed">
+            <column name="processed"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

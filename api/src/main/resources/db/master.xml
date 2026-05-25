@@ -206,4 +206,6 @@
              relativeToChangelogFile="true"/>
     <include file="changelog/2026_05_19_add_warehouse_management.xml"
              relativeToChangelogFile="true"/>
+    <include file="changelog/2026_05_25_create_iot_tables.xml"
+             relativeToChangelogFile="true"/>
 </databaseChangeLog>

@@ -88,6 +88,7 @@ const SwitchAccount = Loader(
   lazy(() => import('../content/own/SwitchAccount'))
 );
 const AIChat = Loader(lazy(() => import('../pages/AIAssistant')));
+const LiveSystem = Loader(lazy(() => import('../content/own/LiveSystem')));
 const BSMPage = Loader(lazy(() => import('../content/own/BSM')));
 const BEMPage = Loader(lazy(() => import('../content/own/BEM')));
 const BonCommandePage = Loader(lazy(() => import('../content/own/BonCommande')));
@@ -327,7 +328,8 @@ const appRoutes = [
   { path: 'upgrade', element: <Upgrade /> },
   { path: 'downgrade', element: <Downgrade /> },
   { path: 'switch-account', element: <SwitchAccount /> },
-  { path: 'ai-chat', element: <AIChat /> }
+  { path: 'ai-chat', element: <AIChat /> },
+  { path: 'live-system', element: <LiveSystem /> }
 ];
 
 export default appRoutes;

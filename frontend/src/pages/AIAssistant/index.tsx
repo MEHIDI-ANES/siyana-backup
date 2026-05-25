@@ -59,6 +59,7 @@ export default function AIAssistant() {
             messages={activeChat?.messages ?? []}
             isTyping={isTyping}
             onSuggestion={handleSuggestion}
+            onSendMessage={handleSend}
           />
         </div>
         <ChatInput

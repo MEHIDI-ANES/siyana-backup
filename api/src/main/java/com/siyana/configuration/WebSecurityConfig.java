@@ -52,6 +52,7 @@ public class WebSecurityConfig {
                         // Allow async dispatches (e.g. StreamingResponseBody) — already authorized on original REQUEST
                         .dispatcherTypeMatchers(DispatcherType.ASYNC).permitAll()
                         .requestMatchers("/auth/signin").permitAll()
+                        .requestMatchers("/auth/login").permitAll()
                         .requestMatchers("/auth/signup").permitAll()
                         .requestMatchers("/auth/sso/**").permitAll()
                         .requestMatchers("/auth/sendMail").permitAll()
@@ -68,6 +69,8 @@ public class WebSecurityConfig {
                         .requestMatchers("/auth/activate-account**").permitAll()
                         .requestMatchers("/demo/generate-account").permitAll()
                         .requestMatchers("/webhooks/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/iot/data").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/iot/command/**").permitAll()
                         .requestMatchers("/paddle/create-checkout-session").permitAll()
                         .requestMatchers("/auth/reset-pwd-confirm**").permitAll()
                         //request-portal

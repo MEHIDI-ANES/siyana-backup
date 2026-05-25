@@ -9,16 +9,17 @@ interface Props {
   messages: Message[];
   isTyping: boolean;
   onSuggestion: (text: string) => void;
+  onSendMessage: (text: string) => void;
 }
 
 const SUGGESTIONS = [
   { text: 'What assets are in Zone 3?', icon: <MachineIcon /> },
   { text: 'Show me open work orders', icon: <WrenchIcon /> },
-  { text: 'Which machines failed this month?', icon: <AlertIcon /> },
-  { text: 'What parts are low in stock?', icon: <BoxIcon /> }
+  { text: "What's the machine temperature?", icon: <ThermometerIcon /> },
+  { text: 'Stop the motor', icon: <StopCircleIcon /> }
 ];
 
-export default function ChatMessages({ messages, isTyping, onSuggestion }: Props) {
+export default function ChatMessages({ messages, isTyping, onSuggestion, onSendMessage }: Props) {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -62,7 +63,7 @@ export default function ChatMessages({ messages, isTyping, onSuggestion }: Props
   return (
     <div className={styles.messageList}>
       {messages.map((msg) => (
-        <MessageBubble key={msg.id} message={msg} />
+        <MessageBubble key={msg.id} message={msg} onSendMessage={onSendMessage} />
       ))}
       {isTyping && <TypingIndicator />}
       <div ref={bottomRef} />
@@ -116,6 +117,23 @@ function BoxIcon() {
       <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
       <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
       <line x1="12" y1="22.08" x2="12" y2="12" />
+    </svg>
+  );
+}
+
+function ThermometerIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+    </svg>
+  );
+}
+
+function StopCircleIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="10" />
+      <rect x="9" y="9" width="6" height="6" />
     </svg>
   );
 }

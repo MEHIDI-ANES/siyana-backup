@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 import java.time.ZoneId;
 import java.util.*;
@@ -20,6 +21,7 @@ import java.util.*;
 @SpringBootApplication
 @RequiredArgsConstructor
 @EnableCaching
+@EnableScheduling
 @Slf4j
 public class ApiApplication implements SmartInitializingSingleton {
 
