@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 
 import AnalyticsTwoToneIcon from '@mui/icons-material/AnalyticsTwoTone';
-import InsertChartTwoToneIcon from '@mui/icons-material/InsertChartTwoTone';
 import HealthAndSafetyTwoToneIcon from '@mui/icons-material/HealthAndSafetyTwoTone';
 import AssignmentIndTwoToneIcon from '@mui/icons-material/AssignmentIndTwoTone';
 import AccountTreeTwoToneIcon from '@mui/icons-material/AccountTreeTwoTone';
@@ -13,22 +12,22 @@ import SupportTwoToneIcon from '@mui/icons-material/SupportTwoTone';
 import ReceiptTwoToneIcon from '@mui/icons-material/ReceiptTwoTone';
 import BackupTableTwoToneIcon from '@mui/icons-material/BackupTableTwoTone';
 import SmartToyTwoToneIcon from '@mui/icons-material/SmartToyTwoTone';
-import SettingsTwoToneIcon from '@mui/icons-material/SettingsTwoTone';
-import AttachFileTwoToneIcon from '@mui/icons-material/AttachFileTwoTone';
-import { GroupsTwoTone, People } from '@mui/icons-material';
-import LocationOnTwoToneIcon from '@mui/icons-material/LocationOnTwoTone';
-import Inventory2TwoToneIcon from '@mui/icons-material/Inventory2TwoTone';
-import HandymanTwoToneIcon from '@mui/icons-material/HandymanTwoTone';
-import SpeedTwoToneIcon from '@mui/icons-material/SpeedTwoTone';
-import MoveToInboxTwoToneIcon from '@mui/icons-material/MoveToInboxTwoTone';
-import AssignmentTwoToneIcon from '@mui/icons-material/AssignmentTwoTone';
-import PendingActionsTwoToneIcon from '@mui/icons-material/PendingActionsTwoTone';
-import HistoryTwoToneIcon from '@mui/icons-material/HistoryTwoTone';
-import WarehouseTwoToneIcon from '@mui/icons-material/WarehouseTwoTone';
 import OutputTwoToneIcon from '@mui/icons-material/OutputTwoTone';
 import InputTwoToneIcon from '@mui/icons-material/InputTwoTone';
-import ShoppingCartTwoToneIcon from '@mui/icons-material/ShoppingCartTwoTone';
-import RouterTwoToneIcon from '@mui/icons-material/RouterTwoTone';
+import {
+  SiyWrenchIcon,
+  SiyClipboardIcon,
+  SiyBoxIcon,
+  SiyChartIcon,
+  SiyUsersIcon,
+  SiyPinIcon,
+  SiyCogIcon,
+  SiyCalIcon,
+  SiyAttachIcon,
+  SiyClockIcon,
+  SiyQuestionIcon,
+  SiyShoppingCartIcon
+} from './SidebarIcons';
 import { PermissionEntity, RoleCode } from '../../../../models/owns/role';
 import { PlanFeature } from '../../../../models/owns/subscriptionPlan';
 import { IS_LOCALHOST } from '../../../../config';
@@ -61,23 +60,23 @@ const ownMenuItems: MenuItems[] = [
       {
         name: 'work_orders',
         link: '/app/work-orders',
-        icon: AssignmentTwoToneIcon
+        icon: SiyWrenchIcon
       },
       {
         name: 'preventive_maintenance',
         link: '/app/preventive-maintenances',
-        icon: PendingActionsTwoToneIcon,
+        icon: SiyCalIcon,
         permission: PermissionEntity.PREVENTIVE_MAINTENANCES
       },
       {
         name: 'Statistics',
-        icon: InsertChartTwoToneIcon,
+        icon: SiyChartIcon,
         permission: PermissionEntity.ANALYTICS,
         planFeature: PlanFeature.ANALYTICS,
         items: [
           {
             name: 'work_orders',
-            icon: AssignmentTwoToneIcon,
+            icon: SiyWrenchIcon,
             items: [
               {
                 name: 'status_report',
@@ -99,7 +98,7 @@ const ownMenuItems: MenuItems[] = [
           },
           {
             name: 'assets',
-            icon: Inventory2TwoToneIcon,
+            icon: SiyBoxIcon,
             items: [
               {
                 name: 'reliability_dashboard',
@@ -109,15 +108,11 @@ const ownMenuItems: MenuItems[] = [
                 name: 'total_maintenance_cost',
                 link: '/app/analytics/assets/cost'
               }
-              // {
-              //   name: 'useful_life',
-              //   link: '/app/analytics/assets/useful-life'
-              // }
             ]
           },
           {
             name: 'parts',
-            icon: HandymanTwoToneIcon,
+            icon: SiyWrenchIcon,
             items: [
               {
                 name: 'parts_consumption',
@@ -127,7 +122,7 @@ const ownMenuItems: MenuItems[] = [
           },
           {
             name: 'requests',
-            icon: MoveToInboxTwoToneIcon,
+            icon: SiyClipboardIcon,
             items: [
               {
                 name: 'requests_analysis',
@@ -140,52 +135,51 @@ const ownMenuItems: MenuItems[] = [
       {
         name: 'requests',
         link: '/app/requests',
-        icon: MoveToInboxTwoToneIcon,
+        icon: SiyClipboardIcon,
         permission: PermissionEntity.REQUESTS,
         uiConfigKey: 'requests'
       },
       {
         name: 'mes_rapports',
         link: '/app/intervention-reports',
-        icon: AssignmentTwoToneIcon,
+        icon: SiyClipboardIcon,
         roleCode: 'TECHNICIAN'
       },
       {
         name: 'assets',
         link: '/app/assets',
-        icon: Inventory2TwoToneIcon,
+        icon: SiyBoxIcon,
         permission: PermissionEntity.ASSETS
       },
       {
         name: 'locations',
         link: '/app/locations',
-        icon: LocationOnTwoToneIcon,
+        icon: SiyPinIcon,
         permission: PermissionEntity.LOCATIONS,
         uiConfigKey: 'locations'
       },
       {
         name: 'parts_and_inventory',
         link: '/app/inventory',
-        icon: HandymanTwoToneIcon,
+        icon: SiyWrenchIcon,
         permission: PermissionEntity.PARTS_AND_MULTIPARTS,
         items: [
           {
             name: 'parts',
             link: '/app/inventory/parts'
+          },
+          {
+            name: 'purchase_orders',
+            link: '/app/purchase-orders',
+            permission: PermissionEntity.PURCHASE_ORDERS,
+            planFeature: PlanFeature.PURCHASE_ORDER
           }
         ]
       },
       {
-        name: 'purchase_orders',
-        link: '/app/purchase-orders',
-        icon: ReceiptTwoToneIcon,
-        permission: PermissionEntity.PURCHASE_ORDERS,
-        planFeature: PlanFeature.PURCHASE_ORDER
-      },
-      {
         name: 'people_teams',
         link: '/app/people-teams',
-        icon: People,
+        icon: SiyUsersIcon,
         permission: PermissionEntity.PEOPLE_AND_TEAMS,
         items: [
           {
@@ -201,7 +195,7 @@ const ownMenuItems: MenuItems[] = [
       {
         name: 'vendors_customers',
         link: '/app/vendors-customers/vendors',
-        icon: GroupsTwoTone,
+        icon: SiyUsersIcon,
         permission: PermissionEntity.VENDORS_AND_CUSTOMERS,
         uiConfigKey: 'vendorsAndCustomers',
         items: [
@@ -218,35 +212,35 @@ const ownMenuItems: MenuItems[] = [
       {
         name: 'files',
         link: '/app/files',
-        icon: AttachFileTwoToneIcon,
+        icon: SiyAttachIcon,
         permission: PermissionEntity.FILES,
         planFeature: PlanFeature.FILE
       },
       {
         name: 'maintenance_history',
         link: '/app/maintenance-history',
-        icon: HistoryTwoToneIcon
+        icon: SiyClockIcon
       },
       {
         name: 'intervention_reports',
         link: '/app/intervention-reports',
-        icon: HistoryTwoToneIcon,
+        icon: SiyClipboardIcon,
         permission: PermissionEntity.SETTINGS
       },
       {
         name: 'AI Assistant',
         link: '/app/ai-chat',
-        icon: SmartToyTwoToneIcon
+        icon: SiyQuestionIcon
       },
       {
         name: 'Live System',
         link: '/app/live-system',
-        icon: RouterTwoToneIcon
+        icon: SiyChartIcon
       },
       {
         name: 'settings',
         link: '/app/settings',
-        icon: SettingsTwoToneIcon,
+        icon: SiyCogIcon,
         permission: PermissionEntity.SETTINGS
       },
       {
@@ -264,13 +258,13 @@ const ownMenuItems: MenuItems[] = [
       {
         name: 'bon_commande',
         link: '/app/bon-commande',
-        icon: ShoppingCartTwoToneIcon,
+        icon: SiyShoppingCartIcon,
         roleCode: 'WAREHOUSE_MANAGER'
       },
       {
         name: 'bon_commande',
         link: '/app/bon-commande',
-        icon: ShoppingCartTwoToneIcon,
+        icon: SiyShoppingCartIcon,
         permission: PermissionEntity.SETTINGS
       }
     ]

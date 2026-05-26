@@ -113,7 +113,7 @@ function SidebarTopSection() {
       <Typography
         variant="h4"
         sx={{
-          color: `${theme.colors.alpha.trueWhite[100]}`
+          color: theme.sidebar.menuItemColorActive
         }}
       >
         {user.firstName}
@@ -121,7 +121,7 @@ function SidebarTopSection() {
       <Typography
         variant="subtitle1"
         sx={{
-          color: `${theme.colors.alpha.trueWhite[70]}`
+          color: theme.sidebar.menuItemHeadingColor
         }}
       >
         {user.role.name}
@@ -131,13 +131,13 @@ function SidebarTopSection() {
         sx={{
           position: 'absolute',
           right: theme.spacing(0),
-          color: `${theme.colors.alpha.trueWhite[70]}`,
+          color: theme.sidebar.menuItemHeadingColor,
           top: theme.spacing(0),
-          background: `${theme.colors.alpha.trueWhite[10]}`,
+          background: theme.sidebar.menuItemBgActive,
 
           '&:hover': {
-            color: `${theme.colors.alpha.trueWhite[100]}`,
-            background: `${alpha(theme.colors.alpha.trueWhite[100], 0.2)}`
+            color: theme.sidebar.menuItemColorActive,
+            background: theme.sidebar.menuItemBgActive
           }
         }}
         ref={ref}

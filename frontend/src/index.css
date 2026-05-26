@@ -1,0 +1,57 @@
+/* Siyana CMMS — global CSS tokens (BizLink retheme)
+ * Mirrors the same palette as PureLightTheme.ts for non-MUI surfaces
+ * (FullCalendar, custom stylesheets, etc.)
+ */
+
+:root {
+  /* surfaces */
+  --siy-bg: #f4f4f4;
+  --siy-bg-warm: #f6f7ed;
+  --siy-surface: #ffffff;
+  --siy-surface-2: #fafaf8;
+
+  /* ink scale */
+  --siy-ink-900: #1f1f1f;
+  --siy-ink-800: #2a2a2a;
+  --siy-ink-700: #3d3d3d;
+  --siy-ink-600: #5a5a5a;
+  --siy-ink-500: #7a7a7a;
+  --siy-ink-400: #9c9c9c;
+  --siy-ink-300: #cfcfcf;
+  --siy-ink-200: #e6e6e6;
+  --siy-ink-150: #ededed;
+  --siy-ink-100: #f2f2f0;
+
+  /* semantic — muted to match the calm palette */
+  --siy-success: #4a7a4a;
+  --siy-success-bg: #e8efe2;
+  --siy-warning: #b9803d;
+  --siy-warning-bg: #f5ead6;
+  --siy-danger: #c25450;
+  --siy-danger-bg: #f5dfdd;
+  --siy-info: #5b7ca8;
+  --siy-info-bg: #e3eaf3;
+  --siy-neutral-bg: #ededeb;
+
+  /* radius */
+  --siy-r-xs: 6px;
+  --siy-r-sm: 8px;
+  --siy-r-md: 12px;
+  --siy-r-lg: 16px;
+  --siy-r-xl: 20px;
+  --siy-r-pill: 999px;
+
+  /* shadows */
+  --siy-shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.02), 0 1px 2px rgba(15, 15, 15, 0.04);
+  --siy-shadow-md: 0 1px 0 rgba(0, 0, 0, 0.02), 0 6px 16px -8px rgba(15, 15, 15, 0.08);
+  --siy-shadow-lg: 0 24px 60px -20px rgba(15, 15, 15, 0.18),
+    0 6px 16px -8px rgba(15, 15, 15, 0.08);
+
+  /* layout */
+  --siy-sidebar-w: 248px;
+  --siy-header-h: 64px;
+
+  /* typography */
+  --siy-font: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+}

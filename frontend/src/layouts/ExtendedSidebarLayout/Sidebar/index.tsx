@@ -3,37 +3,75 @@ import Scrollbar from 'src/components/Scrollbar';
 import { SidebarContext } from 'src/contexts/SidebarContext';
 
 import {
-  alpha,
   Box,
-  Button,
-  darken,
   Divider,
   Drawer,
-  lighten,
-  Link,
-  Stack,
   styled,
   Typography,
   useTheme
 } from '@mui/material';
 import SidebarMenu from './SidebarMenu';
 import SidebarFooter from './SidebarFooter';
-import Logo from 'src/components/LogoSign';
-import { isCloudVersion, isWhiteLabeled } from '../../../config';
-import useAuth from '../../../hooks/useAuth';
-import dayjs from 'dayjs';
+import { isWhiteLabeled } from '../../../config';
 
 const SidebarWrapper = styled(Box)(
   ({ theme }) => `
         width: ${theme.sidebar.width};
         min-width: ${theme.sidebar.width};
-        color: ${theme.colors.alpha.trueWhite[70]};
+        color: ${theme.sidebar.menuItemColor};
         position: relative;
         z-index: 7;
         height: 100%;
         padding-bottom: 61px;
 `
 );
+
+function BrandHeader() {
+  const theme = useTheme();
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '10px',
+        px: '14px',
+        pt: '22px',
+        pb: '18px'
+      }}
+    >
+      <Box
+        sx={{
+          width: 26,
+          height: 26,
+          borderRadius: '7px',
+          background: theme.sidebar.menuItemColorActive,
+          color: '#fff',
+          display: 'grid',
+          placeItems: 'center',
+          fontSize: '13px',
+          fontWeight: 700,
+          flexShrink: 0,
+          lineHeight: 1
+        }}
+      >
+        S
+      </Box>
+      {!isWhiteLabeled && (
+        <Typography
+          sx={{
+            fontSize: '19px',
+            fontWeight: 600,
+            letterSpacing: '-0.01em',
+            color: theme.sidebar.menuItemColorActive,
+            lineHeight: 1
+          }}
+        >
+          Siyana
+        </Typography>
+      )}
+    </Box>
+  );
+}
 
 function Sidebar() {
   const { sidebarToggle, toggleSidebar } = useContext(SidebarContext);
@@ -51,51 +89,24 @@ function Sidebar() {
           position: 'fixed',
           left: 0,
           top: 0,
-          background:
-            theme.palette.mode === 'dark'
-              ? alpha(lighten(theme.header.background, 0.1), 0.5)
-              : darken(theme.colors.alpha.black[100], 0.5),
-          boxShadow:
-            theme.palette.mode === 'dark' ? theme.sidebar.boxShadow : 'none'
+          background: theme.sidebar.background,
+          boxShadow: theme.sidebar.boxShadow
         }}
       >
         <Scrollbar>
-          <Box mt={3}>
-            <Box
-              sx={{
-                display: 'flex',
-                justifyContent: 'center',
-                flexDirection: 'row'
-              }}
-            >
-              <Box>
-                <Logo white />
-                {!isWhiteLabeled && (
-                  <Typography
-                    style={{ cursor: 'pointer', color: 'white' }}
-                    fontSize={13}
-                    onClick={() => {
-                      window.open('https://www.intel-loop.com/', '_blank');
-                    }}
-                  >
-                    Powered by siyana
-                  </Typography>
-                )}
-              </Box>
-            </Box>
-          </Box>
+          <BrandHeader />
           <Divider
             sx={{
-              mt: theme.spacing(1),
               mx: theme.spacing(2),
-              background: theme.colors.alpha.trueWhite[10]
+              mb: theme.spacing(1),
+              background: theme.sidebar.dividerBg
             }}
           />
           <SidebarMenu />
         </Scrollbar>
         <Divider
           sx={{
-            background: theme.colors.alpha.trueWhite[10]
+            background: theme.sidebar.dividerBg
           }}
         />
         <SidebarFooter />
@@ -112,42 +123,16 @@ function Sidebar() {
       >
         <SidebarWrapper
           sx={{
-            background:
-              theme.palette.mode === 'dark'
-                ? theme.colors.alpha.white[100]
-                : darken(theme.colors.alpha.black[100], 0.5)
+            background: theme.sidebar.background
           }}
         >
           <Scrollbar>
-            <Box mt={3}>
-              <Box
-                sx={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                  flexDirection: 'row'
-                }}
-              >
-                <Box>
-                  <Logo white />
-                  {!isWhiteLabeled && (
-                    <Typography
-                      style={{ cursor: 'pointer', color: 'white' }}
-                      fontSize={13}
-                      onClick={() => {
-                        window.open('https://www.intel-loop.com/', '_blank');
-                      }}
-                    >
-                      Powered by siyana
-                    </Typography>
-                  )}
-                </Box>
-              </Box>
-            </Box>
+            <BrandHeader />
             <Divider
               sx={{
-                mt: theme.spacing(1),
                 mx: theme.spacing(2),
-                background: theme.colors.alpha.trueWhite[10]
+                mb: theme.spacing(1),
+                background: theme.sidebar.dividerBg
               }}
             />
             <SidebarMenu />

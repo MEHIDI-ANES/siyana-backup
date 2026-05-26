@@ -29,6 +29,7 @@ interface UseTableStateProps {
   prefix: string;
   initialSorting?: SortingState;
   initialPagination?: PaginationState;
+  initialColumnVisibility?: VisibilityState;
   pageSizeOptions?: number[];
   // Optional: when this changes, pagination will be reset to initial value
   // Useful for resetting pagination when navigating between different pages
@@ -43,6 +44,7 @@ const useTableState = ({
   prefix,
   initialSorting = [],
   initialPagination = { pageIndex: 0, pageSize: 10 },
+  initialColumnVisibility = {},
   pageSizeOptions = [10, 25, 50, 100],
   persistPageIndex = false,
   setCriteria = () => null,
@@ -58,7 +60,7 @@ const useTableState = ({
   const [columnOrder, setColumnOrderState] = useState<ColumnOrderState>([]);
   const [columnSizing, setColumnSizingState] = useState<ColumnSizingState>({});
   const [columnVisibility, setColumnVisibilityState] =
-    useState<VisibilityState>({});
+    useState<VisibilityState>(initialColumnVisibility);
   const [pinnedColumns, setPinnedColumnsState] = useState<string[]>([]);
 
   // Restore state from localStorage on mount

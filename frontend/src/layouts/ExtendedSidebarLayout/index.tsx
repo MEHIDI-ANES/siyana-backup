@@ -65,7 +65,7 @@ const ExtendedSidebarLayout: FC<ExtendedSidebarLayoutProps> = () => {
             zIndex: 5,
             display: 'block',
             flex: 1,
-            pt: `${theme.header.height}`,
+            pt: { xs: `${theme.header.height}`, lg: 0 },
             [theme.breakpoints.up('lg')]: {
               ml: `${theme.sidebar.width}`
             }

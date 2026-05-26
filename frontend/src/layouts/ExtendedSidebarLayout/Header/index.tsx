@@ -52,9 +52,9 @@ function Header() {
 
   return (
     <HeaderWrapper
-      display="flex"
       alignItems="center"
       sx={{
+        display: { xs: 'flex', lg: 'none' },
         boxShadow:
           theme.palette.mode === 'dark'
             ? `0 1px 0 ${alpha(
